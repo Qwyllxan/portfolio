@@ -1,0 +1,24 @@
+@media screen and (min-width:1024px){
+html:root{scroll-padding-top:130px!important}
+body.dm-poker section[id],body.dm-cite section[id]{scroll-margin-top:0!important}
+body.dm-poker section :is(details,[id]),body.dm-cite section :is(details,[id]){scroll-margin-top:16px!important}
+body nav[aria-label="本页目录"]{position:sticky!important;top:78px!important;z-index:93!important;height:52px;display:block;padding:0!important;background:#101010!important;border-bottom:1px solid #303034}
+body nav[aria-label="本页目录"]::before{content:'';position:absolute;left:0;right:0;top:-78px;height:78px;background:#101010;pointer-events:none;opacity:0}
+body nav[aria-label="本页目录"].stuck::before{opacity:1}
+body nav[aria-label="本页目录"]>div,html[lang] body.dm-cite nav.toc .ls{padding:0!important;margin:auto;width:min(1024px,calc(100% - 120px));max-width:none;height:100%;display:flex;align-items:center;gap:clamp(14px,2vw,32px);overflow:visible}
+html[lang] body.dm-cite nav.toc .ls{width:100%}
+body nav[aria-label="本页目录"] a,html[lang] body.dm-cite nav.toc .ls a{height:100%;display:flex;align-items:center;font:500 14px/1.45 system-ui;color:#a1a4ab;border-bottom:2px solid transparent;white-space:nowrap;padding:0}
+body nav[aria-label="本页目录"] a:is(:hover,[aria-current]),html[lang] body.dm-cite nav.toc .ls a:is(:hover,[aria-current]){color:white;border-color:#ddd}
+body.dm-poker nav[aria-label="本页目录"]{overflow:visible}
+.productviews .screens [data-view]:hover{color:#fff}
+.productviews .zoom .toolbar{gap:15px}
+.productviews .zoom .toolbar span{margin-right:auto}
+.productviews .zoom .toolbar button{padding:5px 10px;background:#303134;border-radius:5px;font-size:14px}
+.productviews .zoom .toolbar button:hover{background:#444}
+.productviews .zoom img.big{min-width:0!important;width:min(86vw,1360px);height:76vh;object-fit:contain}
+html:has(.zoom[open]){overflow:hidden;scrollbar-gutter:stable}
+}
+@media screen and (min-width:1024px){
+body nav[aria-label="本页目录"]>div{margin-inline:auto!important;width:min(1024px,calc(100% - 160px))}
+}
+html:root{scroll-behavior:auto!important}

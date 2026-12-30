@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CheckDesk · 引用核对台</title>
+<link rel="stylesheet" href="desk.css"></head>
+<body><header><strong>CheckDesk</strong><span>引用核对台</span><button id="add">＋ 新建核对</button><button id="export">导出 CSV ↓</button></header>
+<main><aside><div class="pad"><b>核对队列</b><small id="count"></small><progress></progress><select id="filter" aria-label="筛选队列"><option value="all">全部条目</option><option value="open">未签字</option><option value="risk">差异和缺失</option></select></div><nav></nav></aside>
+<section><small id="pos"></small><h1>核对引文与条款</h1><p class="hint">示例数据为虚构条款。可粘贴自己的文本逐词对比，数据只在当前页面处理，刷新前请导出。</p>
+<div class="pair"><label>待核引文<textarea id="quote"></textarea></label><label>条款原文<textarea id="source" placeholder="留空表示未提供原文"></textarea></label></div>
+<article><b id="verdict"></b><div id="diff"></div></article>
+<form><div class="pair"><label>复核结论<select id="result"><option>逐字一致</option><option>引文有改动</option><option>待补充证据</option></select></label><label>复核人<input id="who" maxlength="60" required placeholder="姓名或代号"></label></div>
+<label>复核理由<input id="reason" required placeholder="记录差异、证据或改判原因"></label>
+<div class="bar"><button type="submit">签字并继续 →</button><button id="undo" type="button">撤回签字</button><span role="status"></span></div></form>
+<footer><a href="bench.html">路径对照实验 ↗</a>　<a href="https://github.com/Qwyllxan/checkdesk-review">GitHub ↗</a></footer>
+</section></main>
+<script src="tasks.js"></script><script src="core.js"></script><script src="desk.js"></script></body></html>

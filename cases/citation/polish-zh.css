@@ -1,0 +1,32 @@
+/* zh desktop only: hero hierarchy, #research, #results key line. Phones keep polish.css. */
+@media(min-width:901px){
+html[lang=zh-CN] .dm-cite .hero h1{font-size:clamp(48px,4.6vw,64px);line-height:1.1;margin:0 0 10px}
+html[lang=zh-CN] .dm-cite .hero .h-sub{font-size:24px;line-height:1.4;font-weight:500;color:var(--ink);margin:0 0 28px}
+html[lang=zh-CN] .dm-cite .hero .dm-eye span{font-size:15px;color:var(--mu)}
+html[lang=zh-CN] .dm-cite .hero .lead{font-size:18px;line-height:30px;max-width:30em}
+html[lang=zh-CN] .dm-cite .hero .proof{margin-top:16px;font-size:15px}
+html[lang=zh-CN] .dm-cite .hero .proof a{color:var(--ai);text-decoration:none;border-bottom:1px solid var(--ai-l);padding-bottom:2px}
+html[lang=zh-CN] .dm-cite .hero .proof a:hover{color:#fff;border-color:#fff}
+html[lang=zh-CN] .dm-cite .hero .cta{margin-top:24px}
+
+/* contents: six short entries, same width as the page column */
+html[lang=zh-CN] .dm-cite nav.toc .ls{gap:24px;overflow-x:auto}
+html[lang=zh-CN] .dm-cite nav.toc .ls a{font-size:14.5px;font-weight:500;color:var(--mu)}
+html[lang=zh-CN] .dm-cite nav.toc .ls a:hover{color:#fff}
+
+/* research: compact, two statements side by side */
+html[lang=zh-CN] .dm-cite #research{padding-block:56px 48px}
+html[lang=zh-CN] .dm-cite #research h2{margin-bottom:20px}
+html[lang=zh-CN] .dm-cite #research .rs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;max-width:1040px}
+html[lang=zh-CN] .dm-cite #research .rs p{font-size:17px;line-height:1.75}
+html[lang=zh-CN] .dm-cite #research .rs b{color:var(--ink)}
+html[lang=zh-CN] .dm-cite #research .rs-src{margin-top:16px;font-size:15px;color:var(--mu)}
+html[lang=zh-CN] .dm-cite #research .rs-src a{text-underline-offset:4px}
+
+/* results: the one sentence that justifies the risk metric */
+html[lang=zh-CN] .dm-cite #results .key{margin-top:16px;max-width:46em;padding:4px 0 4px 16px;border-left:3px solid var(--ai);font-size:17px;line-height:1.7;color:var(--ink)}
+html[lang=zh-CN] .dm-cite #results .key .sql{display:inline-block;margin-left:10px;color:var(--ai);font-weight:600;text-underline-offset:4px;white-space:nowrap}
+html[lang=zh-CN] .dm-cite #results .vtag{margin-top:14px}
+html[lang=zh-CN] .dm-cite .scope h3{font-size:18px}
+html[lang=zh-CN] .dm-cite .scope p{color:var(--mu);max-width:48em}
+}

@@ -1,0 +1,535 @@
+{
+  "note": "合成对照集；仅检验英文逐字引文能否放行，不判断法律含义，非产品实测或真实用户任务。",
+  "thresholds": {
+    "exact": 1,
+    "strict": 1,
+    "fuzzy": 0.85
+  },
+  "total": 24,
+  "summary": {
+    "exact": {
+      "correct": 21,
+      "falsePass": 0,
+      "missedPass": 3,
+      "pending": 6
+    },
+    "strict": {
+      "correct": 24,
+      "falsePass": 0,
+      "missedPass": 0,
+      "pending": 6
+    },
+    "fuzzy": {
+      "correct": 14,
+      "falsePass": 10,
+      "missedPass": 0,
+      "pending": 6
+    }
+  },
+  "cases": [
+    {
+      "id": "original-1",
+      "source": "The tenant shall pay rent on the first day of each month.",
+      "quote": "The tenant shall pay rent on the first day of each month.",
+      "gold": "pass",
+      "type": "original",
+      "results": {
+        "exact": {
+          "decision": "pass",
+          "score": 1
+        },
+        "strict": {
+          "decision": "pass",
+          "score": 1
+        },
+        "fuzzy": {
+          "decision": "pass",
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "original-2",
+      "source": "Either party may end this agreement by written notice.",
+      "quote": "Either party may end this agreement by written notice.",
+      "gold": "pass",
+      "type": "original",
+      "results": {
+        "exact": {
+          "decision": "pass",
+          "score": 1
+        },
+        "strict": {
+          "decision": "pass",
+          "score": 1
+        },
+        "fuzzy": {
+          "decision": "pass",
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "original-3",
+      "source": "Refunds are issued to the original payment method.",
+      "quote": "Refunds are issued to the original payment method.",
+      "gold": "pass",
+      "type": "original",
+      "results": {
+        "exact": {
+          "decision": "pass",
+          "score": 1
+        },
+        "strict": {
+          "decision": "pass",
+          "score": 1
+        },
+        "fuzzy": {
+          "decision": "pass",
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "whitespace-1",
+      "source": "The supplier shall deliver the goods to the named warehouse.",
+      "quote": "The  supplier  shall  deliver  the  goods  to  the  named  warehouse.",
+      "gold": "pass",
+      "type": "whitespace",
+      "results": {
+        "exact": {
+          "decision": "flag",
+          "score": 0
+        },
+        "strict": {
+          "decision": "pass",
+          "score": 1
+        },
+        "fuzzy": {
+          "decision": "pass",
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "whitespace-2",
+      "source": "The licensee may install the software on one device.",
+      "quote": "The licensee may\n  install the software on one device.",
+      "gold": "pass",
+      "type": "whitespace",
+      "results": {
+        "exact": {
+          "decision": "flag",
+          "score": 0
+        },
+        "strict": {
+          "decision": "pass",
+          "score": 1
+        },
+        "fuzzy": {
+          "decision": "pass",
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "whitespace-3",
+      "source": "All notices must be sent by registered mail.",
+      "quote": "All notices must be \tsent by registered mail.",
+      "gold": "pass",
+      "type": "whitespace",
+      "results": {
+        "exact": {
+          "decision": "flag",
+          "score": 0
+        },
+        "strict": {
+          "decision": "pass",
+          "score": 1
+        },
+        "fuzzy": {
+          "decision": "pass",
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "andOr-1",
+      "source": "The buyer must provide a receipt and a completed claim form to the seller.",
+      "quote": "The buyer must provide a receipt or a completed claim form to the seller.",
+      "gold": "flag",
+      "type": "andOr",
+      "results": {
+        "exact": {
+          "decision": "flag",
+          "score": 0
+        },
+        "strict": {
+          "decision": "flag",
+          "score": 0
+        },
+        "fuzzy": {
+          "decision": "pass",
+          "score": 0.9286
+        }
+      }
+    },
+    {
+      "id": "andOr-2",
+      "source": "The company may suspend or terminate an account after a serious breach.",
+      "quote": "The company may suspend and terminate an account after a serious breach.",
+      "gold": "flag",
+      "type": "andOr",
+      "results": {
+        "exact": {
+          "decision": "flag",
+          "score": 0
+        },
+        "strict": {
+          "decision": "flag",
+          "score": 0
+        },
+        "fuzzy": {
+          "decision": "pass",
+          "score": 0.9167
+        }
+      }
+    },
+    {
+      "id": "andOr-3",
+      "source": "Pets and bicycles are prohibited.",
+      "quote": "Pets or bicycles are prohibited.",
+      "gold": "flag",
+      "type": "andOr",
+      "results": {
+        "exact": {
+          "decision": "flag",
+          "score": 0
+        },
+        "strict": {
+          "decision": "flag",
+          "score": 0
+        },
+        "fuzzy": {
+          "decision": "flag",
+          "score": 0.8
+        }
+      }
+    },
+    {
+      "id": "negation-1",
+      "source": "The contractor shall not assign this agreement without prior written consent.",
+      "quote": "The contractor shall assign this agreement without prior written consent.",
+      "gold": "flag",
+      "type": "negation",
+      "results": {
+        "exact": {
+          "decision": "flag",
+          "score": 0
+        },
+        "strict": {
+          "decision": "flag",
+          "score": 0
+        },
+        "fuzzy": {
+          "decision": "pass",
+          "score": 0.9524
+        }
+      }
+    },
+    {
+      "id": "negation-2",
+      "source": "The deposit is refundable if the event is cancelled by the organiser.",
+      "quote": "The deposit is not refundable if the event is cancelled by the organiser.",
+      "gold": "flag",
+      "type": "negation",
+      "results": {
+        "exact": {
+          "decision": "flag",
+          "score": 0
+        },
+        "strict": {
+          "decision": "flag",
+          "score": 0
+        },
+        "fuzzy": {
+          "decision": "pass",
+          "score": 0.96
+        }
+      }
+    },
+    {
+      "id": "negation-3",
+      "source": "Subletting is not permitted.",
+      "quote": "Subletting is permitted.",
+      "gold": "flag",
+      "type": "negation",
+      "results": {
+        "exact": {
+          "decision": "flag",
+          "score": 0
+        },
+        "strict": {
+          "decision": "flag",
+          "score": 0
+        },
+        "fuzzy": {
+          "decision": "pass",
+          "score": 0.8571
+        }
+      }
+    },
+    {
+      "id": "number-1",
+      "source": "The customer must pay each invoice within 30 days of the invoice date.",
+      "quote": "The customer must pay each invoice within 60 days of the invoice date.",
+      "gold": "flag",
+      "type": "number",
+      "results": {
+        "exact": {
+          "decision": "flag",
+          "score": 0
+        },
+        "strict": {
+          "decision": "flag",
+          "score": 0
+        },
+        "fuzzy": {
+          "decision": "pass",
+          "score": 0.9231
+        }
+      }
+    },
+    {
+      "id": "number-2",
+      "source": "Late amounts bear interest at 1.5% per month until paid in full.",
+      "quote": "Late amounts bear interest at 15% per month until paid in full.",
+      "gold": "flag",
+      "type": "number",
+      "results": {
+        "exact": {
+          "decision": "flag",
+          "score": 0
+        },
+        "strict": {
+          "decision": "flag",
+          "score": 0
+        },
+        "fuzzy": {
+          "decision": "pass",
+          "score": 0.9167
+        }
+      }
+    },
+    {
+      "id": "number-3",
+      "source": "Coverage ends after 12 months.",
+      "quote": "Coverage ends after 24 months.",
+      "gold": "flag",
+      "type": "number",
+      "results": {
+        "exact": {
+          "decision": "flag",
+          "score": 0
+        },
+        "strict": {
+          "decision": "flag",
+          "score": 0
+        },
+        "fuzzy": {
+          "decision": "flag",
+          "score": 0.8
+        }
+      }
+    },
+    {
+      "id": "qualifier-1",
+      "source": "The provider shall use reasonable efforts to restore the service after an outage.",
+      "quote": "The provider shall use best efforts to restore the service after an outage.",
+      "gold": "flag",
+      "type": "qualifier",
+      "results": {
+        "exact": {
+          "decision": "flag",
+          "score": 0
+        },
+        "strict": {
+          "decision": "flag",
+          "score": 0
+        },
+        "fuzzy": {
+          "decision": "pass",
+          "score": 0.9231
+        }
+      }
+    },
+    {
+      "id": "qualifier-2",
+      "source": "The insurer covers only accidental damage to items kept inside the home.",
+      "quote": "The insurer covers accidental damage to items kept inside the home.",
+      "gold": "flag",
+      "type": "qualifier",
+      "results": {
+        "exact": {
+          "decision": "flag",
+          "score": 0
+        },
+        "strict": {
+          "decision": "flag",
+          "score": 0
+        },
+        "fuzzy": {
+          "decision": "pass",
+          "score": 0.9565
+        }
+      }
+    },
+    {
+      "id": "qualifier-3",
+      "source": "The seller is liable for direct losses.",
+      "quote": "The seller is liable for all losses.",
+      "gold": "flag",
+      "type": "qualifier",
+      "results": {
+        "exact": {
+          "decision": "flag",
+          "score": 0
+        },
+        "strict": {
+          "decision": "flag",
+          "score": 0
+        },
+        "fuzzy": {
+          "decision": "pass",
+          "score": 0.8571
+        }
+      }
+    },
+    {
+      "id": "noSource-1",
+      "source": null,
+      "quote": "The warranty lasts for one year from delivery.",
+      "gold": "defer",
+      "type": "noSource",
+      "results": {
+        "exact": {
+          "decision": "defer",
+          "score": null
+        },
+        "strict": {
+          "decision": "defer",
+          "score": null
+        },
+        "fuzzy": {
+          "decision": "defer",
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "noSource-2",
+      "source": "",
+      "quote": "Members may cancel at any time.",
+      "gold": "defer",
+      "type": "noSource",
+      "results": {
+        "exact": {
+          "decision": "defer",
+          "score": null
+        },
+        "strict": {
+          "decision": "defer",
+          "score": null
+        },
+        "fuzzy": {
+          "decision": "defer",
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "noSource-3",
+      "source": " \n",
+      "quote": "The fee is payable in advance.",
+      "gold": "defer",
+      "type": "noSource",
+      "results": {
+        "exact": {
+          "decision": "defer",
+          "score": null
+        },
+        "strict": {
+          "decision": "defer",
+          "score": null
+        },
+        "fuzzy": {
+          "decision": "defer",
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "noQuote-1",
+      "source": "The borrower shall return the equipment in good condition.",
+      "quote": null,
+      "gold": "defer",
+      "type": "noQuote",
+      "results": {
+        "exact": {
+          "decision": "defer",
+          "score": null
+        },
+        "strict": {
+          "decision": "defer",
+          "score": null
+        },
+        "fuzzy": {
+          "decision": "defer",
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "noQuote-2",
+      "source": "Visitors must sign in at reception.",
+      "quote": "",
+      "gold": "defer",
+      "type": "noQuote",
+      "results": {
+        "exact": {
+          "decision": "defer",
+          "score": null
+        },
+        "strict": {
+          "decision": "defer",
+          "score": null
+        },
+        "fuzzy": {
+          "decision": "defer",
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "noQuote-3",
+      "source": "Orders ship from the central depot.",
+      "quote": "\t ",
+      "gold": "defer",
+      "type": "noQuote",
+      "results": {
+        "exact": {
+          "decision": "defer",
+          "score": null
+        },
+        "strict": {
+          "decision": "defer",
+          "score": null
+        },
+        "fuzzy": {
+          "decision": "defer",
+          "score": null
+        }
+      }
+    }
+  ]
+}

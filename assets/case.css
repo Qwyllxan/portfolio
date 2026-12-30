@@ -1,0 +1,83 @@
+/* 两篇案例共用的一层外观：字阶、间距、圆角、边框和导航尺寸取自 Gothsec/dark-minimal（MIT）。
+   放在案例原有样式之后。原有的 css 和 js 文件没有改动。 */
+@font-face{font-family:"Montserrat Variable";src:url("../fonts/montserrat-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--dm-bg:#101010;--dm-sec:#a476ff;--dm-white:#dfdfdf;--dm-gray:#9c9c9c;--dm-line:#ffffff1a;--dm-card:#161616;--dm-font:"Montserrat Variable","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
+html{scroll-padding-top:96px!important}
+body{background:var(--dm-bg);color:var(--dm-white);font-family:var(--dm-font)}
+::selection{background:var(--dm-sec);color:var(--dm-bg)}
+:focus-visible{outline:2px solid var(--dm-sec);outline-offset:3px}
+
+/* 导航：和首页同一条 */
+.dm-nav{position:fixed;z-index:100;left:50%;top:24px;width:80%;transform:translateX(-50%);border:1px solid transparent;background:var(--dm-bg);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);transition:background-color .3s,border-color .3s}
+.dm-nav.scrolling{background:#101010c7;border-color:#ffffff10;border-radius:9999px}
+.dm-nav ul{list-style:none;margin:0;padding:12px;display:flex;justify-content:center;gap:72px}
+.dm-nav li{margin:0}
+.dm-nav a{position:relative;display:block;color:#f3f3f398;text-decoration:none;font-size:16px;line-height:24px;transition:color .15s}.dm-nav a:hover{color:#fff;text-decoration:none}
+.dm-nav a[aria-current]{color:#fff}.dm-nav a[aria-current]::before{content:"";position:absolute;left:-24px;top:8px;width:8px;height:8px;border-radius:50%;background:#a9ff5b}
+.dm-nav svg{display:none;width:24px;height:24px}
+@media(max-width:767px){html{scroll-padding-top:20px!important}body{padding-bottom:70px}
+.dm-nav,.dm-nav.scrolling{top:auto;bottom:0;width:100%!important;border-color:#ffffff10;border-radius:16px 16px 0 0}.dm-nav.scrolling{background:#101010e6}
+.dm-nav ul{gap:24px;justify-content:space-between}.dm-nav li{flex:1}.dm-nav a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;line-height:16px;padding:0}.dm-nav a[aria-current]::before{content:none}.dm-nav svg{display:block}}
+@media print{.dm-nav{display:none}}
+
+/* 页头：小字、大标题、灰色说明、描边按钮 */
+.dm-eye{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0 0 16px;max-width:none;color:var(--dm-gray);font-size:18px;line-height:28px;font-weight:400}
+.dm-eye a{color:inherit;text-decoration:none}.dm-eye a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.dm-k{margin:0 0 8px;max-width:none;font-size:18px;line-height:28px;color:var(--dm-sec)}
+.dm-k span{background:linear-gradient(135deg,#a476ff 25%,#eee5ff 50%,#a476ff 75%);background-size:400% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:dm-shine 3s linear infinite}
+@keyframes dm-shine{0%{background-position:100% 50%}30%,70%{background-position:0 50%}}
+h1,html[lang] .hero h1{font-size:60px;line-height:1.1;font-weight:500;letter-spacing:0;margin:0 0 24px;color:var(--dm-white)}
+html[lang=en] .hero h1{font-size:48px}
+@media(max-width:900px){h1,html[lang] .hero h1{font-size:48px}html[lang=en] .hero h1{font-size:40px}}
+main h2,section>h2{font-size:48px;line-height:1.15;font-weight:500;letter-spacing:0;margin:0 0 32px;max-width:none!important;color:var(--dm-white)}
+h2+.sub{margin-top:-16px}
+@media(max-width:767px){h1,html[lang] .hero h1{font-size:clamp(24px,7.7vw,30px);line-height:1.25;margin-bottom:16px}html[lang=en] .hero h1{font-size:28px}main h2,section>h2{font-size:30px;line-height:1.25;margin-bottom:24px}.dm-eye{font-size:16px;line-height:24px}.dm-eye span{order:3;flex-basis:100%}.dm-eye a+span+a{margin-left:auto}}
+.dm-next{display:flex;align-items:center;justify-content:center;gap:8px;max-width:1024px;margin:0 auto 48px;padding:12px;border:1px solid #f3f3f310;border-radius:9999px;background:#1414149c;color:#f3f3f398;font-size:18px;line-height:28px;text-decoration:none;transition:.3s}.dm-next:hover{color:#fff;background:#f3f3f310;transform:scale(1.02)}.dm-next svg{width:24px;height:24px;flex:none}
+.dm-wrap{padding-inline:80px}@media(max-width:767px){.dm-wrap{padding-inline:24px}.dm-next{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.dm-k span{animation:none}.dm-nav,.dm-next{transition:none}}
+
+/* ---------- 引用核对台 ---------- */
+.dm-cite{--ink:#dfdfdf;--mu:#9c9c9c;--ln:#ffffff1a;--so:#1e1e1e;--bg:#161616;--red:#ff9a90;--red-b:#2b1816;--ok:#82d9a4;--ok-b:#15261c;--sl:#dfdfdf;--ai:#bb9bff;--ai-b:#241a38;--ai-l:#5e4491;--pg:#b9c6cf;--pg-b:#1d2327;--pg-l:#4b5861;--hu:#eec27d;--hu-b:#2a2114;--hu-l:#6f582b}
+.dm-cite .in{max-width:none;padding-inline:max(80px,calc((100% - 1024px)/2))}
+.dm-cite section{padding-block:48px;border-top:1px solid #ffffff10}.dm-cite .w1{background:none;border-block:0;border-top:1px solid #ffffff10}
+.dm-cite .hero{grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:0 64px;align-items:start;padding-block:144px 48px}
+.dm-cite .hero{grid-template-rows:auto auto auto auto 1fr auto}.dm-cite .hero>div{display:contents}.dm-cite nav .lang{display:none}.dm-cite .hero .dm-eye,.dm-cite .hero h1{grid-column:1/-1}.dm-cite .hero .lead,.dm-cite .hero .cta,.dm-cite .hero .ask{grid-column:1}
+.dm-cite .hero .lead{font-size:20px;line-height:32px;color:var(--mu)}.dm-cite .hero .ex{grid-column:2;grid-row:3/6}.dm-cite .hero .facts{margin-top:48px}
+.dm-cite nav{padding-block:0 28px;color:var(--mu)}.dm-cite nav a:hover{color:#fff}
+.dm-cite .cta a,.dm-cite .lw button,.dm-cite .x{border-color:#f3f3f310;border-radius:12px;background:#1414149c;color:#f3f3f3b8;font-weight:500;transition:.3s}.dm-cite .cta a:hover,.dm-cite .lw button:hover{background:#f3f3f310;color:#fff}
+.dm-cite .cta a.p,.dm-cite .lw button.p,.dm-cite .lw-tabs [aria-pressed=true],.dm-cite .lw-tabs [aria-pressed=true]:hover{background:#f3f3f31c;border-color:#f3f3f330;color:#fff}
+.dm-cite .lw button{border-color:#f3f3f330}.dm-cite .lw-tabs button:first-child{border-radius:12px 0 0 12px}.dm-cite .lw-tabs button+button{border-radius:0 12px 12px 0}
+.dm-cite :is(.ex,.facts,.panel,.now div,.ev,.tri>div,.big>div,.ver>div,.fl li,.lw-pc,.lw-send,.lw-end,.lw-hide input),.dm-cite .w1 :is(.panel,.now div,.tri>div,.big>div,.ver>div){background:var(--dm-card);border-color:var(--ln)}
+.dm-cite :is(.ex,.facts,.panel,.now div,.ev,.tri>div,.big>div,.risk>div,.lw-pc,.lw-send,.lw-out,.lw-end){border-radius:16px}.dm-cite .fl li,.dm-cite .ver>div,.dm-cite .lw-doc,.dm-cite .lw-end pre{border-radius:12px}
+.dm-cite .ver>div{border-left-color:var(--dm-sec)}.dm-cite .ver>div+div{border-left-color:#555}.dm-cite .fl li.on{border-color:var(--dm-sec)}.dm-cite .story{border-top:1px solid var(--dm-sec)}
+.dm-cite .risk>div{border-color:#5a2c28}.dm-cite .lw-pc,.dm-cite .lw-end{border:1px solid #ffffff38}.dm-cite .lw-out{border-color:#ffffff30}.dm-cite .lw-doc,.dm-cite .lw-end pre{background:var(--dm-bg)}
+.dm-cite [data-hit].on{background:#4a3a12;box-shadow:0 0 0 3px #4a3a12}.dm-cite .lw .stay{color:#8b8b8b}.dm-cite .lw .go{background:none}.dm-cite .lw-hide input{color:var(--ink);border-color:#ffffff40}
+.dm-cite :is(.dec,.fold,.cmp .hd,table.t th){border-color:#ffffff26}.dm-cite .fold:last-of-type{border-bottom-color:#ffffff26}.dm-cite .facts dd a{text-decoration-color:#ffffff50}
+.dm-cite :is(.dec h3,.vrow h3,h3.s,.lw-h h4){font-weight:600}.dm-cite .dec h3{font-size:24px}.dm-cite .dec h3 b{color:var(--dm-sec);font-weight:500}.dm-cite .big b,.dm-cite .risk b{font-weight:600}.dm-cite .big.f b{font-size:34px;white-space:nowrap}.dm-cite .big.f b small{font-size:15px}
+.dm-cite .ev .st{background:none;padding-left:0}.dm-cite .ev img{border-color:var(--ln);border-radius:12px}.dm-cite .vid,.dm-cite .two figure img,.dm-cite .lw-rec img,.dm-cite .n8f img{border-color:var(--ln);border-radius:16px}
+.dm-cite .nd.on .a,.dm-cite .nd.on .b{fill:#101010}.dm-cite .nd{--b:#1d1d1d}.dm-cite .sys svg{font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}.dm-cite svg .l{stroke:#8a8a8a}.dm-cite svg [fill="#fff"]{fill:var(--dm-card)}.dm-cite svg [stroke="#dde2e5"]{stroke:#ffffff26}
+.dm-cite .w1 .ev,.dm-cite .w1 .panel,.dm-cite #tech .panel{background:var(--dm-card);--pb:var(--dm-card)}
+.dm-cite dialog{background:var(--dm-card);border-color:#ffffff30;border-radius:16px}.dm-cite dialog::backdrop{background:#000000b0}.dm-cite .x{border:0;background:none}
+.dm-cite .pn{top:96px}.dm-cite footer{border-top:0;padding-block:32px 48px;text-align:center}
+.dm-cite .dk-coach{top:0!important}
+/* 核对台本身是产品界面，保持原来的浅色和字体 */
+.dm-cite .dk{color-scheme:light;--ink:#1f272d;--mu:#5b656d;--ln:#dde2e5;--so:#eef1f3;--bg:#f4f6f7;--red:#b3261e;--sl:#34495a;--ai:#245a8c;--ai-b:#e4eef7;--ai-l:#8fb3d3;--pg:#3f5260;--pg-b:#e4eaed;--pg-l:#9fb0bb;--hu:#875509;--hu-b:#faeed8;--hu-l:#dcb679;--ok:#23693f;--ok-b:#e3f2e8;--red-b:#fbe8e6;color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;border-radius:16px;border-color:transparent}
+@media(max-width:900px){.dm-cite .hero{grid-template-columns:minmax(0,1fr)}.dm-cite .hero .ex{grid-column:1;grid-row:auto;margin-top:28px}.dm-cite .hero .facts{margin-top:16px}}
+@media(max-width:767px){.dm-cite .in{padding-inline:24px}.dm-cite .hero{padding-block:48px 28px;gap:0}.dm-cite .hero .lead{font-size:16px;line-height:26px}.dm-cite .cta{margin-top:20px}.dm-cite .cta a{padding:8px 11px;font-size:14px}.dm-cite .hero{grid-template-rows:none}.dm-cite .ask{margin-top:16px}.dm-cite nav{padding-bottom:16px}}
+
+/* ---------- 德扑复盘 ---------- */
+.dm-poker{--bg:#101010;--ink:#dfdfdf;--sub:#9c9c9c;--soft:#1a1a1a;--line:#ffffff1a;--mid:#6a6a6a}
+.dm-poker .soft{background:none}
+.dm-poker :is(section,header,footer,nav){padding-inline:max(80px,calc((100% - 1024px)/2))}.dm-poker section.wide{padding-inline:max(80px,calc((100% - 1280px)/2))}.dm-poker section.wide>:is(h2,p){margin-inline:max(0px,calc((100% - 1024px)/2))!important}
+.dm-poker section,.dm-poker footer{padding-block:48px;border-top:1px solid #ffffff10}.dm-poker header{padding-block:144px 28px}
+.dm-poker header .lead{max-width:none;margin:0 0 12px!important;font-size:20px;line-height:32px;color:var(--sub)}
+.dm-poker nav{background:none;border-bottom:0;padding-block:0 12px}.dm-poker nav a:hover{color:#fff}
+.dm-poker .btn{min-height:46px;border:1px solid #f3f3f330;border-radius:12px;background:#f3f3f31c;color:#fff;font-weight:500;transition:.3s}.dm-poker .btn.b{border-color:#f3f3f318;background:#1414149c;color:#f3f3f3b8}.dm-poker .btn:hover{background:#f3f3f328;color:#fff}
+.dm-poker .bar [aria-pressed=true]{border-color:var(--dm-sec);background:#241a38;color:#fff}.dm-poker #demo .hold .btn{background:#101010e6}
+.dm-poker section>h3{font-size:24px;font-weight:600}.dm-poker :is(.run,.ag) h3{font-weight:600}.dm-poker thead th{border-bottom:1px solid #ffffff50}
+/* 导航占了顶部 96px，画布相应变矮，六步引导的按钮才不会掉出屏幕 */
+.dm-poker #demo iframe{height:min(calc(100vh - 170px),900px)}
+.dm-poker .no{background:none;color:var(--dm-sec);text-align:left;min-width:1em;font-weight:500;font-size:1em}
+.dm-poker #demo,.dm-poker :is(figure,.run,.ag,.steps3) img{border-radius:16px}.dm-poker :is(.run,.ag,.pair.full,.steps3) img{border-color:transparent}
+.dm-poker .duty>div,.dm-poker header .shot{border-radius:12px}.dm-poker .fl li{border-radius:12px}.dm-poker .fl,.dm-poker .duty{gap:8px}
+@media(max-width:767px){.dm-poker :is(section,header,footer,nav),.dm-poker section.wide{padding-inline:24px}.dm-poker header{padding-block:48px 20px}.dm-poker header .lead{font-size:16px;line-height:26px}.dm-poker .go .btn{padding-inline:14px}.dm-poker dl.meta{grid-template-columns:minmax(0,1fr);gap:10px}.dm-poker dl.meta>div{display:grid;grid-template-columns:5em minmax(0,1fr)}}

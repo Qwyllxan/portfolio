@@ -1,0 +1,190 @@
+{
+ "GTO Fisher": [
+  [
+   "写对手打法",
+   "推断",
+   "在同一对话用一句话写对手假设，例如「BTN 这条河牌线空气下注减半，先给我看锁定方案，不要锁我的跟注和弃牌」",
+   "https://gtofisher.com/zh-CN/demos#exploit"
+  ],
+  [
+   "出锁定草稿",
+   "视频",
+   "AI 生成节点锁定草稿，预览原频率到新频率（公开回放 44.76% → 30%，30% 是 Fisher 自己给的数，不是用户指定的）",
+   "https://gtofisher.com/zh-CN/demos#exploit"
+  ],
+  [
+   "确认应用",
+   "文档",
+   "展开组合核对改了哪些牌，再确认应用（指南里的按钮是「应用全部改动」，公开回放里没看到这个按钮名）",
+   "https://gtofisher.com/zh-CN/guides/ai-node-lock"
+  ],
+  [
+   "等重解",
+   "文档",
+   "等重新求解",
+   "https://gtofisher.com/zh-CN/guides/ai-node-lock"
+  ],
+  [
+   "看新答案",
+   "视频",
+   "读「原值 → 新值」结论卡，找自己这手的新频率和 EV（没写就追问）",
+   "https://gtofisher.com/zh-CN/demos#exploit"
+  ]
+ ],
+ "GTOpen": [
+  [
+   "进 Browse",
+   "文档",
+   "点 OPEN IN BROWSE 带着自己的手进 Browse",
+   "https://github.com/MatthewPDingle/GTOpen/blob/a4a55cb680de3d03ee9d6e2459c15222976b796b/web/js/my_hands.js#L1053"
+  ],
+  [
+   "等重解",
+   "文档",
+   "等它重新求解",
+   "https://github.com/MatthewPDingle/GTOpen/blob/master/CHANGELOG.md"
+  ],
+  [
+   "记下原数",
+   "推断",
+   "先记下自己这手原来的跟注 EV（锁完会被新数盖掉）",
+   "没出处（没查到锁前锁后 EV 并排，照操作推断）"
+  ],
+  [
+   "点对手节点",
+   "推断",
+   "在行动条点对手下注的那一格",
+   "https://github.com/MatthewPDingle/GTOpen/blob/a4a55cb680de3d03ee9d6e2459c15222976b796b/docs/using_gtopen.md；https://github.com/MatthewPDingle/GTOpen/blob/a4a55cb680de3d03ee9d6e2459c15222976b796b/web/js/browse.js"
+  ],
+  [
+   "改对手频率",
+   "文档",
+   "在 FILTERS 页签选要改的牌类，展开 NODE LOCKING，点 the hands your filters show，框里已填好现在的百分比，自己算好新频率填进去，点 LOCK FILTERED HANDS",
+   "https://github.com/MatthewPDingle/GTOpen/blob/a4a55cb680de3d03ee9d6e2459c15222976b796b/web/js/browse.js#L1574"
+  ],
+  [
+   "求应对",
+   "文档",
+   "点后面自己面对下注那一格，点 EXPLOIT（不用求解，直接出最佳应对）或 RE-SOLVE（双方都调整，要等）",
+   "https://github.com/MatthewPDingle/GTOpen/blob/master/docs/using_gtopen.md"
+  ],
+  [
+   "看新答案",
+   "推断",
+   "指向自己这手的格子，看新的最佳应对和跟注、弃牌的 EV，和记下的旧数比",
+   "没出处（没查到锁前锁后 EV 并排，照操作推断）"
+  ]
+ ],
+ "GTO Wizard": [
+  [
+   "点 Study",
+   "文档",
+   "在这手牌上点 Study，进到求解库里这手牌的局面，公共牌和行动线已经填好。停在哪一步没查到；没停在自己那一步，就在行动线上点过去",
+   "https://blog.gtowizard.com/redesigned_analyzer_and_upgraded_gto_reports/ ; https://help.gtowizard.com/tips-and-tricks-to-study-analyzed-hands/"
+  ],
+  [
+   "新建自定义解",
+   "文档",
+   "预解库不能直接锁：点左上角解法选择器，进 Custom Solutions 页签，新建一个解",
+   "https://help.gtowizard.com/how-to-build-custom-solutions/ ; https://help.gtowizard.com/how-to-use-nodelocking/"
+  ],
+  [
+   "PREFILL 导入",
+   "文档",
+   "点 PREFILL，自己选一套预解、位置和翻前行动，把双方范围、筹码和底池导进来",
+   "https://help.gtowizard.com/how-to-build-custom-solutions/"
+  ],
+  [
+   "填牌",
+   "文档",
+   "选翻牌（范围、筹码、底池已由 PREFILL 带进来）",
+   "https://help.gtowizard.com/how-to-build-custom-solutions/"
+  ],
+  [
+   "建下注树",
+   "文档",
+   "在 Bet sizes 里设下注尺度（Automatic、Dynamic、Fixed 三选一；要还原实战尺度得用 Fixed 自己填），点求解",
+   "https://help.gtowizard.com/how-to-build-custom-solutions/"
+  ],
+  [
+   "等求解",
+   "文档",
+   "等求解，帮助页说几秒",
+   "https://help.gtowizard.com/how-to-build-custom-solutions/"
+  ],
+  [
+   "重走翻牌",
+   "推断",
+   "在行动线上照原样点翻牌行动，选转牌（一次只解一条街，推断到新一条街要再现算）",
+   "https://help.gtowizard.com/how-to-use-nodelocking/"
+  ],
+  [
+   "重走转牌",
+   "推断",
+   "照原样点转牌行动，选河牌",
+   "https://help.gtowizard.com/how-to-use-nodelocking/"
+  ],
+  [
+   "走到河牌",
+   "推断",
+   "点河牌行动，走到对手下注的节点",
+   "https://help.gtowizard.com/how-to-use-nodelocking/"
+  ],
+  [
+   "锁对手打法",
+   "文档",
+   "悬停这个节点点锁形图标，按手牌、牌型或整体频率改对手的打法，提交（按钮名帮助页写 Nodelock，新版截图写 Apply；旁边可选 Lock previous nodes）",
+   "https://help.gtowizard.com/how-to-use-nodelocking/ ; https://blog.gtowizard.com/now_live_3_way_solving_nodelocking_2_0_and_50k_icm_ft_sims/ ; https://blog.gtowizard.com/redesigned_analyzer_and_upgraded_gto_reports/"
+  ],
+  [
+   "等重解",
+   "文档",
+   "等重新求解，帮助页说几秒内",
+   "https://help.gtowizard.com/how-to-use-nodelocking/"
+  ],
+  [
+   "看新答案",
+   "文档",
+   "走到自己的节点，悬停自己这手看新的频率和 EV；点 Compare Nodes 看锁前锁后左右并排，可切到 EV",
+   "https://help.gtowizard.com/how-to-use-nodelocking/"
+  ]
+ ],
+ "PioSOLVER（PioViewer）": [
+  [
+   "记下原数",
+   "推断",
+   "先抄下改之前 A♠T♦ 的跟注 EV，或把树另存一份",
+   "https://piosolver.com/docs/viewer/node_locking"
+  ],
+  [
+   "退到对手节点",
+   "推断",
+   "路径条退回河牌 BTN 决定点（BB 过牌后）",
+   "https://piosolver.com/docs/viewer/node_locking"
+  ],
+  [
+   "开锁定窗口",
+   "推断",
+   "打开 Set and Lock Strategy 窗口（打开它的按钮名没查到）",
+   "https://piosolver.com/docs/viewer/node_locking"
+  ],
+  [
+   "改频率并锁住",
+   "文档",
+   "选出要改的牌（手牌格、Range Explorer 或表达式框），拖 BET 150% 滑条或填数；点 Lock 或 Lock All 锁住，再点 Save and Close 才写进树",
+   "https://piosolver.com/docs/viewer/node_locking"
+  ],
+  [
+   "等重解",
+   "推断",
+   "重解：文档只写锁住后再解一次，按快速上手应是回建树页点 Go，够精度点 Stop",
+   "https://piosolver.com/docs/viewer/node_locking ; https://piosolver.com/docs/"
+  ],
+  [
+   "看新答案",
+   "推断",
+   "回 Browser 走到 BET 150%，点 Strategy+EV 看 A♠T♦，和抄下的数比",
+   "https://piosolver.com/docs/viewer/node_locking"
+  ]
+ ]
+}

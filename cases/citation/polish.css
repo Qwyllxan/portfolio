@@ -1,0 +1,103 @@
+/* citation page only: reading order, sticky contents, section 1 and results */
+/* the site nav is fixed at top:24px, about 48px tall, above 767px; at the bottom below */
+.dm-cite{--cite-top:80px}
+@media(max-width:767px){.dm-cite{--cite-top:0px}}
+.dm-cite [id]{scroll-margin-top:52px}
+
+/* hero: case.css flattens .hero>div with display:contents and fixes rows; undo both here.
+   Desktop: title, sentence and actions on the left, the quoted pair on the right, both centred. */
+.dm-cite .hero{grid-template-columns:minmax(0,1fr) minmax(0,440px);grid-template-rows:1fr auto auto 1fr;grid-template-areas:". ex" "t ex" "b ex" ". ex";gap:0 64px;align-items:stretch;padding-block:120px 56px}
+.dm-cite .hero>div.h-t{display:block;grid-area:t;align-self:end}
+.dm-cite .hero>div.h-b{display:block;grid-area:b;align-self:start}
+.dm-cite .hero .ex{grid-area:ex;align-self:center;margin:0;width:100%}
+.dm-cite .hero .dm-eye{margin-bottom:12px}
+html[lang] .dm-cite .hero h1{font-size:clamp(40px,4.2vw,60px);margin:0 0 20px;overflow-wrap:break-word}
+html[lang=en] .dm-cite .hero h1{font-size:clamp(32px,3.4vw,48px)}
+.dm-cite .hero .lead{max-width:32em}
+.dm-cite .hero .ex q{overflow-wrap:break-word}
+@media(max-width:900px){
+.dm-cite .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"t" "ex" "b";row-gap:20px;padding-block:72px 40px}
+.dm-cite .hero>div.h-t,.dm-cite .hero>div.h-b,.dm-cite .hero .ex{align-self:start}
+html[lang] .dm-cite .hero h1{font-size:40px;margin-bottom:0}
+html[lang=en] .dm-cite .hero h1{font-size:34px}
+.dm-cite .hero .cta{margin-top:16px}
+}
+@media(max-width:767px){
+.dm-cite .hero{row-gap:16px;padding-block:28px 24px}
+.dm-cite .hero .dm-eye{margin-bottom:8px}
+html[lang] .dm-cite .hero h1{font-size:clamp(24px,7.4vw,30px);line-height:1.25}
+html[lang=en] .dm-cite .hero h1{font-size:26px}
+.dm-cite .hero .ex{padding:14px 16px}
+.dm-cite .hero .ex div{padding-bottom:10px}.dm-cite .hero .ex div+div{padding-top:10px}
+.dm-cite .hero .ex q{font-size:16px;line-height:1.45}
+.dm-cite .hero .ex small{font-size:13.5px}
+.dm-cite .hero .ex figcaption{padding-top:10px;font-size:14px}.dm-cite .hero .ex .st{margin-bottom:4px}
+.dm-cite .hero .lead{font-size:16px;line-height:26px}
+.dm-cite .hero .cta{margin-top:14px}
+}
+
+/* page contents: sticks just below the fixed site nav, under its z-index 100 */
+.dm-cite nav.toc{display:block;position:sticky;top:var(--cite-top);z-index:90;padding:0;background:var(--bg);border-bottom:1px solid var(--ln)}
+.dm-cite nav.toc .in{display:flex;align-items:center;gap:18px;padding-block:8px}
+.dm-cite nav.toc .ls{gap:28px;padding-block:6px}
+.dm-cite nav.toc .ls a{font-weight:600}
+.dm-cite .pn{top:calc(var(--cite-top) + 72px)}
+
+/* section 1: two citations, one rule, then the replay */
+.dm-cite .rule{font-size:clamp(18px,1.8vw,21px);font-weight:700;line-height:1.5;max-width:40em;margin:-12px 0 26px}
+.dm-cite .pair{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.dm-cite .pair .ev .st{margin-top:8px}
+.dm-cite .try{margin:clamp(44px,5vw,64px) 0 16px}
+.dm-cite .try h3{font-size:clamp(21px,2.3vw,26px);line-height:1.25}
+.dm-cite .try p{margin-top:8px;max-width:46em}
+.dm-cite .try .chip{margin-right:6px;vertical-align:1px}
+.dm-cite #video{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);margin-top:36px}
+.dm-cite #video p a,.dm-cite .why .go,.dm-cite .vline a,.dm-cite .scope a{text-underline-offset:4px;font-weight:600}
+.dm-cite #app .cmp{margin-top:6px}
+
+/* privacy trade-off */
+.dm-cite #d2>.dg{margin-bottom:clamp(32px,4vw,48px)}
+.dm-cite .why p+p{margin-top:12px}
+.dm-cite .why p:first-child{font-size:clamp(18px,1.8vw,20px);font-weight:700;line-height:1.5}
+.dm-cite .sendnote{margin-top:14px}
+
+/* results: risk and version limit first, full scores folded */
+.dm-cite .lead2>p:first-child{font-size:clamp(18px,1.8vw,21px);font-weight:700;line-height:1.5;max-width:40em}
+.dm-cite .lead2 .vtag{display:inline-block;margin:10px 0 24px;padding:3px 12px;border-left:4px solid var(--hu);font-weight:600}
+.dm-cite .vline{margin-top:14px;color:var(--mu);font-size:15.5px}
+.dm-cite #scores .ver{margin-top:6px}
+.dm-cite .scope{margin-top:clamp(36px,4vw,52px);border-top:3px solid var(--sl);padding-top:18px}
+.dm-cite .scope h3{font-size:20px;margin-bottom:10px}
+.dm-cite .scope ul{margin:0;padding-left:1.2em;max-width:48em}
+.dm-cite .scope li{margin:8px 0}
+.dm-cite .scope li a{margin-left:6px}
+.dm-cite .scope .by{margin-top:16px;color:var(--mu)}
+
+/* reference: folds that used to be full sections */
+.dm-cite #tech .fold .bd>.panel:first-child,.dm-cite #tech .fold .bd>.tri:first-child{margin-top:4px}
+.dm-cite #tech .fold .story{margin-top:4px}
+
+@media(max-width:900px){
+.dm-cite .pair,.dm-cite #video{grid-template-columns:minmax(0,1fr)}
+.dm-cite nav.toc .ls{gap:22px}
+}
+@media(max-width:760px){
+.dm-cite .rule{margin:-14px 0 20px}
+.dm-cite nav.toc .in{padding-block:2px}
+.dm-cite .lead2 .vtag{margin-bottom:18px}
+}
+@media print{.dm-cite nav.toc{display:none}}
+
+@media(min-width:768px) and (max-width:900px){.dm-cite .hero{padding-top:110px}}
+@media(min-width:901px) and (max-width:1100px){.dm-cite .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:28px}}
+@media(max-width:430px){.dm-cite .dk-intro h2,.dm-cite .dk-intro h3{font-size:22px}}
+
+/* results: attempts to break it */
+.dm-cite .brk{margin-top:clamp(40px,4.5vw,60px)}
+.dm-cite .brk h3{font-size:clamp(21px,2.3vw,26px);line-height:1.25;margin:0 0 10px}
+.dm-cite .brk-s{max-width:46em;margin-bottom:20px}
+.dm-cite .brk .risk>.fine{background:none;border-color:var(--ln)}
+.dm-cite .brk .risk>.fine b{color:var(--ink)}
+.dm-cite .brk .scroll{margin-top:20px}
+.dm-cite .brk .vtag{margin:20px 0 8px;padding:3px 12px;border-left:4px solid var(--hu);font-weight:600}
+.dm-cite .hero .by{margin-top:12px;font-size:16px;color:var(--mu)}

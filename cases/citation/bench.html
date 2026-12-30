@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>核对台 · 路径效率试验</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark}
+body{margin:0;background:#101010;color:#f4f4f5;font:14px/1.6 Inter,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1080px;margin:auto;padding:24px}
+header,form,.v,.k{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between}
+h1{margin:0;font-size:18px;font-weight:600}
+p{margin:8px 0 14px;color:#a1a1aa}
+a{color:#7aa2ff}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.c{border:1px solid #2a2a2d;border-radius:7px;padding:14px;min-width:0}
+.k{color:#a1a1aa;font-size:12px;min-height:22px}
+.k span{color:#7aa2ff;font-size:14px}
+#quote,#text{margin-top:8px;height:38vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+input,button{height:36px;padding:0 13px;border:1px solid #3a3a3f;border-radius:5px;background:#171719;color:#fff;font:inherit}
+input{width:240px}
+button{cursor:pointer}
+button:hover:enabled{border-color:#7aa2ff}
+button:disabled{opacity:.35;cursor:not-allowed}
+.v button{flex:1;height:42px}
+:focus-visible{outline:2px solid #5b8cff;outline-offset:1px}
+#msg{min-height:22px;margin:10px 0}
+@media(max-width:700px){.g{grid-template-columns:1fr}#quote,#text{height:24vh}}
+</style>
+</head>
+<body>
+<main>
+<header><h1 id="title">核对台 · 路径效率试验</h1><div class="k"><span id="prog"></span><button id="redo" type="button" hidden>重做</button></div></header>
+<p id="help"></p>
+<section id="work" hidden>
+<form id="form"><label for="ref">条款编号</label><input id="ref" autocomplete="off" spellcheck="false"><button id="find">查找</button></form>
+<div class="g">
+<div class="c"><div class="k">待核引文 · 目标编号 <span id="wanted"></span></div><div id="quote" tabindex="0"></div></div>
+<div class="c"><div class="k">证据全文 · 当前编号 <span id="doc"></span></div><div id="text" tabindex="0"></div></div>
+</div>
+<div id="msg" role="status"></div>
+<div class="v"><button type="button" data-verdict="pass" disabled>逐字一致</button><button type="button" data-verdict="flag" disabled>有改动</button><button type="button" data-verdict="missing" disabled>未找到</button></div>
+</section>
+<button id="export" type="button" hidden>导出 JSON</button>
+</main>
+<script src="tasks.js"></script>
+<script>
+(()=>{
+const $=s=>document.getElementById(s),V=[...document.querySelectorAll('[data-verdict]')];
+const mode=new URLSearchParams(location.search).get('mode'),S=window.SET;
+if(mode!=='manual'&&mode!=='assist'){
+$('help').innerHTML='请选择路径：<a href="?mode=manual">手动检索</a> · <a href="?mode=assist">证据预定位</a>';return}
+$('title').textContent='核对台 · '+(mode==='manual'?'手动检索':'证据预定位');
+if(!S||!Array.isArray(S.docs)||!Array.isArray(S.tasks)||!S.tasks.length){
+$('help').textContent='未读到有效任务，请检查同目录下的 tasks.js。';return}
+$('help').textContent=(mode==='manual'?'按目标编号查找证据，':'系统会预先定位证据；无定位或编号不符时，请手动查找。')+'对照引文与全文后选择结论。找到目标编号，或手动查找目标编号无结果后，才可判断。点击结论即记录并进入下一题。';
+const docs=new Map(S.docs.map(d=>[String(d.id),String(d.text)]));
+let i,out,startTime,lookups;
+const lock=b=>V.forEach(x=>x.disabled=b);
+function show(id,auto){
+const want=String(S.tasks[i].ref),hit=docs.has(id),same=id===want;
+$('doc').textContent=hit?id:'';
+$('text').textContent=hit?docs.get(id):'';
+$('text').scrollTop=0;
+lock(!(same&&(hit||!auto)));
+$('msg').textContent=!id?(auto?'无预定位，请手动查找。':'请输入条款编号。')
+:hit?(same?'已定位目标编号，可以判断。':'当前编号与目标不符，请手动查找目标编号。')
+:auto?'预定位未命中，请手动查找目标编号。'
+:'未命中：'+id+(same?'。查无结果，可以判断。':'。输入与目标编号不符，请重新查找。');
+}
+function load(){
+const t=S.tasks[i],end=!t;
+$('work').hidden=end;$('export').hidden=!end;
+$('prog').textContent=end?'已完成 '+out.length+' 题':'第 '+(i+1)+' / '+S.tasks.length+' 题';
+if(end){lock(true);
+const seconds=(performance.now()-startTime)/1000;
+const hits=out.filter((o,j)=>{const a=S.tasks[j],s=docs.get(a.ref);return o.verdict===(!s?'missing':s===a.quote?'pass':'flag')}).length;
+$('prog').textContent='用时 '+seconds.toFixed(1)+' 秒 · 手动查找 '+lookups+' 次 · 符合标注 '+hits+'/'+out.length;$('help').textContent='本次计时从题目载入至最后一题作答。可导出记录。重复做题会产生记忆效应。';$('export').focus();return}
+$('wanted').textContent=t.ref;$('quote').textContent=t.quote;$('quote').scrollTop=0;$('ref').value='';
+if(mode==='assist')show(t.hint==null?'':String(t.hint),true);
+else{show('',true);$('msg').textContent='请输入目标编号并查找。'}
+$('ref').focus();
+}
+const help=$('help').textContent;
+function start(){startTime=performance.now();lookups=0;i=0;out=[];$('help').textContent=help;load()}
+$('form').onsubmit=e=>{e.preventDefault();lookups++;show($('ref').value.trim(),false)};
+V.forEach(b=>b.onclick=e=>{
+if(e.detail>1)return;
+out.push({id:S.tasks[i].id,verdict:b.dataset.verdict});i++;load()});
+$('redo').hidden=false;
+$('redo').onclick=()=>{if(!out.length||confirm('重做会清除本轮记录，确定吗？'))start()};
+$('export').onclick=()=>{
+const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));
+a.href=u;a.download='bench-'+mode+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+start();
+const link=document.createElement('a');link.href='bench.html?mode='+(mode==='assist'?'manual':'assist');link.textContent=mode==='assist'?'切换到手动检索':'切换到证据预定位';link.style.cssText='display:inline-block;margin:24px 0';
+$('export').after(document.createElement('br'),link);
+})();
+</script>
+</body>
+</html>

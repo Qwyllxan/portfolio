@@ -1,0 +1,37 @@
+/* 德扑案例页第 13 版：只补新增结构的样式，沿用 index.html 里的变量 */
+.btn.mo{display:none}
+header .go{margin:24px 0 0}
+.hero1{margin:32px 0 0}.hero1>figcaption{max-width:720px;font-size:15px;line-height:1.7;margin-top:12px}
+/* 三种状态的节点串：黄色是新增，虚线是重新计算 */
+.run .ns{margin:4px 0 14px;max-width:none}.ns .re{box-shadow:inset 0 0 0 2px var(--key);background:var(--bg)}
+.nk{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;color:var(--sub);margin:0 0 4px!important}.nk i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;border-radius:2px}.nk .on{background:var(--key)}.nk .re{box-shadow:inset 0 0 0 2px var(--key)}
+section>.pair.full{margin:20px 0 12px}
+/* Agent：要求 → 预览 → 确认后 */
+.arc{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,5fr);gap:16px;align-items:start}.arc figure{margin:0}.arc img{border:1px solid var(--line)}
+.arc .say{background:var(--soft);padding:16px 18px;border-radius:4px;display:grid;gap:8px}.arc q{font-size:18px;line-height:1.5;font-weight:600}.arc q::before{content:"“"}.arc q::after{content:"”"}
+.dc.src{margin-top:24px;grid-template-columns:7em 1fr}.dc.src dt{color:var(--ink);font-weight:600}
+#agent details.more ul{font-size:15px}
+.scope{font-size:18px;max-width:720px}.scope b{display:block;margin-bottom:4px}
+#try .tip{margin:0 0 12px}
+@media(max-width:900px){.arc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.btn.mo{display:inline-flex}.dc.src{grid-template-columns:1fr}header .go{margin-top:16px}.hero1{margin-top:20px}.hero1>figcaption{font-size:14px}.run .ns{font-size:13px}.ns span:not(:last-child){margin-right:12px}.ns span:not(:last-child)::after{width:12px}}
+
+/* 第 14 版：紫色只做重点色；首屏双栏；需求研究 */
+.dm-poker{--key:#a78bfa;--on:#15171b}.dm-poker .no{background:var(--key);color:var(--on)}
+.hero2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(28px,4vw,56px);align-items:center}.hero2>.dm-eye{grid-column:1/-1}
+.hero2 h1{margin-bottom:6px}.h-sub{font-size:clamp(19px,2vw,23px);font-weight:600;margin:0 0 18px}.hero2 .lead{font-size:18px;line-height:1.75;margin-bottom:14px}
+.h-meta{font-size:14px;color:var(--sub);margin:0 0 6px}.h-ev{font-size:15px;margin:0}.h-ev a{color:var(--key);text-decoration-color:color-mix(in srgb,var(--key) 50%,transparent)}
+.hero2 .hero1{margin:0}
+.lead2{font-size:19px;line-height:1.7;font-weight:600;max-width:720px}
+.rs{max-width:880px;margin:20px 0 12px;border-top:2px solid var(--ink)}.rs>div{display:grid;grid-template-columns:6em minmax(0,1.3fr) minmax(0,1fr);gap:6px 24px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rs-h span{font-size:14px;color:var(--sub)}.rs-r span:first-child{font-weight:600}.rs-r b{font-size:26px;font-variant-numeric:tabular-nums;margin-right:12px;color:var(--key)}.rs-r span:last-child{font-weight:600}
+.lk{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px}.lk a{text-underline-offset:4px}.lk a::after{content:" →"}
+@media(max-width:1000px){.hero2{grid-template-columns:minmax(0,1fr)}.hero2 .hero1{margin-top:24px}}
+@media(max-width:600px){.rs>div{grid-template-columns:minmax(0,1fr);gap:2px}.rs-h{display:none!important}.rs-r b{font-size:22px}.hero2 .lead{font-size:16px}}
+
+/* integration */
+@media(max-width:600px){.dm-poker header h1{font-size:clamp(27px,8.5vw,36px)}.dm-poker header h1 span{display:block}}
+@media(min-width:768px){.dm-poker #try .bar{scroll-margin-top:8px}}
+
+.hero2 .by{font-size:16px;color:var(--dm-mu,#f3f3f398);margin:0 0 14px}
+@media(max-width:1000px){.hero2 .productviews{margin-top:24px}}

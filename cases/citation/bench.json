@@ -1,0 +1,362 @@
+[
+  {
+    "pair": 1,
+    "mode": "manual",
+    "ms": 841,
+    "actions": 37,
+    "lookups": 12,
+    "correct": 12,
+    "fallback": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "pair": 1,
+    "mode": "assist",
+    "ms": 573,
+    "actions": 21,
+    "lookups": 4,
+    "correct": 12,
+    "fallback": [
+      3,
+      5,
+      7,
+      10
+    ]
+  },
+  {
+    "pair": 2,
+    "mode": "assist",
+    "ms": 568,
+    "actions": 21,
+    "lookups": 4,
+    "correct": 12,
+    "fallback": [
+      3,
+      5,
+      7,
+      10
+    ]
+  },
+  {
+    "pair": 2,
+    "mode": "manual",
+    "ms": 841,
+    "actions": 37,
+    "lookups": 12,
+    "correct": 12,
+    "fallback": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "pair": 3,
+    "mode": "manual",
+    "ms": 839,
+    "actions": 37,
+    "lookups": 12,
+    "correct": 12,
+    "fallback": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "pair": 3,
+    "mode": "assist",
+    "ms": 570,
+    "actions": 21,
+    "lookups": 4,
+    "correct": 12,
+    "fallback": [
+      3,
+      5,
+      7,
+      10
+    ]
+  },
+  {
+    "pair": 4,
+    "mode": "assist",
+    "ms": 571,
+    "actions": 21,
+    "lookups": 4,
+    "correct": 12,
+    "fallback": [
+      3,
+      5,
+      7,
+      10
+    ]
+  },
+  {
+    "pair": 4,
+    "mode": "manual",
+    "ms": 839,
+    "actions": 37,
+    "lookups": 12,
+    "correct": 12,
+    "fallback": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "pair": 5,
+    "mode": "manual",
+    "ms": 836,
+    "actions": 37,
+    "lookups": 12,
+    "correct": 12,
+    "fallback": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "pair": 5,
+    "mode": "assist",
+    "ms": 568,
+    "actions": 21,
+    "lookups": 4,
+    "correct": 12,
+    "fallback": [
+      3,
+      5,
+      7,
+      10
+    ]
+  },
+  {
+    "pair": 6,
+    "mode": "assist",
+    "ms": 574,
+    "actions": 21,
+    "lookups": 4,
+    "correct": 12,
+    "fallback": [
+      3,
+      5,
+      7,
+      10
+    ]
+  },
+  {
+    "pair": 6,
+    "mode": "manual",
+    "ms": 837,
+    "actions": 37,
+    "lookups": 12,
+    "correct": 12,
+    "fallback": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "pair": 7,
+    "mode": "manual",
+    "ms": 838,
+    "actions": 37,
+    "lookups": 12,
+    "correct": 12,
+    "fallback": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "pair": 7,
+    "mode": "assist",
+    "ms": 571,
+    "actions": 21,
+    "lookups": 4,
+    "correct": 12,
+    "fallback": [
+      3,
+      5,
+      7,
+      10
+    ]
+  },
+  {
+    "pair": 8,
+    "mode": "assist",
+    "ms": 571,
+    "actions": 21,
+    "lookups": 4,
+    "correct": 12,
+    "fallback": [
+      3,
+      5,
+      7,
+      10
+    ]
+  },
+  {
+    "pair": 8,
+    "mode": "manual",
+    "ms": 839,
+    "actions": 37,
+    "lookups": 12,
+    "correct": 12,
+    "fallback": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "pair": 9,
+    "mode": "manual",
+    "ms": 841,
+    "actions": 37,
+    "lookups": 12,
+    "correct": 12,
+    "fallback": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "pair": 9,
+    "mode": "assist",
+    "ms": 571,
+    "actions": 21,
+    "lookups": 4,
+    "correct": 12,
+    "fallback": [
+      3,
+      5,
+      7,
+      10
+    ]
+  },
+  {
+    "pair": 10,
+    "mode": "assist",
+    "ms": 574,
+    "actions": 21,
+    "lookups": 4,
+    "correct": 12,
+    "fallback": [
+      3,
+      5,
+      7,
+      10
+    ]
+  },
+  {
+    "pair": 10,
+    "mode": "manual",
+    "ms": 839,
+    "actions": 37,
+    "lookups": 12,
+    "correct": 12,
+    "fallback": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  }
+]

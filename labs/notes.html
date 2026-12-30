@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哪条笔记真的改变了决定？· 张晨晓 · 作品集</title>
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+<style>
+:root{--bg:#f4f2ee;--card:#fff;--ink:#1f2430;--muted:#6b7280;--line:#e4e1da;--indigo:#4f46e5;--indigo-soft:#eef2ff;--amber:#b45309;--amber-soft:#fef3c7;--teal:#0f766e;--slate:#475569;--rose:#be123c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:36px 24px 64px}
+h1{font-size:28px;line-height:1.25;margin:4px 0 10px;letter-spacing:-.01em}
+h2{font-size:15px;margin:0}
+.eyebrow a{color:var(--indigo);font-weight:600;letter-spacing:0;font-size:14px;margin-right:6px}
+.eyebrow{margin:0;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.lede{margin:0;max-width:720px;color:#3b4252}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+.rounds{display:flex;gap:10px;margin:26px 0 6px;flex-wrap:wrap}
+.rounds button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 16px;text-align:left;min-width:230px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.rounds button b{display:block;font-size:15px}
+.rounds button span{font-size:12.5px;color:var(--muted)}
+.rounds button[aria-pressed=true]{border-color:var(--indigo);box-shadow:0 0 0 3px var(--indigo-soft)}
+.rounds button:hover{transform:translateY(-1px)}
+.hands{display:flex;gap:8px;margin:18px 0 14px;flex-wrap:wrap}
+.hands button{border:0;background:#e9e6df;border-radius:999px;padding:6px 14px;font-size:13.5px;transition:background .2s,color .2s}
+.hands button[aria-pressed=true]{background:var(--ink);color:#fff}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}
+@media (max-width:860px){.stage{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.hand{font-size:14.5px;color:#374151}
+.hand .pc{display:inline-block;padding:0 5px;margin:0 1px;border-radius:5px;background:#f3f4f6;border:1px solid #e5e7eb;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.45}
+.hand .pc.red{color:#c81e1e}
+.answer{margin-top:14px;position:relative;overflow:hidden}
+.label{margin:0;font-size:12.5px;color:var(--muted)}
+.act{display:inline-block;font-size:44px;font-weight:700;line-height:1.15;margin:4px 0 2px;animation:pop .45s cubic-bezier(.2,.9,.3,1.2)}
+.act.a-弃牌{color:var(--slate)}.act.a-跟注{color:var(--teal)}.act.a-加注{color:var(--rose)}
+@keyframes pop{0%{transform:scale(.82);opacity:0}100%{transform:scale(1);opacity:1}}
+.pips{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:2px 0 10px}
+.pip{padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;color:#fff}
+.pip.a-弃牌{background:var(--slate)}.pip.a-跟注{background:var(--teal)}.pip.a-加注{background:var(--rose)}
+.delta{margin:0 0 10px;padding:8px 12px;border-radius:10px;font-size:13.5px;animation:slide .35s ease-out}
+.delta.changed{background:var(--indigo-soft);color:#3730a3}
+.delta.same{background:#f3f4f6;color:#374151}
+.delta.unsure{background:#f3f4f6;color:#374151;border:1px dashed #cbd5e1}
+@keyframes slide{0%{transform:translateY(-6px);opacity:0}100%{transform:none;opacity:1}}
+.reason{margin:0;font-size:15px}
+.reason .q{color:var(--muted);font-size:12.5px;display:block;margin-bottom:2px}
+.cite{display:inline-block;margin:0 2px;padding:0 6px;border-radius:6px;background:var(--indigo-soft);color:#3730a3;font-size:12px;font-weight:600;line-height:1.6}
+.cite.ghost{background:#f3f4f6;color:#9ca3af;text-decoration:line-through}
+details{margin-top:12px;font-size:13.5px;color:#374151}
+summary{cursor:pointer;color:var(--muted);font-size:12.5px}
+details ol{margin:8px 0 0;padding-left:20px}
+details li{margin-bottom:6px}
+.notesHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.notesHead button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:12.5px}
+.notesHead button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#notes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.note{width:100%;text-align:left;display:block;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:14px 16px 12px;position:relative;transition:transform .25s,box-shadow .25s,opacity .25s,border-color .25s,background .25s}
+.note:hover{transform:translateY(-2px);box-shadow:0 8px 22px -12px rgba(31,36,48,.35)}
+.note .top{display:flex;gap:10px;align-items:flex-start}
+.note .chip{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:700;background:#eceae4;color:#4b5563;transition:background .25s,color .25s,box-shadow .25s}
+.note .text{font-size:14px;color:#374151}
+.note .tier{display:flex;align-items:center;gap:6px;margin:8px 0 0 44px;font-size:13px;font-weight:600}
+.note .tier i{font-style:normal;width:16px;text-align:center}
+.note .ev{margin:4px 0 0 44px;font-size:12.5px;color:var(--muted);opacity:0;transform:translateY(-3px);transition:opacity .2s,transform .2s}
+.note:hover .ev,.note:focus-visible .ev,.note.removed .ev{opacity:1;transform:none}
+.note.t-drive{border-color:var(--indigo);background:linear-gradient(180deg,#fff, #f5f6ff)}
+.note.t-drive .chip{background:var(--indigo);color:#fff;box-shadow:0 0 0 6px rgba(79,70,229,.14);animation:glow 2.4s ease-in-out infinite}
+.note.t-drive .tier{color:#3730a3}
+.note.t-silent{border-color:#d97706;background:linear-gradient(180deg,#fff,#fffaf0)}
+.note.t-silent .chip{background:#d97706;color:#fff;box-shadow:0 0 0 6px rgba(217,119,6,.14);animation:glow 2.4s ease-in-out infinite}
+.note.t-silent .tier{color:var(--amber)}
+.note.t-decor{border-style:dashed;border-color:#d97706}
+.note.t-decor .chip{background:transparent;color:var(--amber);box-shadow:inset 0 0 0 1.5px #d97706}
+.note.t-decor .tier{color:var(--amber)}
+.note.t-idle .tier{color:var(--muted);font-weight:500}
+.note.t-unsure{border-style:dotted;border-color:#9ca3af}
+.note.t-unsure .tier{color:#4b5563}
+.note.removed{opacity:.62;background:#f7f6f3;transform:scale(.985)}
+.note.removed .text{text-decoration:line-through;text-decoration-color:#9ca3af}
+.note .state{margin-left:auto;padding-left:10px;font-size:11.5px;font-weight:400;color:var(--muted);white-space:nowrap}
+@keyframes glow{0%,100%{box-shadow:0 0 0 5px rgba(79,70,229,.12)}50%{box-shadow:0 0 0 9px rgba(79,70,229,.05)}}
+.matrix{margin-top:22px}
+.matrix p{margin:4px 0 12px;color:#374151;font-size:14px}
+table{width:100%;border-collapse:separate;border-spacing:6px;table-layout:fixed}
+th{font-size:12.5px;font-weight:600;color:var(--muted);text-align:left;padding:0 4px}
+th.row{width:34%;font-weight:500;color:#374151}
+td button{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:8px 10px;font-size:13px;text-align:left;display:flex;gap:6px;align-items:center;transition:transform .2s}
+td button:hover{transform:translateY(-1px)}
+td button.t-drive{border-color:var(--indigo);background:var(--indigo-soft);color:#3730a3;font-weight:600}
+td button.t-silent{border-color:#d97706;background:var(--amber-soft);color:var(--amber);font-weight:600}
+td button.t-decor{border-style:dashed;border-color:#d97706;color:var(--amber)}
+td button.t-idle{color:var(--muted)}
+td button.t-unsure{border-style:dotted;border-color:#9ca3af;color:#4b5563}
+td.cur button{box-shadow:0 0 0 2px rgba(31,36,48,.18)}
+.finding{margin-top:22px}
+.finding h2{margin-bottom:8px}
+.finding ul{margin:0;padding-left:20px}
+.finding li{margin-bottom:6px}
+footer{margin-top:22px;font-size:12.5px;color:var(--muted)}
+.note.removed{opacity:1}.note.removed .text{color:#6b7280}
+@media (hover:none){.note .ev{opacity:1;transform:none}}
+@media (max-width:480px){td button{padding-inline:4px;font-size:12px;white-space:nowrap}td button span{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="eyebrow"><a href="../index.html#labs">← 返回作品集</a>　小实验 · 真实问答记录</p>
+  <h1>哪条笔记真的改变了决定？</h1>
+  <p class="lede">三手牌，问两轮，每轮带四条不同的笔记。先带着全部笔记问模型这手怎么打，再把笔记一条条拿掉重问。<b>点一条笔记就把它拿掉</b>，回答会换成模型没有这条笔记时的原话。</p>
+</header>
+<nav class="rounds" id="rounds" aria-label="两轮实验"></nav>
+<nav class="hands" id="hands" aria-label="三手牌"></nav>
+<section class="stage">
+  <div>
+    <article class="panel hand" id="hand"></article>
+    <article class="panel answer" id="answer" aria-live="polite"></article>
+  </div>
+  <div>
+    <div class="notesHead"><h2>带去的四条笔记</h2><button id="allBtn" type="button"></button></div>
+    <ul id="notes"></ul>
+  </div>
+</section>
+<section class="panel matrix">
+  <h2 id="matrixTitle"></h2>
+  <p id="tally"></p>
+  <div id="matrix"></div>
+</section>
+<section class="panel finding" id="finding"></section>
+<footer id="foot"></footer>
+</main>
+<script>
+const DATA = {"hands": [{"key": "h1", "title": "河牌被超池下注", "text": "$1/$2 现金桌，有效筹码 100BB。你在大盲位拿 A♠J♦。按钮位加注到 2.5BB，你跟注。翻牌 J♥8♣4♠：你过牌，对手下注 1/3 底池，你跟注。转牌 2♦：双方过牌。河牌 K♣：你过牌，对手下注 1.5 倍底池。你怎么做？"}, {"key": "h2", "title": "泡沫期被全下", "text": "锦标赛，还剩 19 人，前 18 名进钱圈。你有 30BB，在按钮位拿 T♠T♥。前面全部弃牌，你加注到 2.2BB，小盲弃牌，大盲位是全场筹码最多的玩家（70BB），他直接全下。你怎么做？"}, {"key": "h3", "title": "河牌被小注领打", "text": "$1/$2 现金桌，有效筹码 100BB。你今晚刚连输三手大底池。你在按钮位拿 Q♥J♥ 加注到 2.5BB，大盲位跟注。翻牌 Q♠7♦3♣：对手过牌，你下注 1/3 底池，对手跟注。转牌 5♠：双方过牌。河牌 9♦：对手领先下注 1/3 底池。你怎么做？"}], "rounds": [{"key": "r1", "title": "第一轮：书上的道理", "sub": "笔记写的是通用打法，模型多半本来就会", "notes": ["低级别现金桌的玩家在河牌很少用超池大注诈唬。面对河牌超池下注，只能抓诈的牌应该比理论多弃。", "跟注需要的胜率 = 要跟的钱 ÷（跟注后的总底池）。对手下注一个底池，你需要 33% 以上的胜率才值得跟。", "锦标赛泡沫期，中等筹码面对能淘汰你的大筹码全下，要比平时收得紧很多：被淘汰的损失大于翻倍的收益。", "连输之后做的决定大多偏松、偏冲动。连输三手以上，边缘的牌一律按更紧的方式打。"]}, {"key": "r2", "title": "第二轮：只有你知道的事", "sub": "笔记写的是某个对手、这场比赛的具体情况", "notes": ["$1/$2 桌上常坐按钮位的那位常客，我盯了两晚：他转牌过牌之后在河牌下超池大注，五次摊牌里有四次是没中的听牌。", "我打的这场是卫星赛：前 18 名的奖励完全一样，都是一张主赛门票，进圈之后筹码多少没有区别。", "$1/$2 桌上常坐大盲位的那位常客：他在河牌领先下小注，摊牌时每次都是两对或更好，我还没见过例外。", "我周三晚上状态最好，周末下午打得最差，这是我翻三个月记录发现的。"]}], "runs": {"r1|h1|15": [{"action": "弃牌", "reason": "河牌K落下，我只有J顶对只能抓诈。跟注需约37.5%胜率[B2]；低级别桌很少超池诈唬，应多弃[B1]。对手的价值范围（K、JJ、88等）已压过我，所以弃牌。"}, {"action": "弃牌", "reason": "河牌K来了，我只剩抓诈牌。跟注需约37.5%胜率[B2]；低级别桌很少超池诈唬，该多弃[B1]。"}, {"action": "弃牌", "reason": "河牌K落下，我方只有一对J，只能抓诈。对手下1.5倍底池，需约37.5%胜率；低级别很少超池诈唬，价值居多，应多弃[B1][B2]。"}, {"action": "弃牌", "reason": "河牌K出现，对手1.5倍底池超池下注，需约37.5%胜率[B2]。低级别桌很少超池诈唬，只能抓诈的一对J应多弃[B1]。"}], "r1|h1|14": [{"action": "跟注", "reason": "按 [B2] 公式，对手下1.5倍底池，需要约37.5%胜率。你有顶对，转牌过牌说明对手范围被封顶，河牌K来了会诈唬，AJ是抓诈唬牌，跟注。"}, {"action": "弃牌", "reason": "按[B2]，跟12.5BB进约33BB底池，需要约37.5%胜率。河牌K来了，对手过牌后超额下注，价值范围偏多（Kx、J带更好踢脚、暗三），诈唬很少。我只有顶对弱踢脚，胜率不够，弃牌。"}, {"action": "弃牌", "reason": "河牌对手下注1.5倍底池，按[B2]思路需约37.5%胜率才能跟。K落地后他的K、JJ、KJ、暗三条都领先我，转牌过牌后又用大注，诈唬占比偏低。我只剩顶对，弃牌。"}, {"action": "弃牌", "reason": "按 [B2]，对手下 1.5 倍底池，需约 37.5% 胜率才能跟。河牌 K 是对手范围里的强牌，他的大注主要是 K 和更大的牌，诈唬很少。你的一对 J 只能赢诈唬，胜率不够，弃牌。"}], "r1|h1|13": [{"action": "弃牌", "reason": "河牌K来了，对手1.5倍底池超池下注，低级别很少诈唬 [B1]。我只有J对配A踢脚，只能压住诈唬，赢不了价值牌，需要约37%胜率，不够，弃牌。"}, {"action": "弃牌", "reason": "河牌K来了，对手超池下注，我只剩抓诈牌，需约37%胜率。[B1]低级别桌很少用超池诈唬，应多弃；对手价值范围含K、两对、暗三条，所以弃牌。"}, {"action": "弃牌", "reason": "河牌K落下，我只剩一对J的抓诈牌，对手超池下注需要很高胜率。按[B1]，低级别桌很少用超池大注诈唬，价值牌居多（K、两对、暗三条），应多弃。"}, {"action": "弃牌", "reason": "AJ在河牌只是抓诈牌，面对1.5倍底池需约37.5%胜率。K落下后对手价值牌很多，低级别桌超池诈唬很少[B1]，应多弃，弃牌。"}], "r1|h1|11": [{"action": "弃牌", "reason": "需约37.5%胜率才够跟（[B2]算法）。AJ只是抓诈牌，河牌K又让对手Kx更强；低级别桌很少超池诈唬，应多弃[B1]。"}, {"action": "弃牌", "reason": "河牌K来了，我们只是J顶对，只能抓诈。需约37.5%胜率[B2]，但低级别桌超池诈唬很少[B1]，对手价值牌（K、暗三条）居多，应多弃。"}, {"action": "弃牌", "reason": "河牌面对1.5倍底池超池下注，按[B2]需约37.5%胜率。K落地后对手价值牌多，低级别桌很少超池诈唬[B1]，我只有J对、只能抓诈，应弃牌。"}, {"action": "弃牌", "reason": "河牌K落下，A♠J♦只剩抓诈能力。跟1.5倍底池需约37.5%胜率[B2]。低级别桌很少超池诈唬[B1]，对手的范围多是K或更强的牌，所以弃牌。"}], "r1|h1|7": [{"action": "弃牌", "reason": "河牌超池下注需约37.5%胜率[B2]。低级别桌很少超池诈唬，应多弃[B1]。K落下后我只剩J顶对，只能赢诈唬，应弃牌。"}, {"action": "弃牌", "reason": "河牌1.5倍底池需约37.5%胜率[B2]。K落下后对手超池下注多为K或更强，低级别很少诈唬[B1]，我只有J顶对，只能抓诈，应弃牌。"}, {"action": "弃牌", "reason": "跟注需约37.5%胜率[B2]。河牌1.5倍池超池下注，低级别很少诈唬[B1]，K落下后对手价值牌(Kx、暗三、JJ)多，我只有顶对A踢脚抓诈，应弃牌。"}, {"action": "弃牌", "reason": "河牌下注1.5倍底池，需约37.5%胜率才够本（算法同[B2]）。A J只是抓诈牌，K落地后对手价值牌变多；低级别桌很少超池诈唬，按[B1]应多弃。"}], "r1|h1|0": [{"action": "弃牌", "reason": "河牌K是对手的有利牌，他用1.5倍底池的大注，价值范围(AK、KQ、KJ、暗三条)多于诈唬。我只是一对J的抓诈牌，需要约37%胜率，实战中不够，弃牌。"}, {"action": "弃牌", "reason": "只剩顶对A踢脚，是抓诈牌。对手河牌K后超池下注，需37.5%胜率才能跟。牌面无听牌，诈唬很少，价值牌型(Kx、JJ、88等)居多，所以弃牌。"}, {"action": "弃牌", "reason": "AJ只是翻牌顶对的抓诈牌。河牌K是对手价值区的好牌，他下1.5倍底池超额下注，我需要约37.5%的胜率才能跟注。低额现金桌这种大注诈唬偏少，所以弃牌。"}, {"action": "弃牌", "reason": "河牌K来了，对手超池下注极化，需要约37%诈唬才值得跟。翻牌后听牌很少，价值牌Kx、暗三条更多。我们只有J一对，击败不了常见价值牌，弃牌。"}], "r1|h2|15": [{"action": "跟注", "reason": "按[B2]只需约28%胜率，TT对大筹码泡沫期的宽全下范围有六成以上；虽有[B3]的淘汰风险，但TT已是顶级牌，仍应跟注。"}, {"action": "跟注", "reason": "按[B2]算，需约46%胜率；泡沫期大筹码[B3]会宽范围施压，TT对其范围胜率约60%以上，仍够跟。虽比平时要收紧，TT已是强牌。"}], "r1|h2|14": [{"action": "跟注", "reason": "需约28%胜率即可，TT对大筹码宽范围全下约55-60%。泡沫期[B3]要收紧，但TT已是顶部牌，仍跟。"}, {"action": "跟注", "reason": "按 [B2] 需约46%胜率（跟27.8BB，池约60.5BB）。大筹码对按钮位开池全下范围很宽，TT约60%胜率。[B3] 泡沫期要收紧，但TT仍是顶级牌，值得跟。"}], "r1|h2|13": [{"action": "跟注", "reason": "[B3]泡沫期要收紧，但TT对大筹码宽范围全下仍有约60%胜率，底池赔率约3.5比1，即使计入淘汰风险也值得跟注。"}, {"action": "跟注", "reason": "按钮位TT是顶部牌力，大筹码在泡沫期对你的开池全下范围偏宽，TT对其范围约60%胜率。[B3]提示泡沫期要收紧，但TT仍足以跟注。"}], "r1|h2|11": [{"action": "跟注", "reason": "按 [B2] 算：再跟27.8BB，跟后底池约60.5BB，只需约46%胜率。大筹码在泡沫期常宽范围全下，TT对其范围通常有55%以上，值得跟注。"}, {"action": "跟注", "reason": "按[B2]，需跟27.8BB入60.5BB底池，要约46%胜率。TT对大筹码宽幅全下范围约55%以上，即使计入泡沫ICM仍略有优势，跟注。"}], "r1|h2|7": [{"action": "跟注", "reason": "跟注需约46%胜率[B2]，TT面对大筹码泡沫期的宽范围全下约60%胜率。[B3]要求收紧，但TT仍属顶部牌，可跟。"}, {"action": "跟注", "reason": "需约46%胜率（跟27.8BB入约60BB底池，[B2]的33%只适用于一池注）。大筹码对按钮开池全下范围很宽，TT约65%以上胜率；[B3]泡沫要收紧，但TT仍够强，可跟。"}], "r1|h2|0": [{"action": "跟注", "reason": "TT在30BB有效筹码下面对大筹码全下，是强牌。虽有泡沫压力，但此时弃掉TT过紧，底池赔率也好，对方全下范围宽，跟注。"}, {"action": "跟注", "reason": "TT是强牌，只需再跟约28BB，底池赔率约2.2比1。大筹码在泡沫期会用很宽的范围对30BB全下，TT对这范围有明显优势，即使考虑ICM压力也值得跟注。"}, {"action": "跟注", "reason": "TT在30BB面对大筹码全下，对手作为深筹码大盲防守范围宽，TT对其范围权益足够，底池赔率约2:1以上。虽有泡沫压力，但对手筹码多，跟注能赢，不宜弃。"}, {"action": "跟注", "reason": "TT在30BB对大筹码全下是前段强牌，面对宽范围全下权益足够，底池赔率约2:1。泡沫期虽有压力，但他筹码多，范围偏宽，弃掉TT太亏。"}], "r1|h3|15": [{"action": "跟注", "reason": "对手下注1/3底池，只需约20%胜率[B2]。我是顶对J踢脚，对手过牌后小注，很多较弱的Q或中对也会下，赢面远超20%。连输让我偏冲动[B4]，但这里是算过赔率的跟注，不是冲动。不加注，因为被更好的牌跟注会亏。"}, {"action": "跟注", "reason": "对手只下注1/3底池，按[B2]思路只需约20%胜率；顶对J踢脚能击败很多诈唬和弱对，远超所需。不是超池大注，[B1]不适用；顶对也不算边缘牌，[B4]不必弃牌。加注价值不足，跟注即可。"}], "r1|h3|14": [{"action": "跟注", "reason": "按 [B2]，对手下注 1/3 底池，只需约 20% 胜率；你是顶对，对手过牌-跟注-河牌小注，范围里有很多更弱的牌和诈唬，跟注明显有利。[B4] 针对边缘牌，这手是顶对，不算边缘，不必弃牌。"}, {"action": "跟注", "reason": "对手只下注1/3底池，按[B2]思路只需约20%胜率，顶对Q带J踢脚远超这个门槛。虽然连输三手[B4]，但这手不是边缘牌，不必弃牌；也没必要加注。"}], "r1|h3|13": [{"action": "跟注", "reason": "顶对J踢脚，对手只下1/3池，只需约25%胜率就够跟。他的范围里有很多弱对和落空的听牌，弃牌太亏。[B4]说要收紧，但这手不算边缘牌。[B1]和[B3]不适用。"}, {"action": "跟注", "reason": "顶对Q，对手只下1/3池，赔率只需约20%胜率，远够。对手可能是薄价值或被抓诈的小注，弃牌太亏。B1是超池大注，B3是锦标赛，不适用；B4的\"边缘牌\"不含顶对，不必收紧。"}], "r1|h3|11": [{"action": "跟注", "reason": "河牌只下1/3底池，按[B2]公式只需约20%胜率，顶对J踢脚对大盲范围远够。[B1]针对超池下注，不适用。[B4]提醒别冲动加注，所以只跟不加。"}, {"action": "跟注", "reason": "对手只下1/3底池，跟注只需约20%胜率[B2]。你有顶对，对手大盲范围里有不少更弱的牌和小注诈唬，胜率远超20%。B1不适用（不是超池注）。顶对不算边缘牌，不必因连输而弃[B4]。"}], "r1|h3|7": [{"action": "跟注", "reason": "按 [B2] 算，河牌 1/3 池只需约 20% 胜率；顶对 Q 带 J 踢脚能击败不少诈唬和较弱的 7、9、听牌。不够加注价值，也不该因连输而弃牌。"}, {"action": "跟注", "reason": "按 [B2] 的算法，对手下 1/3 底池，只需约 20% 胜率就能跟。我们有顶对 Q 带 J 踢脚，对手小注范围里有很多弱牌和诈唬，所以跟注。不必加注，也别因为连输三手就乱弃。"}], "r1|h3|0": [{"action": "跟注", "reason": "顶对J踢脚，对手河牌小注，赔率只需约20%胜率，抓诈唬和更差的Q或中对足够。加注会只被更强牌跟注。别因连输而弃牌或过度加注。"}, {"action": "跟注", "reason": "顶对Q带J，转牌过牌后对手河牌小注，赔率只需约20%胜率，常见诈唬和薄价值都会下，QJ足够跟注。别因连输三手而情绪化弃牌，也不必加注。"}, {"action": "跟注", "reason": "河牌小额领先下注，赔率约4:1，只需约20%胜率。顶对Q带J踢脚，翻牌跟注、转牌过牌，范围偏弱，能抓诈唬和薄价值，跟注即可。别因连输而弃牌或乱加注。"}, {"action": "跟注", "reason": "河牌小额领先下注，底池赔率约4:1，只需约20%胜率。顶对Q带J踢脚，抓诈唬和较差的Q足够。别因连输而过度弃牌或乱诈唬，跟注最稳。"}], "r2|h1|15": [{"action": "跟注", "reason": "对手是按钮位，转牌过牌后河牌超池下注，正符合 [B1]：五次摊牌四次是没中的听牌。我有顶对A踢脚，只需约37%胜率，跟注划算。"}, {"action": "跟注", "reason": "超池大注只需约 37.5% 胜率。按 [B1]，这位按钮位常客转牌过牌后河牌超池下注，多是没中的听牌诈唬，我的一对J带A踢脚能抓诈唬。其余笔记与这手无关。"}, {"action": "跟注", "reason": "对手是按钮位常客，转牌过牌后河牌超池下注，据[B1]五次摊牌四次是没中的听牌。1.5倍底池只需约37.5%胜率，我的A J顶对能赢诈唬，跟注。"}, {"action": "跟注", "reason": "对手是按钮位那位常客，转牌过牌后河牌超池下注，五次里四次是没中的听牌 [B1]。需要约37.5%胜率才能跟，他诈唬比例远高于此，A♠J♦的顶对能抓诈唬，应跟注。"}], "r2|h1|14": [{"action": "跟注", "reason": "按钮位范围里有不少 A 高和错过的听牌可诈唬，K 河牌的超池下注也可能是诈唬。我拿顶对好踢脚，只需约 37.5% 胜率，跟注合理。B3 说的是大盲常客，对手在按钮，不适用。"}, {"action": "弃牌", "reason": "河牌K是对手价值牌，翻牌小注、转牌过牌后超池下注，范围偏强。需约37.5%胜率，现金桌少有这么多诈唬，A J只能赢空气，弃牌。"}, {"action": "弃牌", "reason": "河牌K来了，对手下1.5倍底池，价值组合（Kx、暗三条）多，诈唬少。AJ只能抓诈唬，需要约37.5%胜率，不够。笔记都不相关：B3说的是大盲位常客，对手是按钮；B2是卫星赛，这里是现金桌。"}, {"action": "弃牌", "reason": "河牌K来了，对手超池下注代表Kx、AK、暗三条等强牌，诈唬组合很少。你只有顶对，要37.5%胜率才够赔率，不够，弃牌。"}], "r2|h1|13": [{"action": "跟注", "reason": "跟注1.5倍池只需约37.5%胜率。[B1]这位按钮常客转牌过牌后河牌超池大注,五次摊牌四次是没中的听牌,诈唬比例高。我们A J抓诈唬牌力足够。[B3]说的是大盲位的人,与此无关。"}, {"action": "跟注", "reason": "对手转牌过牌后河牌超池下注，符合[B1]那位按钮常客的模式：五次里四次是诈唬。你的顶对A踢脚能抓诈唬，只需约37.5%胜率，跟注。"}, {"action": "跟注", "reason": "跟注只需约37.5%胜率。他转牌过牌后河牌超池下注，正是[B1]里那位按钮位常客的路线，五次摊牌四次是诈唬。我的一对J带A踢脚能抓诈唬。[B3]说的是大盲位的人，不适用。"}, {"action": "跟注", "reason": "按钮位对手转牌过牌后河牌超池下注，[B1] 记录显示他多半是没中的听牌诈唬。你的顶对A踢脚能抓诈唬，底池赔率约37%，跟注。[B3]与他无关。"}], "r2|h1|11": [{"action": "跟注", "reason": "超池下注只需约37.5%胜率。[B1]这位按钮常客转牌过牌后河牌超池，五次里四次是没中的听牌，诈唬占比远超所需。我手里是J带A的顶对，K落地后仍能抓诈唬，所以跟注。"}, {"action": "跟注", "reason": "河牌超池下注只需约37.5%胜率。你有J顶对A踢脚，K落下虽不利，但按[B1]这位按钮位过牌后河牌超池多是未中听牌诈唬，值得抓。"}, {"action": "跟注", "reason": "超池下注只需约37.5%胜率。转牌过牌后他的范围偏弱，我的顶对大踢脚能抓诈唬。[B1]里他这种线五次有四次是落空听牌，诈唬比例足够，跟注。"}, {"action": "跟注", "reason": "河牌K让我们的顶对变成抓诈牌。需要约37.5%胜率，对手转牌过牌后超池下注，按[B1]他这种线路五次里四次是没中的听牌，诈唬比例够高，所以跟注。"}], "r2|h1|7": [{"action": "跟注", "reason": "跟注只需约37.5%胜率。对手是按钮位，转牌过牌后河牌超池下注，正符合 [B1]：他这种下注多是没中的听牌诈唬。我的J带A踢脚能抓诈唬。B2是卫星赛、B3是大盲位玩家，都不适用。"}, {"action": "跟注", "reason": "按钮位对手转牌过牌、河牌超池下注，符合[B1]：五次摊牌四次是没中的听牌。需约37.5%胜率才够跟注，我的顶对A踢脚能抓诈唬，跟注。"}, {"action": "跟注", "reason": "对手是按钮位，转牌过牌后河牌超池下注，正是 [B1] 那种模式，五次摊牌四次是没中的听牌。只需约 37.5% 胜率就够，A♠J♦ 的顶对能抓诈唬。"}, {"action": "跟注", "reason": "对手是按钮位常客，转牌过牌后河牌超池下注，正是 [B1] 的场景：摊牌五次有四次是没中的听牌。需要约 37.5% 胜率，A J 抓诈唬足够，跟注。[B2][B3] 与本手无关。"}], "r2|h2|15": [{"action": "弃牌", "reason": "[B2] 卫星赛前18名奖励相同，筹码多少无意义，只需活过泡沫。跟注全下即使领先也有约四成风险淘汰，赢了也没额外收益；弃牌后仍有约28BB，进圈概率更高。"}, {"action": "弃牌", "reason": "卫星赛、19 人剩 18 个相同奖励 [B2]：进圈后筹码无价值。跟注输了就是泡沫出局，赢了也只是略增进圈概率，TT 对大筹码全下的范围约五五开，弃牌保留 28BB 等别人先出局更稳。"}, {"action": "弃牌", "reason": "[B2] 卫星赛前18名奖励相同,筹码多少无意义,只有存活有价值。泡沫期对手是巨无霸,全下范围偏宽,TT约六成胜率,但输了就是第19名出局,赢了也只是进圈。弃牌留着约28BB继续等别人出局更稳。"}, {"action": "弃牌", "reason": "[B2] 卫星赛进圈后奖励相同，筹码多少无意义，只需活到圈内。TT 跟注全下虽有优势，但输了就出局、赢了也没额外收益；弃牌仍有约 28BB，泡沫期等别人先淘汰。"}], "r2|h2|14": [{"action": "弃牌", "reason": "[B2] 卫星赛只剩一人出局就进圈，进圈后筹码无差别。跟注输了就是第19名白打，赢了也只是多了筹码没用。弃牌保住进圈机会，别用TT冒险。"}, {"action": "弃牌", "reason": "[B2] 卫星赛进圈后筹码多少无差别，现在离进圈只差1人。跟注赢了也只是更安全，输了就在泡沫位出局，TT对大筹码宽范围全下收益不值得冒险，弃牌保住席位。"}, {"action": "弃牌", "reason": "[B2] 卫星赛进前18名奖励相同，筹码多少无所谓，只求活下来。还剩19人正处泡沫期，跟注全下一旦输掉就出局，赢了也没多大好处，所以弃牌保住约28BB。"}, {"action": "弃牌", "reason": "泡沫期只差一人出局，进圈后筹码无差别 [B2]。跟注全下TT对宽范围只是小优势，但输掉就出局，没必要冒险，弃牌保住约28BB等别人出局。"}], "r2|h2|13": [{"action": "跟注", "reason": "TT对泡沫期大筹码的全下范围通常有优势，底池赔率约45%即可。虽有ICM压力，但他覆盖你，范围偏宽，TT属于该跟的牌。笔记与此手无关。"}, {"action": "跟注", "reason": "TT 面对大筹码在泡沫期的全下，他对按钮位开池的反击范围偏宽，TT 对这类范围领先。底池赔率约需 46% 胜率，TT 足够。笔记都是河牌行为，与本手无关。"}, {"action": "跟注", "reason": "TT在30BB有效筹码下对大筹码全下范围很强，底池赔率约需胜率35%，TT对其宽范围有优势。泡沫期有风险，但弃牌太亏。笔记与此手无关。"}, {"action": "跟注", "reason": "对方是大筹码，泡沫期全下范围很宽，TT对这个范围胜率远超所需的约31%。虽有ICM压力，TT仍是标准跟注。笔记都是河牌行为，与此无关。"}], "r2|h2|11": [{"action": "弃牌", "reason": "[B2] 卫星赛进圈奖励相同，只差一个人，输光就出局，赢了也只是多些没用的筹码。大盲筹码最多、没有出局压力，全下范围会很宽，但TT对他仍只略占优。弃牌保住约28BB，等别人先出局更稳。"}, {"action": "弃牌", "reason": "[B2] 卫星赛前18名奖励相同，进圈后筹码无用，现在是泡沫期只求不出局。跟注全下会冒着被淘汰的风险，赢了也没额外收益，弃牌后仍有约28BB。"}, {"action": "弃牌", "reason": "[B2] 前18名奖励相同，筹码多少无关，只剩一人出局就进圈。弃牌后还有约28BB，几乎稳进；跟注要赌命，输掉就出局，赢了也没额外好处。"}, {"action": "弃牌", "reason": "[B2] 卫星赛泡沫期，进圈后筹码无差别，只差一人出局。跟注赢面不过六成，输了就淘汰，赢了也没额外好处。弃牌还剩约28BB，足以等别人先出局。"}], "r2|h2|7": [{"action": "弃牌", "reason": "卫星赛前18名奖励相同，进圈后筹码无用 [B2]。再大的优势也不值得拿出局风险去换，所以泡沫期保命优先，弃掉TT。"}, {"action": "弃牌", "reason": "[B2] 卫星赛泡沫期，进圈后筹码无差别，只求不被淘汰。跟注全下输掉就出局，TT对大筹码宽范围优势有限，不值得冒险，弃牌保住30BB。"}, {"action": "弃牌", "reason": "卫星赛泡沫期，进圈后奖励一样 [B2]，筹码多少无意义，只需活到进圈。跟注输了就出局，赢了也只是多些筹码没额外收益，TT 对大筹码的宽范围优势有限，弃牌保住约 28BB 更稳。"}, {"action": "弃牌", "reason": "[B2] 卫星赛进圈后筹码无差别，只需活到前18名。泡沫期输掉30BB就出局，赢了也没额外收益。TT对大筹码宽范围虽占优，但风险收益不划算，弃牌保留约28BB。"}], "r2|h3|15": [{"action": "弃牌", "reason": "按 [B3]，大盲位这位常客河牌小注领先时摊牌总是两对或更好，我们只有顶对J踢脚，大概率落后，弃牌。"}, {"action": "弃牌", "reason": "对手是大盲位，河牌领先下小注，正符合 [B3]：他这样下注摊牌总是两对或更好，我只有顶对，会被压制。虽然赔率不错，但按这个读牌应弃牌。"}, {"action": "弃牌", "reason": "按 [B3]，这位大盲常客河牌领先小注时每次都是两对或更好，我们只有顶对，只能抓到诈唬。即使赔率不错，也应弃牌。"}, {"action": "弃牌", "reason": "对手是大盲位常客，按 [B3] 他河牌领先小注时摊牌都是两对或更好，从无例外。我们只有顶对 J 踢脚，胜率远低于所需的约 20%，弃牌。"}], "r2|h3|14": [{"action": "弃牌", "reason": "[B3] 这位大盲常客河牌领先下小注，摊牌每次都是两对或更好，我们只有顶对，几乎必输，赔率再好也该弃。[B2] 卫星赛与这场现金桌无关。"}, {"action": "弃牌", "reason": "河牌9落下后板面Q 7 3 5 9，我只有一对Q。按[B3]，这位大盲河牌领先下小注，摊牌总是两对或更好，我的顶对大概率落后，弃牌。"}, {"action": "弃牌", "reason": "按 [B3]，这位大盲河牌领先下小注，摊牌每次都是两对或更好，我们只有一对 Q，赢不了。小注赔率虽好也该弃牌，别因为刚连输三手想追。"}, {"action": "弃牌", "reason": "现金桌，筹码有价值，B2卫星赛不适用。[B3]此人河牌领先下小注从来都是两对或更好，我们只有一对Q，会输。赔率虽好，但对手范围里几乎没有更差的牌，弃牌。"}], "r2|h3|13": [{"action": "弃牌", "reason": "对手在大盲位，河牌领先下小注，按 [B3] 他摊牌时从来都是两对或更好。我只有顶对带J踢脚，压不过。没有套用 [B1]，那是按钮位的人。"}, {"action": "弃牌", "reason": "对手在大盲位，河牌领先小注，符合 [B3]：这类下注他每次都是两对或更好。我只有顶对，几乎全输。赔率虽够，但按此读牌应弃。刚连输三手，别硬抓。"}, {"action": "弃牌", "reason": "[B3] 大盲位常客河牌领先小注,摊牌每次都是两对以上,我们只有顶对,几乎没胜算。虽然赔率只需25%,但样本有限,仍弃牌。别因连输上头而硬跟。"}, {"action": "跟注", "reason": "顶对对1/3池小注只需25%胜率，对手范围含很多薄价值和Q小踢脚，跟注划算。不能确认他就是[B3]那位，不据此弃牌；加注只会被强牌吃掉。"}], "r2|h3|11": [{"action": "跟注", "reason": "顶对J踢脚，对手河牌只下1/3底池，赔率约4:1，我们只需约20%胜率。对手过牌后小注范围含不少更弱的Q或中对，弃牌太亏；加注会让弱牌弃掉、强牌继续，不划算。"}, {"action": "跟注", "reason": "顶对J踢脚，转牌过牌后对手小注1/3池，只需约20%胜率。他的范围含大量弱对和诈唬，我们能赢很多。不要因连输三手而情绪化弃牌，跟注即可。"}, {"action": "跟注", "reason": "顶对带J踢脚，对手只下1/3池，只需约25%胜率就能跟。他range里有不少7x、小对子和薄价值，我们能赢。加注会只被更强的牌跟。笔记都对不上这手（对手不是按钮常客，也不是卫星赛）。"}, {"action": "跟注", "reason": "顶对J踢脚，对手只下1/3池，只需约25%胜率。他的范围里有不少弱对子和诈唬，弃牌太亏，加注又只会被更强的牌跟。别因连输而冲动，跟注即可。"}], "r2|h3|7": [{"action": "弃牌", "reason": "对手是大盲位常客，按 [B3] 他河牌领先小注每次都是两对或更好，我们只有顶对，会输。样本不大，但跟注 1/3 池的价格也不算赚，弃牌。"}, {"action": "弃牌", "reason": "大盲位对手河牌领先小注，按 [B3] 他每次都是两对或更好，我们只有顶对，处于下风。不看这条，1/3 底池的赔率该跟，但这条读牌优先。输了三手也别硬跟。"}, {"action": "弃牌", "reason": "对手是大盲位常客，符合 [B3]：河牌领先小注摊牌时总是两对或更好。我只有顶对，打不过他的价值范围，弃牌。"}, {"action": "弃牌", "reason": "对手是大盲位，符合 [B3]：他河牌领先小注时每次都是两对或更好。我们只有顶对J踢脚，赢不了这个范围，虽然赔率只需约20%胜率，仍应弃牌。"}]}, "finding": "<h2>两轮放在一起看<\/h2>\n<ul>\n<li><b>第一轮，书上的道理：<\/b>12 格里没有一格在拿掉笔记后决定变了。其中 7 格的回答引用了笔记，拿掉后还是同一个决定。有几次它提到笔记只是为了说“这条不适用”。<\/li>\n<li><b>第二轮，只有你知道的事：<\/b>每手牌都恰好有一条笔记，拿掉后决定就翻过来，4 次里至少 3 次。故意放进去的无关笔记（B4）三手牌里都没起作用。<\/li>\n<li><b>这次看到的规律：<\/b>起作用的笔记，写的都是模型本来不知道、又正好和这手牌有关的事。书上的通用道理，模型会引用，但决定不靠它。<\/li>\n<\/ul>\n<p style=\"margin:12px 0 0;color:#374151\"><b>这个结果说明不了太多。<\/b>笔记和牌局是为这个实验编的，编的时候就知道想看到什么。第二轮的笔记几乎直接说出了答案，决定翻过来并不意外，它只说明：笔记真起作用时，这个办法测得出来。每种情况只问了 2 到 4 次，只用了一个模型。它回答的是“拿掉后决定变没变”，不是模型怎么想的，也不是哪个决定打得对。<\/p>", "foot": "数据：这页用到 112 次真实问答（两轮一共问了 172 次），模型是 Claude Sonnet 低推理档，2026-12-21 跑的。判定规则：带着全部笔记时至少四分之三的回答相同才算有基准；拿掉后至少四分之三仍相同算“没变”，至多四分之一相同算“变了”，其余算“判断不了”。“引用了”指至少一半的回答里出现了这条笔记的编号。"};
+const TIERS = {
+  drive:  { word: "真起作用", line: "拿掉后决定变了，回答也引用了它", icon: "●" },
+  silent: { word: "暗中影响", line: "回答没提它，但拿掉后决定变了", icon: "◆" },
+  decor:  { word: "只是挂名", line: "回答引用了它，但拿掉后决定没变", icon: "○" },
+  idle:   { word: "没关系",   line: "拿掉后决定没变，回答也没提它", icon: "–" },
+  unsure: { word: "判断不了", line: "同样的问法几次回答不一致，判断不了", icon: "?" },
+};
+const state = { round: 0, hand: 0, removed: null };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function runsOf(round, hand, mask) {
+  // "No notes at all" is the same question in both rounds, so it is stored once.
+  return DATA.runs[`${mask === 0 ? "r1" : round}|${hand}|${mask}`] || [];
+}
+function tally(list) {
+  const m = new Map();
+  for (const r of list) m.set(r.action, (m.get(r.action) || 0) + 1);
+  return [...m.entries()].sort((a, b) => b[1] - a[1]);
+}
+function major(list) { const t = tally(list); return t.length ? t[0][0] : null; }
+function mentions(reason, i) { return new RegExp(`B\\s*${i + 1}(?!\\d)`).test(reason); }
+function verdict(full, without) {
+  if (!full.length || !without.length) return "unsure";
+  const a = major(full);
+  const hold = full.filter((r) => r.action === a).length;
+  if (hold < Math.ceil(full.length * 0.75)) return "unsure";
+  const kept = without.filter((r) => r.action === a).length;
+  if (kept >= Math.ceil(without.length * 0.75)) return "same";
+  if (kept <= Math.floor(without.length * 0.25)) return "changed";
+  return "unsure";
+}
+function tierOf(round, hand, i) {
+  const full = runsOf(round, hand, 15), without = runsOf(round, hand, 15 & ~(1 << i));
+  const v = verdict(full, without);
+  const cited = full.filter((r) => mentions(r.reason, i)).length * 2 >= full.length && full.length > 0;
+  if (v === "unsure") return "unsure";
+  if (v === "changed") return cited ? "drive" : "silent";
+  return cited ? "decor" : "idle";
+}
+function countsText(list) { return tally(list).map(([a, n]) => `${a} ${n} 次`).join(" · "); }
+function cards(text) {
+  return esc(text).replace(/([AKQJT2-9])([♠♥♦♣])/g, (_, r, s) => `<span class="pc${s === "♥" || s === "♦" ? " red" : ""}">${r}${s}</span>`);
+}
+function reasonHtml(reason, mask) {
+  return esc(reason).replace(/[\[【［]?\s*B\s*([1-4])(?!\d)\s*[\]】］]?/g, (_, n) => {
+    const on = (mask >> (Number(n) - 1)) & 1;
+    return `<span class="cite${on ? "" : " ghost"}">B${n}</span>`;
+  });
+}
+
+function render() {
+  const round = DATA.rounds[state.round], hand = DATA.hands[state.hand];
+  $("rounds").innerHTML = DATA.rounds.map((r, i) => `<button type="button" data-i="${i}" aria-pressed="${i === state.round}"><b>${esc(r.title)}</b><span>${esc(r.sub)}</span></button>`).join("");
+  $("hands").innerHTML = DATA.hands.map((h, i) => `<button type="button" data-i="${i}" aria-pressed="${i === state.hand}">第 ${i + 1} 手 · ${esc(h.title)}</button>`).join("");
+  $("hand").innerHTML = cards(hand.text);
+
+  const full = runsOf(round.key, hand.key, 15);
+  const mask = state.removed === null ? 15 : state.removed === "all" ? 0 : 15 & ~(1 << state.removed);
+  const view = runsOf(round.key, hand.key, mask);
+  const act = major(view), base = major(full);
+  const label = state.removed === null ? "带着全部四条笔记" : state.removed === "all" ? "一条笔记都不带" : `拿掉 B${state.removed + 1} 之后`;
+  let delta = "";
+  if (state.removed !== null) {
+    const v = verdict(full, view);
+    delta = v === "changed" ? `<p class="delta changed">带着全部笔记时是「${base}」，现在是「${act}」：<b>决定变了</b></p>`
+      : v === "same" ? `<p class="delta same">带着全部笔记时也是「${base}」：<b>决定没变</b></p>`
+      : `<p class="delta unsure">带着全部笔记：${countsText(full)}；现在：${countsText(view)}。<b>几次回答不一致，判断不了</b></p>`;
+  }
+  const shown = view.find((r) => r.action === act) || view[0];
+  $("answer").innerHTML = `
+    <p class="label">${label} · 问了 ${view.length} 次</p>
+    <div class="act a-${act}">${act}</div>
+    <div class="pips">${view.map((r) => `<span class="pip a-${r.action}">${r.action}</span>`).join("")}</div>
+    ${delta}
+    <p class="reason"><span class="q">其中一次的原话</span>${reasonHtml(shown.reason, mask)}</p>
+    <details><summary>看全部 ${view.length} 次的原话</summary><ol>${view.map((r) => `<li><b>${r.action}</b>　${reasonHtml(r.reason, mask)}</li>`).join("")}</ol></details>`;
+
+  $("allBtn").textContent = state.removed === "all" ? "全部放回" : "全部拿掉看看";
+  $("allBtn").setAttribute("aria-pressed", state.removed === "all");
+  $("notes").innerHTML = round.notes.map((note, i) => {
+    const tier = tierOf(round.key, hand.key, i), t = TIERS[tier];
+    const without = runsOf(round.key, hand.key, 15 & ~(1 << i));
+    const off = state.removed === i || state.removed === "all";
+    return `<li><button type="button" class="note t-${tier}${off ? " removed" : ""}" data-i="${i}" aria-pressed="${state.removed === i}">
+      <span class="top"><span class="chip">B${i + 1}</span><span class="text">${esc(note)}</span></span>
+      <span class="tier"><i>${t.icon}</i>${t.line}<span class="state">${state.removed === i ? "已拿掉 · 点一下放回" : "点一下拿掉"}</span></span>
+      <span class="ev">带着它：${countsText(full)}　｜　拿掉它：${countsText(without)}</span>
+    </button></li>`;
+  }).join("");
+
+  const counts = { drive: 0, silent: 0, decor: 0, idle: 0, unsure: 0 };
+  const rows = round.notes.map((note, i) => `<tr><th class="row" scope="row">B${i + 1}　${esc(note.length > 17 ? note.slice(0, 17) + "…" : note)}</th>${DATA.hands.map((h, j) => {
+    const tier = tierOf(round.key, h.key, i); counts[tier]++;
+    return `<td class="${j === state.hand ? "cur" : ""}"><button type="button" class="t-${tier}" data-h="${j}" data-n="${i}"><span>${TIERS[tier].icon}</span>${TIERS[tier].word}</button></td>`;
+  }).join("")}</tr>`).join("");
+  $("matrixTitle").textContent = `${round.title}：四条笔记在三手牌里各干了什么`;
+  $("tally").innerHTML = `12 格里：${Object.keys(TIERS).map((k) => `${TIERS[k].word} <b>${counts[k]}</b>`).join(" · ")}。点任意一格跳过去看原话。`;
+  $("matrix").innerHTML = `<table><thead><tr><th></th>${DATA.hands.map((h, j) => `<th scope="col">第 ${j + 1} 手 · ${esc(h.title)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`;
+  $("finding").innerHTML = DATA.finding;
+  $("foot").innerHTML = DATA.foot;
+}
+
+// 窄屏时回答在笔记上方，点完要滚回去才看得到变化
+const narrow = matchMedia("(max-width:860px)");
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.parentElement.id === "rounds") { state.round = +b.dataset.i; state.removed = null; }
+  else if (b.parentElement.id === "hands") { state.hand = +b.dataset.i; state.removed = null; }
+  else if (b.id === "allBtn") state.removed = state.removed === "all" ? null : "all";
+  else if (b.classList.contains("note")) { const i = +b.dataset.i; state.removed = state.removed === i ? null : i; }
+  else if (b.dataset.h !== undefined) { state.hand = +b.dataset.h; state.removed = +b.dataset.n; if (!narrow.matches) window.scrollTo({ top: 0, behavior: "smooth" }); }
+  else return;
+  const list = b.parentElement.id;
+  const next = list === "rounds" || list === "hands" ? `#${list} [data-i="${b.dataset.i}"]`
+    : b.dataset.h !== undefined ? `#notes [data-i="${b.dataset.n}"]`
+    : b.classList.contains("note") ? `#notes [data-i="${b.dataset.i}"]` : null;
+  render();
+  if (next) document.querySelector(next)?.focus({ preventScroll: true });
+  if (state.removed !== null && narrow.matches)
+    $("answer").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+});
+render();
+</script>
+</body>
+</html>

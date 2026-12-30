@@ -1,0 +1,45 @@
+.productviews .showcase .detailshot{background:#e9ebed}
+.productviews .screens button[aria-pressed=true]{border-color:#d4d8db}
+.productviews .showcase .appshot img{box-shadow:none}
+/* Match the finish of the product photos across desktop and hover. */
+#home .intro h1 strong{color:#f6f6f6;letter-spacing:-.05em;font-weight:550}
+#home .intro h1 span{color:#e7e7e8;letter-spacing:-.03em}
+#home .intro h1 small{color:#999b9e}
+#home .intro a,#projects .project>div:last-child>a{border-radius:7px;font-size:14px;height:40px;padding:0 16px;align-items:center}
+#home .intro a{display:flex}
+#projects .project>div:last-child>a:first-child,.dm-cite .hero .cta>a.p,.dm-poker .hero2 .go>a.btn.desk{background:#f2f2f3;color:#121316;border-color:#f2f2f3;font-weight:550}
+#projects .project>div:last-child>a:first-child:hover{background:#fff;opacity:.87}
+#projects .project>ul{gap:0}
+#projects .project li a{background:none;border:0;border-radius:0;padding:0 13px;height:18px;font-size:13px;line-height:18px;color:#aaaeb5}
+#projects .project li+li a{border-left:1px solid #393a3e}
+#projects .project li:first-child a{padding-left:0}
+#projects .project li a:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+#projects .project>p.pt-3{font-size:16px;color:#babcbe;line-height:1.65}
+#projects .project h2{font-size:28px;letter-spacing:-.028em;color:#f3f3f4}
+#projects .project h2 a span{font-size:18px;margin-left:3px;color:#92949c}
+#projects .project>p.pt-1{font-size:13px;color:#9b9da2}
+#projects .project>div:last-child{padding-top:18px}
+#main-nav .nav-indicator,.dm-nav a[aria-current]::before{background:#ebebeb;width:5px;height:5px}
+.dm-nav a[aria-current]::before{top:10px}
+#main-nav .nav-indicator{margin-top:1px}
+.dm-cite .hero .cta a,.dm-poker .hero2 .go>a.btn{border-radius:7px}
+#projects .cover{max-height:none}
+@media(max-height:780px){
+ #home{padding-top:78px}
+ #home .school{margin-top:9px}
+ #projects{padding-top:30px}
+ #projects .project>div:last-child{padding-top:13px}
+ #projects .project>ul{padding-top:10px}
+}
+#projects .cover,.productviews button.expandview,.showcase{border-radius:15px;overflow:hidden}
+.showcase.check,.showcase.river{
+ --ink:25 53 127;color:#102859;
+ background:linear-gradient(126deg,#eff5ff 0%,#cbdcff 40%,#8faefa 99%);
+ box-shadow:inset 0 0 0 1px #ffffff42;
+}
+.showcase.river{--ink:8 75 63;color:#073f37;background:linear-gradient(126deg,#e9faf1,#b5e8d5 42%,#6bc5ae)}
+.showcase .brandrow{inset:0 6.2% auto;gap:1.8cqw;height:16.4cqw}
+.showcase .brandrow svg{height:7.7cqw;width:7.7cqw;filter:drop-shadow(0 .45cqw .65cqw rgb(var(--ink) / .16))}
+.showcase .brandrow .pname{font-size:5.65cqw;font-weight:710;letter-spacing:-.052em}
+.showcase .brandrow .dtype{font:600 2.55cqw/1.2 system-ui,sans-serif;letter-spacing:.07em}
+.showcase .appshot{top:28.8%;border-radius:1.5cqw 1.5cqw 0 0;box-shadow:0 0 0 1px rgb(var(--ink) / .2),0 0 0 .64cqw #ffffff78,0 0 0 .76cqw #ffffffcc,0 1.3cqw 3cqw rgb(var(--ink) / .16),0 3cqw 8cqw rgb(var(--ink) / .28)}

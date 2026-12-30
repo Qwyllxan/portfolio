@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(matchMedia("(max-width: 1023px)").matches)location.replace("index.mobile.html"+location.search+location.hash)</script><title>RiverCanvas · 德扑复盘画布 · 张晨晓</title>
+<meta name="claude:search" content="张晨晓的案例：德扑复盘工具，节点式分析与人机协作。把牌局、假设和报告拆成可组合的节点，手动编辑和 Agent 共用同一张画布。含需求研究、设计决定、参数分析示例、离线可运行原型与验证范围。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131417);--ink:light-dark(#15171b,#eceef1);--sub:light-dark(#5b6068,#a3a9b3);--soft:light-dark(#f3f4f5,#1c1e22);--line:light-dark(#d9dce0,#33363c);--mid:light-dark(#b4b9c1,#5a5f69);--key:#ffc83d;--on:#15171b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(36px,5vw,76px) max(5vw,16px)}section>*,header>*,footer>*{max-width:1200px;margin-inline:auto}
+.soft{background:var(--soft)}
+h1,h2{text-wrap:balance}h1{font-size:clamp(30px,3.6vw,44px);line-height:1.15;margin:0 0 16px;font-weight:650;letter-spacing:-.01em}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.25;margin:0 0 10px;font-weight:650}h3{font-size:18px;margin:0 0 6px;font-weight:650}
+p{margin:0 0 12px;max-width:44em}.lead{font-size:18px;color:var(--sub)}.sub{color:var(--sub);font-size:14px}
+a{color:inherit;text-underline-offset:3px}img{max-width:100%;display:block;height:auto;border-radius:3px}
+.draft{background:var(--key);color:var(--on);padding:8px max(5vw,16px);font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px);overflow-x:auto}nav div{max-width:1200px;margin:auto;display:flex;gap:22px}nav a{flex:none;padding:12px 0;font-size:14px;text-decoration:none;color:var(--sub)}nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:center}
+dl.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 28px;margin:clamp(32px,4vw,56px) auto 0;font-size:15px}dl.meta dt{font-size:14px}dt{color:var(--sub)}dd{margin:0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:3px;background:var(--ink);color:var(--bg);text-decoration:none;font:inherit;font-weight:600;border:0;cursor:pointer;margin:0 8px 8px 0}.btn.b{background:var(--line);color:var(--ink)}
+:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+.try{background:var(--soft);padding:clamp(16px,2.4vw,28px);border-radius:4px}.try .q{font-weight:650;font-size:17px;margin-bottom:4px}
+.big{display:flex;align-items:baseline;gap:14px;margin:14px 0 2px;flex-wrap:wrap}.big b{font-size:clamp(34px,4.4vw,52px);line-height:1.1;font-variant-numeric:tabular-nums}.big span{font-size:18px}
+.mix{display:flex;height:34px;margin:12px 0 4px;position:relative;font-size:13px;font-weight:600}.mix i{font-style:normal;display:flex;align-items:center;padding-inline:8px;overflow:hidden;white-space:nowrap}.mix .v{background:var(--mid);color:var(--ink)}.mix .a{background:var(--key);color:var(--on);justify-content:flex-end}
+.mix u{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink);margin:0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 48px;margin-bottom:28px;align-items:end}.head p{margin:0;color:var(--sub)}
+table{width:100%;border-collapse:collapse;font-size:15px}th{font-weight:600;color:var(--sub);font-size:14px;text-align:start}th,td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}thead th{border-bottom:2px solid var(--ink)}td:first-child{font-weight:600}
+.scroll{overflow-x:auto}.scroll table{min-width:860px}
+.j td{padding:10px;border:3px solid var(--bg);font-size:14px;line-height:1.45;font-weight:400}.j th{padding:10px;border:0}.j tbody th{color:var(--ink);font-size:15px;white-space:nowrap}.j .g{background:light-dark(#dfe2e6,#33373e)}.j .p{background:var(--soft)}.j .n{color:var(--sub);background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line) 6px 7px)}.j .n span{background:var(--bg);padding:0 3px}.j .us .g{background:var(--key);color:var(--on)}.j .us .p{background:var(--bg);box-shadow:inset 0 0 0 2px var(--key)}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--sub);margin-top:10px}.key i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+.path{border-top:2px solid var(--ink)}.path>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);gap:8px 28px;padding:18px 0;border-bottom:1px solid var(--line);align-items:center}
+.ns{display:flex;flex-wrap:wrap;gap:6px 0;align-items:center;font-size:14px}.ns span{background:var(--bg);box-shadow:inset 0 0 0 1px var(--mid);border-radius:3px;padding:5px 10px}.ns span:not(:last-child){margin-right:18px;position:relative}.ns span:not(:last-child)::after{content:"";position:absolute;left:100%;top:50%;width:18px;height:1px;background:var(--mid)}.ns .on{background:var(--key);color:var(--on);box-shadow:none;font-weight:600}
+.turn{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 48px;padding:30px 0;border-top:1px solid var(--line)}.turn dl{display:grid;grid-template-columns:4.5em 1fr;gap:8px 12px;margin:10px 0 0;font-size:15px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.pair figure,figure{margin:0}figcaption{font-size:13px;color:var(--sub);margin-top:6px}.pair img{aspect-ratio:16/9.4;object-fit:cover;object-position:left top}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.flow div{background:var(--soft);padding:18px}.soft .flow div{background:var(--bg)}
+ul{margin:0;padding-left:1.15em}li{margin:4px 0}
+.loop{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:0 0 28px;padding:0;list-style:none}.loop li{background:var(--bg);padding:14px;margin:0;font-size:14px;line-height:1.5}.loop b{display:block;font-size:16px}
+details{border-top:1px solid var(--line);padding:4px 0}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:12px 0;font-weight:600}details>*:not(summary){margin-bottom:16px}
+.ask::after{content:"待确认";font-size:12px;background:var(--key);color:var(--on);padding:0 4px;margin-left:4px;border-radius:2px;white-space:nowrap}
+#demo{background:var(--soft);min-height:200px;border-radius:4px;overflow:hidden}#demo iframe{width:100%;height:min(82vh,860px);border:0;display:block}#demo .hold{position:relative}#demo .hold .btn{position:absolute;left:3%;bottom:14%;margin:0}
+svg{display:block;width:100%}svg text{fill:var(--sub);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px}
+@media(max-width:900px){.hero,.head,.turn,.two{grid-template-columns:minmax(0,1fr)}.path>div{grid-template-columns:minmax(0,1fr)}.loop,dl.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 6.5em}.stack td::before{content:attr(data-l);float:left;width:6em;margin-left:-6.5em;color:var(--sub);font-weight:400}}
+.demo2{margin-top:clamp(24px,3vw,40px)!important}.hero{align-items:end}.hero dl{display:grid;grid-template-columns:5em 1fr;gap:8px 12px;margin:0;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.steps div{background:var(--bg);padding:18px;position:relative}.steps div+div::before{content:"→";position:absolute;left:-23px;top:16px;font-size:18px;color:var(--sub)}.steps p{font-size:15px;margin:0;color:var(--sub)}
+.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 56px;padding:36px 0;border-top:1px solid var(--line);align-items:start}.feat h3{font-size:22px;margin-bottom:12px}.feat dl{display:grid;grid-template-columns:5em 1fr;gap:9px 12px;margin:0;font-size:15px}.feat .ex{margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-bottom:36px}.res div{border-top:2px solid var(--ink);padding-top:12px}.res b{display:block;font-size:34px;line-height:1.2;font-variant-numeric:tabular-nums}.res span{font-size:15px}
+.res.four{grid-template-columns:repeat(4,minmax(0,1fr))}h3.gap{margin-top:44px}#path .ns span:not(.on){background:var(--bg)}#limit h3.gap{margin-top:0}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr);gap:4px}.steps div+div::before{content:none}.feat,.res{grid-template-columns:minmax(0,1fr)}.res.four{grid-template-columns:repeat(2,minmax(0,1fr))}.res div{padding-bottom:16px}}
+
+/* 第 4 版：单栏正文配大图 */
+section{padding-block:clamp(28px,3.6vw,52px)}section>*,header>*,footer>*{max-width:1080px}
+.t,section>h2,section>h3,section>p,section>ul{max-width:720px}body{font-size:17px;line-height:1.75}section>p{margin-bottom:16px}
+section>h2{margin-bottom:16px}section>h3{font-size:21px;margin:44px auto 10px}header{padding-top:clamp(40px,6vw,88px);padding-bottom:24px}
+header h1{max-width:1080px}header .lead{max-width:40em;margin-inline:auto;margin-left:max(0px,calc((100% - 1080px)/2));font-size:20px;line-height:1.7}
+dl.meta{margin-top:28px;font-size:15px}figure{margin:28px auto 36px}figure>figcaption{max-width:none;font-size:14px}
+.pt{font-size:clamp(21px,2.3vw,27px);line-height:1.5;font-weight:650;margin:32px auto!important;padding-left:18px;border-left:4px solid var(--key)}
+.turnv{background:var(--soft);padding:22px 24px;border-radius:4px;display:grid;grid-template-columns:5em 1fr;gap:16px 12px;align-items:center;font-size:15px}.turnv .ns{font-size:15px}
+.bars{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;align-items:center;font-size:15px}.bars i{display:flex;align-items:center;gap:8px;font-style:normal;font-variant-numeric:tabular-nums}.bars i::before{content:"";height:22px;width:calc((100% - 40px)*var(--v)/32);background:var(--mid)}.bars i.k::before{background:var(--key)}
+.feat{grid-template-columns:minmax(0,4fr) minmax(0,8fr);border-top:0;padding:26px 0;gap:20px 48px;align-items:center}.feat h3{font-size:21px;margin-bottom:8px}.feat p{margin:0}.feat .try .sub{font-size:14px}
+.pair{gap:16px}.pair figcaption{margin-top:8px}.flow div{background:var(--soft)}.loop{margin:0}.loop li{background:var(--soft)}
+#path .ns span:not(.on),.turnv .ns span:not(.on){background:var(--bg)}details table{font-size:14px}details h3.gap{font-size:17px;margin-top:32px}details{max-width:1080px}
+@media(max-width:900px){.feat{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.turnv{grid-template-columns:1fr;gap:8px}body{font-size:16px}header .lead{font-size:17px}.bars{font-size:14px;gap:8px 10px}}
+section,header,footer,.draft,nav{padding-inline:max(16px,5vw,calc((100% - 1080px)/2))}section>*,header>*,footer>*,nav div{margin-inline:0!important;max-width:1080px}.t,section>h2,section>h3,section>p,section>ul{max-width:720px}header .lead{max-width:40em}
+section>figure:last-child{margin-bottom:0}section>.feat:last-child{padding-bottom:0}section>p.pt{margin:32px 0!important}.pair.full img{aspect-ratio:auto;object-fit:contain}
+.no{display:inline-block;min-width:1.5em;background:#ffc83d;color:#15171b;text-align:center;border-radius:2px;margin-inline-end:.5em;font-size:.85em}.ask3{table-layout:auto}
+/* 第 9 版：数据表 */
+.dt{font-size:15px;line-height:1.55}.dt td,.dt th{padding-right:20px}.dt td:last-child,.dt th:last-child{padding-right:0}.dt td b{font-weight:650;font-variant-numeric:tabular-nums}
+.c5 th:nth-child(1){width:13%}.c5 th:nth-child(2){width:16%}.c5 th:nth-child(3){width:26%}.c5 th:nth-child(4){width:20%}
+.ai th:nth-child(1){width:15%}.ai th:nth-child(2){width:27%}.ai th:nth-child(3){width:29%}
+.vr th:nth-child(1){width:13%}.vr th:nth-child(2){width:18%}.vr th:nth-child(3){width:21%}.vr th:nth-child(4){width:25%}
+.tr3 th:nth-child(1){width:27%}.tr3 th:nth-child(2){width:38%}
+.hm{table-layout:fixed;min-width:760px!important;font-size:14px}.hm th,.hm td{border:3px solid var(--bg);padding:9px 10px;text-align:center;font-variant-numeric:tabular-nums}.hm thead th{border-bottom-color:var(--bg);color:var(--sub)}.hm th:first-child{width:23%;text-align:start;padding-left:0;color:var(--ink)}.hm td,.hm td:first-child{background:var(--soft);font-weight:400}.hm .f1{background:color-mix(in srgb,var(--key) 38%,var(--bg))}.hm .f2{background:var(--key);color:var(--on);font-weight:600}
+.pair.full img{border:1px solid var(--line)}
+@media(max-width:600px){.dt td{padding-right:0}.dt td:first-child{font-size:15px}}
+.loop.five{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:900px){.loop.five{grid-template-columns:minmax(0,1fr)}}
+/* 第 10 版：图上标注、收起的明细、分工图 */
+.shot{position:relative}.shot img{width:100%}.mk{position:absolute;border:2px solid #15171b;outline:2px solid var(--key);border-radius:2px;pointer-events:none}.mk b,.leg b{background:var(--key);color:var(--on);font-weight:650;line-height:1.5;border-radius:2px}.mk b{font-style:normal;position:absolute;right:-2px;bottom:100%;padding:0 8px;font-size:14px;white-space:nowrap}
+.mk.l b{right:100%;top:-4px;bottom:auto;margin-right:2px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 26px;margin:12px 0 0;font-size:15px}.leg b{display:inline-block;min-width:1.5em;text-align:center;margin-inline-end:8px}
+.mob{display:none}.op{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:12px;align-items:center}
+section>details.more{margin-top:20px;margin-bottom:0}section>details.more+details.more{margin-top:-1px}details.more figure{margin:4px 0 12px}
+.duty{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;font-size:15px;line-height:1.55}.duty>div{background:var(--soft);padding:14px 16px}.duty .me{grid-column:1/-1;background:var(--key);color:var(--on)}.duty .au{grid-column:1/-1}.duty b{display:block;font-size:16px}.duty .ck{background:var(--bg);box-shadow:inset 0 0 0 1px var(--mid);position:relative;margin-top:26px}.duty .ck::before{content:"↓ 复核";position:absolute;left:16px;top:-25px;font-size:14px;color:var(--sub)}
+.big1{display:flex;align-items:baseline;gap:14px;margin:20px 0!important;max-width:720px}.big1 b{flex:none;font-size:40px;line-height:1.1;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:900px){.duty{grid-template-columns:repeat(2,minmax(0,1fr))}.duty .p1{order:1}.duty .c1{order:2}.duty .p2{order:3}.duty .c2{order:4}.duty .p3{order:5}.duty .c3{order:6}.duty .p4{order:7}.duty .c4{order:8}.duty .au{order:9}.duty .ck{margin-top:0}.duty .ck::before{content:none}.duty .ck b::before{content:"由"}.duty .ck b::after{content:"复核"}}
+@media(max-width:600px){.desk{display:none}.mob{display:grid;gap:12px;padding:12px}.mob p{margin:0 0 4px;font-size:15px}#demo .hold .btn{position:static;margin:0 12px 12px}.op{grid-template-columns:minmax(0,1fr)}.op img:first-child{max-width:240px}.mk b{font-size:12px;padding:0 5px}.big1 b{font-size:32px}
+.hm{min-width:0!important;font-size:12px}.hm th,.hm td{padding:8px 2px;border-width:2px}.hm th:first-child{width:27%}}
+/* 第 12 版 */
+nav{position:static}[hidden]{display:none!important}.ag h3{margin-top:24px}html{scroll-padding-top:16px}
+.who{font-size:16px;font-weight:600;margin:0 0 18px}header h1{font-size:clamp(34px,4.6vw,56px)}
+.go{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}.go .btn{margin:0}
+section.wide{padding-inline:max(16px,calc((100% - 1480px)/2))}section.wide>*{max-width:1480px}section.wide>h2,section.wide>p{max-width:720px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 12px;align-items:center}.bar .btn{margin:0;font-size:15px;padding:0 14px}.bar [aria-pressed=true]{background:var(--key);color:var(--on)}.bar .sp{flex:1}
+#demo iframe{height:min(88vh,900px)}#demo .hold .btn{left:50%;bottom:auto;top:50%;transform:translate(-50%,-50%)}#demo .hold img{width:100%;opacity:.5}
+.run{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 48px;padding:34px 0;border-top:1px solid var(--line);align-items:start}.run h3{font-size:21px;margin-bottom:8px}.run p{margin:0 0 12px}.run ol{margin:0 0 16px;padding-left:1.3em;font-size:15px;line-height:1.65}.run .btn{font-size:15px}
+.run .pics{display:grid;gap:12px}.run .pics.b{grid-template-columns:minmax(0,3fr) minmax(0,7fr);align-items:start}.run img{border:1px solid var(--line)}.run figcaption{font-size:14px}
+.dc{display:grid;grid-template-columns:5.5em 1fr;gap:8px 12px;margin:0 0 20px;font-size:16px;max-width:820px}.dc dt{font-size:15px}
+.fl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:0;padding:0;list-style:none}.fl li{background:var(--soft);padding:14px 16px;margin:0;font-size:15px;line-height:1.55}.fl b{display:block;font-size:16px}.fl .k{background:var(--key);color:var(--on)}
+.ag{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 48px;align-items:start}.ag img{border:1px solid var(--line)}
+.lab th:nth-child(1){width:34%}.lab th:nth-child(2){width:18%}.t6 th:nth-child(1){width:24%}.t6 th:nth-child(2){width:46%}.old th:nth-child(1){width:24%}.old th:nth-child(2){width:26%}
+.mk.dim{border-color:var(--mid);outline:0;border-style:dashed;border-color:#5b6068}.mk.dim b{background:#5b6068;color:#fff}
+.steps3{display:none}
+@media(max-width:900px){.run,.run .pics.b,.ag{grid-template-columns:minmax(0,1fr)}.fl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bar.desk,.btn.desk{display:none}.wide .mob{padding:0}.steps3{display:grid;gap:16px}.steps3 p{margin:0 0 6px;font-size:15px}.steps3 img{border:1px solid var(--line)}.dc{grid-template-columns:1fr;gap:2px}.dc dd{margin-bottom:10px}.run .pics.b>img{max-width:260px}img[src$="n-lock6.jpg"],img[src$="n-default.jpg"]{aspect-ratio:2.9;object-fit:cover;object-position:left top;width:100%}}
+</style><link rel="icon" type="image/svg+xml" href="../../assets/icon.svg"><link rel="stylesheet" href="../../assets/case.css"><link rel="stylesheet" href="polish.css"><link rel="stylesheet" href="../../assets/products.css"><style>
+@media(min-width:1024px){
+body section:not(#contact) h2{font-size:clamp(30px,2.5vw,40px);line-height:1.28;letter-spacing:-.025em;text-wrap:balance;margin-bottom:22px}
+body section h2 .ord{display:inline-block;color:#b798ff;font-size:14px;letter-spacing:.06em;font-variant-numeric:tabular-nums;margin-right:18px;vertical-align:middle;font-weight:600;line-height:24px;border-top:2px solid}
+body section h3.group{font-size:16px;letter-spacing:.03em;color:#c2aafa;margin:38px 0 12px;font-weight:600}
+body section:not(#contact) p:not(.ns,.nk,.go,.hint){text-wrap:pretty}
+body #agent figcaption b{margin-right:.55em}
+body #tech details.fold>summary,body #more details.more>summary{font-size:18px;line-height:1.55;padding-top:18px;padding-bottom:18px}
+body #tech details.fold>summary small{font-size:14px;line-height:1.6}
+body #decide .dc dd{line-height:1.7}
+body #decide .dc dt{color:#bca2fb;font-size:15px}
+body #decide h3{font-size:23px;font-weight:600}
+body #research .rs-r span:last-child{font-size:16px}
+body #research .rs-r span:nth-child(2){font-size:16px}
+body #combine .run h3{font-size:22px}
+body #results .lead2 p,body #proof>p,body #combine>p:not(.nk),body #agent>p{max-width:47em}
+body .reading{padding:14px 0 14px 20px;border-left:2px solid #b697fc;line-height:1.7;max-width:48em;margin:20px 0 26px;color:#efefef;font-size:18px}
+body .reading strong{color:#c6afff;margin-right:14px;font-size:15px;font-weight:600}
+body #tech .bd p,body #more details p{max-width:50em;line-height:1.75}
+body #tech .bd td,body #more details td{line-height:1.6}
+body #tech .bd .pn p{line-height:1.5}
+body #desk-s .ev .cap{line-height:1.65}
+body #results .risk h4{font-size:17px}
+body #results .brk h3{font-size:26px}
+body #results .brk{margin-top:48px}
+body section :is(details,[id]){scroll-margin-top:145px}
+}
+</style><style>
+header .take{display:flex;gap:20px;align-items:center;margin:22px 0 24px;text-decoration:none;width:fit-content}
+header .take b{font-size:clamp(28px,2.4vw,38px);color:#bdcfff;letter-spacing:-.04em;white-space:nowrap;font-weight:600;line-height:1.15}
+header.hero2 .take b{color:#a3dec8}
+header .take span{font-size:16px;line-height:1.5;font-weight:500;color:#eee}
+header .take small{display:block;color:#aaa9b0;font-size:13px;font-weight:400}
+header .take:hover span{text-decoration:underline;text-underline-offset:4px}
+#comparison{scroll-margin-top:154px}
+#comparison .numbers{font-size:27px;font-weight:600;color:#bdcfff}
+#research .rs-r b{font-size:32px;white-space:nowrap}
+#research .rs-r span{line-height:1.55}
+#research .rs-r{align-items:center}
+#proof .scope b{color:#a3dec8}
+</style><style>
+body .bench{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:25px 0 18px}
+body .bench>div{padding:15px 0;border-top:1px solid #46434d}
+body .bench b{font-weight:600;font-size:17px;display:block;color:#efeff1}
+body .bench p{margin:7px 0 0;font-size:16px;line-height:1.65;color:#bcbac3}
+body .bench a{display:inline-block;font-size:15px;margin-top:9px;color:#c8aaff}
+body section h3.study{font-size:22px;margin:32px 0 11px;line-height:1.35}
+body section p.insight{font-size:18px;line-height:1.75;max-width:49em;text-wrap:pretty}
+body #research .rs-r b{font-size:26px}
+body #research .rs{max-width:100%}
+body #research .rs-r{grid-template-columns:6em 1.18fr 1fr}
+body .short{margin:22px 0}
+body .short summary{font-size:16px;color:#c5abff;cursor:pointer;padding:14px 0}
+</style><style>.dm-nav ul{gap:48px;white-space:nowrap}</style><style>.productviews .screens{gap:15px}.productviews .zoom .big{min-width:min(80vw,940px);object-fit:contain}</style><link rel="stylesheet" href="../../assets/desktop.css"><link href="../../assets/task.css" rel="stylesheet"><link rel="stylesheet" href="../../assets/reader.css"><style>.titleRepo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.titleRepo a.gh15{display:inline-flex;align-items:center;flex-shrink:0;gap:7px;position:relative;z-index:3;padding:7px 12px;border:1px solid #ffffff47;border-radius:9px;background:#ffffff09;color:#f4f4f5;font:550 14px/20px system-ui,sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap}.titleRepo a.gh15:hover,.titleRepo a.gh15:focus-visible{background:#ffffff19;border-color:#b9a6ff;color:white}.titleRepo a.gh15 svg{width:15px;height:15px}.hero .titleRepo h1,header .titleRepo h1{margin:0}.titleRepo{margin:0 0 14px;flex-direction:column;align-items:flex-start;gap:12px}.titleRepo h1{margin-bottom:0!important}</style></head><body class="dm-poker"><div class="dm-nav" id="main-nav" role="navigation" aria-label="作品集"><ul><li><a href="../../index.html#home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V9.48907C3 9.18048 3.14247 8.88917 3.38606 8.69972L11.3861 2.47749C11.7472 2.19663 12.2528 2.19663 12.6139 2.47749L20.6139 8.69972C20.8575 8.88917 21 9.18048 21 9.48907V20ZM19 19V9.97815L12 4.53371L5 9.97815V19H19Z"/></svg>首页</a></li><li><a href="../../index.html#poker" aria-current=true><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5V19H20V7H11.5858L9.58579 5H4ZM12.4142 5H21C21.5523 5 22 5.44772 22 6V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H10.4142L12.4142 5Z"/></svg>项目</a></li><li><a href="../../index.html#labs">产品实验</a></li><li><a href="../../index.html#resume"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M5 2h10l5 5v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm1 2v16h12V8h-4V4H6Zm2 7h8v2H8v-2Zm0 4h8v2H8v-2Z"></path></svg>简历</a></li><li><a href="../../index.html#contact"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7267 2.95694L16.2734 22.0432C16.1225 22.5716 15.7979 22.5956 15.5563 22.1126L11 13L1.9229 9.36919C1.41322 9.16532 1.41953 8.86022 1.95695 8.68108L21.0432 2.31901C21.5716 2.14285 21.8747 2.43866 21.7267 2.95694ZM19.0353 5.09647L6.81221 9.17085L12.4488 11.4255L15.4895 17.5068L19.0353 5.09647Z"/></svg>联系</a></li></ul></div>
+<header class="hero2"><p class="dm-eye"><a href="../../index.html#poker">← 返回作品集</a>　<span>交互设计与验证 · Web 原型</span></p>
+<div class="h-txt"><div class="titleRepo"><h1>德扑复盘画布</h1><a class="gh15" href="https://github.com/Qwyllxan/rivercanvas-lab" target="_blank" rel="noopener noreferrer" aria-label="打开德扑复盘画布的 GitHub 仓库">GitHub <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a></div>
+<p class="h-sub">把一手牌变成可编辑的节点图</p>
+<p class="lead">复盘时，玩家想知道对手多常虚张声势，自己才该跟注。保留同一手牌，改变一个假设，就能看到建议在哪一档发生变化。</p>
+<p class="by">节点决定重新计算的范围。Agent 可把一次试算改成批量比较。</p>
+<p class="go"><a class="btn desk" target="_blank" rel="noopener" href="lab/open.html?m=graph">打开复盘画布 ↗</a><a class="btn mo" href="#combine">查看参数对照</a><a class="btn b" href="#agent">看 Agent 操作实录</a></p></div>
+<figure class="productviews"><button class="expandview" type="button" aria-label="放大德扑复盘画布"><span class="showcase river"><span class="brandrow"><svg aria-hidden="true" viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="10" fill="#105647"/><path d="M10 26h4c8 0 4-13 12-13h4M10 14h4c8 0 4 13 12 13h4" stroke="#b4f6d1" stroke-width="2.4" fill="none"/><g fill="white"><circle cx="10" cy="14" r="3"/><circle cx="10" cy="26" r="3"/><circle cx="30" cy="13" r="3"/><circle cx="30" cy="27" r="3"/></g></svg><span class="pname">RiverCanvas</span><span class="dtype">节点分析</span></span><span class="appshot"><img src="img/n-canvas.jpg" alt="德扑复盘画布 · 节点画布"/></span><img class="detailshot" hidden alt="" src="img/n-agent.jpg"/></span></button><figcaption class="screens"><button type="button" data-view="img/n-canvas.jpg" aria-pressed="true">产品封面</button><button type="button" data-view="img/n-canvas.jpg" aria-pressed="false">节点画布</button><button type="button" data-view="img/n-agent.jpg" aria-pressed="false">Agent 预览</button><button type="button" data-view="img/n-sweep.jpg" aria-pressed="false">多档比较</button><button class="bigger" type="button">放大 ↗</button></figcaption><dialog class="zoom"><div class="toolbar"><span>RiverCanvas</span><button type="button" class="dismiss">关闭 ×</button></div><img class="big" alt="产品封面" src="img/n-canvas.jpg"></dialog></figure></header>
+<nav aria-label="本页目录"><div><a href="#tour">产品演示</a><a href="#research">复盘流程</a><a href="#decide">节点组合</a><a href="#agent">Agent 编辑</a><a href="#combine">结果对照</a><a href="#try">交互原型</a><a href="#proof">任务验收</a><a href="#vision">产品设想</a><a href="#more">研究附录</a></div></nav>
+<div id="tour" role="region" aria-labelledby="tour-title" style="--brand:#b4f6d1">
+<style>
+#tour{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 244px;gap:32px;align-items:start;width:min(1024px,100% - 160px);margin:auto;padding:32px 0 48px;background:#101010;color:#f2f2f2;font-family:inherit;text-align:left}
+#tour *,#tour *::before,#tour *::after{box-sizing:border-box}
+#tour .tour-video{display:block;width:100%;height:auto;aspect-ratio:16/9;margin:0;border:0;border-radius:8px;background:#080808;object-fit:contain;outline:1px solid rgba(255,255,255,.1)}
+#tour .tour-side{min-width:0;margin:0;padding:0}
+#tour .tour-title{margin:0;padding:0;border:0;color:#f5f5f5;font-size:24px;font-weight:560;line-height:1.35;letter-spacing:-.015em}
+#tour .tour-note{margin:10px 0 0;padding:0;color:#9a9a9a;font-size:14px;line-height:1.6}
+#tour .tour-chapters{display:block;margin:20px 0 0;padding:0;list-style:none}
+#tour .tour-chapters li{margin:0;padding:0;list-style:none}
+#tour .tour-chapters li::before{content:none}
+#tour .tour-chapter{-webkit-appearance:none;appearance:none;position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:baseline;width:100%;min-height:48px;margin:0;padding:13px 0;border:0;border-radius:0;background:none;box-shadow:none;color:#a3a3a3;font:inherit;font-size:15px;line-height:1.45;text-align:left;cursor:pointer}
+#tour .tour-chapter:hover{color:#e2e2e2}
+#tour .tour-chapter[aria-current="true"]{color:var(--brand)}
+#tour .tour-time{font-size:13px;font-variant-numeric:tabular-nums}
+#tour .tour-track{position:absolute;right:0;bottom:0;left:0;height:2px;overflow:hidden;background:#2b2b2b}
+#tour .tour-fill{display:block;width:100%;height:100%;background:#686868;transform:scaleX(0);transform-origin:0 50%}
+#tour .tour-chapter[aria-current="true"] .tour-fill{background:var(--brand)}
+#tour .tour-link{display:inline-block;margin:16px 0 0;padding:8px 0;border:0;background:none;color:#e2e2e2;font-size:15px;font-weight:540;line-height:1.5;text-decoration:underline;text-decoration-color:#686868;text-decoration-thickness:1px;text-underline-offset:5px}
+#tour .tour-link:hover{color:#fff;text-decoration-color:currentColor}
+#tour.is-ended .tour-link{color:var(--brand);text-decoration-color:currentColor}
+#tour .tour-video:focus-visible,#tour .tour-chapter:focus-visible,#tour .tour-link:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+@media (max-width:760px){
+#tour{grid-template-columns:minmax(0,1fr);gap:20px;width:calc(100% - 40px)}
+#tour .tour-chapters{margin-top:12px}
+}
+#tour{scroll-margin-top:0}#tour a.repoLink{display:block;color:#b5bac1;font:14px/1.6 system-ui;text-decoration:underline;text-underline-offset:4px;margin-top:12px}#tour a.repoLink:hover{color:white}#tour video{align-self:center}
+ </style>
+
+<video class="tour-video" controls playsinline preload="metadata" poster="img/n-canvas.jpg" width="748" height="421" aria-label="RiverCanvas 12 秒操作演示，Agent 部分为模型回放">
+<source src="../../assets/rivercanvas.mp4" type="video/mp4">
+<a href="../../assets/rivercanvas.mp4">打开 RiverCanvas 演示视频</a>
+</video>
+
+<div class="tour-side">
+<h2 class="tour-title" id="tour-title">牌局不动，只改假设</h2>
+<p class="tour-note">12 秒演示，Agent 为模型回放</p>
+<ol class="tour-chapters" aria-label="视频章节">
+<li><button class="tour-chapter" type="button" data-start="0" aria-current="true"><span class="tour-time">0:00</span><span>牌局画布</span><span class="tour-track" aria-hidden="true"><span class="tour-fill"></span></span></button></li>
+<li><button class="tour-chapter" type="button" data-start="4"><span class="tour-time">0:04</span><span>插入假设</span><span class="tour-track" aria-hidden="true"><span class="tour-fill"></span></span></button></li>
+<li><button class="tour-chapter" type="button" data-start="8"><span class="tour-time">0:08</span><span>Agent 接手、报告更新</span><span class="tour-track" aria-hidden="true"><span class="tour-fill"></span></span></button></li>
+</ol>
+<a class="tour-link" href="#decide">试着组合节点 →</a><a class="repoLink" target="_blank" rel="noopener" href="https://github.com/Qwyllxan/rivercanvas-lab">GitHub · 交互示例与测试 ↗</a>
+</div>
+
+<script>
+(function(){
+  var root=document.getElementById('tour');
+  if(!root)return;
+  var video=root.querySelector('.tour-video');
+  var buttons=Array.prototype.slice.call(root.querySelectorAll('.tour-chapter'));
+  var fills=buttons.map(function(b){return b.querySelector('.tour-fill');});
+  var starts=buttons.map(function(b){return Number(b.getAttribute('data-start'));});
+  var frame=0,active=0,pending=null;
+
+  function total(){
+    return isFinite(video.duration)&&video.duration>0?video.duration:12;
+  }
+
+  function render(){
+    var time=pending===null?video.currentTime:pending;
+    var next=0;
+    starts.forEach(function(start,i){
+      if(time+0.02>=start)next=i;
+      var end=i+1<starts.length?starts[i+1]:total();
+      var ratio=end>start?(time-start)/(end-start):0;
+      fills[i].style.transform='scaleX('+Math.max(0,Math.min(1,ratio))+')';
+    });
+    if(next!==active){
+      buttons[active].removeAttribute('aria-current');
+      buttons[next].setAttribute('aria-current','true');
+      active=next;
+    }
+  }
+
+  function setEnded(ended){
+    root.classList.toggle('is-ended',ended);
+  }
+
+  function stop(){
+    cancelAnimationFrame(frame);
+    frame=0;
+  }
+
+  function tick(){
+    render();
+    frame=video.paused||video.ended?0:requestAnimationFrame(tick);
+  }
+
+  function applySeek(){
+    if(pending===null||video.readyState<1)return;
+    var time=pending;
+    pending=null;
+    video.currentTime=time;
+    render();
+  }
+
+  buttons.forEach(function(button,i){
+    button.addEventListener('click',function(){
+      setEnded(false);
+      pending=starts[i];
+      render();
+      applySeek();
+      var playing=video.play();
+      if(playing&&playing.catch)playing.catch(function(){});
+    });
+  });
+
+  video.addEventListener('loadedmetadata',function(){applySeek();render();});
+  video.addEventListener('play',function(){setEnded(false);stop();tick();});
+  video.addEventListener('pause',function(){stop();render();});
+  video.addEventListener('timeupdate',render);
+  video.addEventListener('seeking',function(){
+    if(!video.ended)setEnded(false);
+    render();
+  });
+  video.addEventListener('ended',function(){stop();render();setEnded(true);});
+
+  render();
+})();
+</script>
+</div>
+
+
+<section id="research"><h2><span class="ord" aria-hidden="true">01</span>从看报告到验证假设</h2><div class="taskgrid"><div class="taskhead">学习型玩家的复盘路径 · 根据工具走查重建</div><div class="taskline"><b>任务</b><span>逐次试算</span><span>节点画布</span></div><div class="taskline"><b>回看决策</b><span>从报告找到有争议的一步</span><span>默认先看建议，保留原始牌局</span></div><div class="taskline"><b>修改假设</b><span>逐次设置数值，重算并记下结果</span><span>插入假设节点，一次比较多组取值</span></div><div class="taskline"><b>解释变化</b><span>对照多次结果，判断建议何时改变</span><span>在同一张曲线上找到临界点，保存画布供下次复用</span></div></div>
+<p>我按来源整理了 71 条公开问题。论坛里，32 / 53 条在问如何应对下注。工具反馈中，16 / 18 条在质疑或追问结果。于是我把报告放在第一步，把节点编辑留给想追查原因的玩家。</p>
+<details class="unpack"><summary>查看问题分类与功能取舍</summary><div class="rs" role="table" aria-label="玩家问题与产品判断"><div class="rs-h" role="row"><span role="columnheader">来源</span><span role="columnheader">玩家问题（公开记录）</span><span role="columnheader">产品判断</span></div>
+<div class="rs-r" role="row"><span role="cell">论坛提问</span><span role="cell"><b>32 / 53</b>询问如何应对下注</span><span role="cell">默认报告直接展示行动建议</span></div>
+<div class="rs-r" role="row"><span role="cell">工具反馈</span><span role="cell"><b>16 / 18</b>质疑或难以理解分析结果</span><span role="cell">保留原始输入，支持修改前后对照</span></div></div>
+</details><p class="sub">只有 2 条直接提到对手倾向。节点编辑能否帮助玩家解释建议，仍需任务测试。</p>
+<details class="unpack"><summary>11 款工具对照与 SQL 分类依据</summary><h3 class="study">比较 11 款产品后，为什么保留一张画布？</h3>
+<div class="bench"><div><b>GTO Wizard</b><p>能直接看到一次行动损失了多少。进一步修改对手策略，往往需要另建自定义局面。</p></div>
+<div><b>GTOpen 与 GTO Fisher</b><p>支持调整对手策略，修改后再求解。对照时我更关注玩家怎么找出建议发生变化的临界点。</p></div>
+<div><b>RiverCanvas</b><p>默认先给报告。玩家想追查原因时，保留原牌局，在同一节点比较一组频率，查看收益曲线。</p><a href="#compare-tools">查看竞品流程对照 ↗</a></div></div>
+<p class="lk"><a href="analysis.html">SQL 渠道交叉分析</a><a href="#problem">原始分类与来源</a></p></details></section>
+
+<section id="decide"><h2><span class="ord" aria-hidden="true">02</span>同一张画布，三种节点组合</h2>
+<p class="pt">连线表示计算依赖。选择下面的组合，观察哪些节点保留、哪些需要重算。</p><div class="sketch">
+<div class="modes"><button type="button">原始牌局</button><button type="button">插入假设节点</button><button type="button">切换多档比较</button></div>
+<div class="wire" aria-live="polite"></div>
+<div class="out"><p></p><button type="button" class="btn">在原型中打开 ↗</button></div>
+</div>
+<style>
+.sketch{border-radius:13px;overflow:hidden;background:#101e1b;border:1px solid #304741;margin:26px 0 48px}
+.sketch .modes,.sketch .wire,.sketch .out{display:flex;align-items:center;padding:20px 24px;gap:12px}
+.sketch .modes{border-bottom:1px solid #344641}
+.sketch .modes button{color:#c8d8d2;font:500 15px/1.4 system-ui;background:transparent;border:1px solid #53665e;border-radius:7px;padding:9px 16px;cursor:pointer}
+.sketch .modes button[aria-pressed=true]{background:#b9eed2;color:#0f2b22;border-color:#b9eed2}
+.sketch .wire{min-height:180px;gap:0;background-image:radial-gradient(#31443f 1px,transparent 1px);background-size:17px 17px}
+.sketch .wire div{flex:1;background:#1e332f;border:1px solid #496860;padding:14px;border-radius:8px;min-width:0;color:#ecf7f1}
+.sketch .wire div.changed{background:#163e31;border-color:#66c999}
+.sketch .wire span,.sketch .wire b{display:block;font-size:16px;white-space:nowrap}
+.sketch .wire span{font-size:14px;color:#afc2bc;margin-top:7px}
+.sketch .wire .changed span{color:#a6f6cc}
+.sketch .wire i{height:2px;width:4%;position:relative;background:#82c1a7}
+.sketch .wire i:after,.sketch .wire i:before{content:"";height:8px;width:8px;background:#a3edc9;position:absolute;right:-4px;top:-3px;border-radius:50%}
+.sketch .wire i:before{left:-4px}
+.sketch .out{justify-content:space-between;border-top:1px solid #344641;gap:30px}
+.sketch .out p{margin:0;max-width:44em;font-size:16px;color:#d7e6e1}
+.sketch .out button{flex:none}
+#vision .vision-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:26px 0}
+#vision .vision-grid div{border-top:1px solid #477465;padding-top:17px}
+#vision .vision-grid b{font-size:18px;color:#a4dfc4}#vision .vision-grid p{font-size:16px;line-height:1.7;margin-top:10px}
+</style>
+<script>
+(()=>{
+ const presets=[
+ ['default',null,'12.9%','−1.8 bb','四个牌局阶段依次相连。先保留默认策略，得到一份可以对照的基准报告。'],
+ ['lock6','锁定 6%','单次重算','−15.6 bb','在转牌与河牌之间插入假设节点，降低对手持弱牌时的下注频率。前面的牌局不动，河牌和报告随之更新。'],
+ ['sweep','0–30%','13 档重算','约 14% 平衡','把同一节点从单个数值改成一组数值。报告显示收益曲线，可以找到跟注从亏损到接近持平的位置。']
+ ];
+ const s=document.querySelector('.sketch'),tabs=[...s.querySelectorAll('.modes button')];
+ tabs.forEach((b,i)=>b.onclick=()=>{
+  tabs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+  const [mode,lock,river,out,desc]=presets[i];
+  let items=[['翻前','位置与范围'],['翻牌','公共牌'],['转牌','下注动作'],...(lock?[['对手假设',lock]]:[]),['河牌',river],['报告',out]];
+  s.querySelector('.wire').innerHTML=items.map(([label,val],j)=>'<div class="'+(j>2&&lock?'changed':'')+'"><b>'+label+'</b><span>'+val+'</span></div>').join('<i></i>');
+  s.querySelector('.out p').textContent=desc;s.querySelector('.out button').dataset.p=mode;
+ });tabs[1].click()
+})();
+</script>
+
+<details class="unpack"><summary>查看三次界面取舍与改版前后对照</summary><h3>按牌局阶段组织节点</h3>
+<dl class="dc"><dt>问题</dt><dd>原面板按功能排列，回到前一步修改条件需要重复操作。</dd><dt>设计</dt><dd>翻前、翻牌、转牌和河牌各对应一个节点。对手假设可插入相邻阶段之间，修改后仅重算下游节点。</dd><dt>取舍</dt><dd>连线增加初次使用成本。原型提供操作引导，并允许玩家用自然语言调整指定参数。</dd></dl>
+<figure><img src="img/b1.jpg" alt="翻前范围、翻牌、转牌、河牌四个节点依次相连" width="1500" height="616" loading="lazy"><figcaption>四个阶段节点保留牌局顺序，连线表示计算依赖。</figcaption></figure>
+<h3>分离可编辑输入与计算结果</h3>
+<dl class="dc"><dt>问题</dt><dd>设置和行动建议共用节点，玩家难以区分输入与输出。</dd><dt>设计</dt><dd>在对照的 13 款节点工具和 5 款求解器中，未发现把结论直接写在处理节点上的做法。原型将结论集中到报告节点。</dd><dt>取舍</dt><dd>修改参数后，玩家需要转向报告查看结果。</dd></dl>
+<div class="pair"><figure><img width="800" height="470" src="img/v2-c.jpg" alt="调整前：翻牌节点上写着结论" loading="lazy"><figcaption>原设计 · 处理节点同时展示设置与“能跟”等结论</figcaption></figure><figure><img width="800" height="470" src="img/v3-c.jpg" alt="调整后：节点只保留设置" loading="lazy"><figcaption>新设计 · 处理节点仅保留可编辑参数</figcaption></figure></div>
+<h3>将报告嵌入画布</h3>
+<dl class="dc"><dt>问题</dt><dd>全屏报告占据主要区域，参数入口位于页面底部。</dd><dt>设计</dt><dd>将报告作为画布右侧的节点，输入条件与计算结果可同屏对照。</dd><dt>取舍</dt><dd>小窗口需滚动查看完整报告。</dd></dl>
+<div class="pair full"><figure><div class="shot"><img width="1202" height="750" src="img/v5.jpg" alt="调整前：报告占满页面，节点只剩底部一条" loading="lazy"><i class="mk" style="left:0.6%;top:96.2%;width:98.8%;height:3.2%"><b>参数入口</b></i></div><figcaption>原设计 · 报告占满主屏，节点集中在底部</figcaption></figure><figure><div class="shot"><img width="2000" height="1250" src="img/all.jpg" alt="调整后：节点画布为主，报告在右侧" loading="lazy"><i class="mk" style="left:0.6%;top:8.6%;width:46%;height:39.6%"><b>牌局节点</b></i></div><figcaption>新设计 · 左侧编辑条件，右侧查看报告</figcaption></figure></div></details></section>
+
+<section id="agent"><h2><span class="ord" aria-hidden="true">03</span>从一个问题到一组可撤销的节点改动</h2>
+<p class="taskintro">改一个数，直接点节点就够了。要从一次试算切换到多档比较，玩家还得找到原节点、切换模式并填写区间和步长。我把这组操作交给 Agent，玩家负责提出假设和确认改动。</p>
+  <style>.v14{margin:26px 0;padding:24px;border:1px solid #38383c;border-radius:14px;background:#161618;color:#eee;font:15px/1.7 -apple-system,sans-serif}.v14 h3{margin:0 0 10px;font-size:21px;font-weight:550;line-height:1.45;color:#fafafa}.v14 p{margin:9px 0;font-size:15px;line-height:1.75;color:#ccc}.v14 a{color:#b5c8ff;text-decoration:underline;text-underline-offset:4px}.v14 small{color:#aaa;font-size:13px}.v14 details{padding:12px 0 0}.v14 summary{cursor:pointer;color:#c1ceff}.v14 .opts{display:flex;gap:20px;flex-wrap:wrap;margin:18px 0 4px}.v14 .rail{display:flex;align-items:center;gap:5px;margin:16px 0 0}.v14 button{font:inherit;font-size:13px;padding:5px;flex:1;border-radius:5px;background:#27272b;color:#eee;cursor:pointer;border:1px solid transparent}.v14 button[aria-pressed=true]{border-color:#abbfff;background:#333847}.v14 button i{display:block;position:relative;height:88px;background:linear-gradient(transparent 49%,#555 50%,transparent 51%)}.v14 i b{position:absolute;left:35%;width:30%}@media(max-width:960px){.v14,.only14{display:none!important}}</style><style>.trial15{scroll-margin-top:155px}.trial15 .r15{display:grid;grid-template-columns:120px 1fr 78px;gap:14px;align-items:center;margin:12px 0;font-size:14px}.r15 i{height:8px;background:#38383c;border-radius:4px;overflow:hidden}.r15 i b{position:static;pointer-events:none;width:100%;height:100%;display:block;background:#9cabb9}.trial15 .r15 strong{font:500 16px monospace;text-align:right}.trial15 .opts a{font-size:14px}.trial15 img{width:100%;border-radius:8px;margin-top:12px}.trial15 .msg15{border-left:2px solid #8f9ab5;padding-left:16px;margin:16px 0}.trial15 summary{font-size:14px}</style><div class="v14 trial15" id="goal15"><h3>第二句话，接着刚才的节点改</h3><div class="msg15">“假设对方没成牌时河牌有一成会打。”<p>新增锁定节点 · 下注频率 10%</p>“沿用这个数，上下各六个百分点，每三个百分点比较。”<p>复用原节点 · 4% 到 16% · 步长 3</p></div>
+<p>玩家确认后，画布计算 5 档并自动补算 2 档。撤销这次比较，原来的 10% 仍在。</p>
+<div class="opts"><a href="lab/open.html?m=graph">在画布复现两步修改 ↗</a><a href="lab/records.json">查看 24 题逐项结果</a></div>
+<details><summary>查看实时规划截图与验收范围</summary><img loading="lazy" src="preview15.jpg" alt="Claude 根据当前的 10% 锁定预览范围修改"><p>本机服务把目标和锁定参数发送给 Claude。修改前重新检查画布，冲突时停下。浏览版回放模型输出，计算在本机完成。</p><p>第一轮 16 题中，超限请求被当成了追问。修订后，原题与 8 道新题在同一批次中全部符合预期。另用 3 条独立实时输入，验证了新建、沿用、撤销与拒绝修改翻前手牌。能力范围限于河牌前对手空气 / A 高的下注频率。</p></details></div><div class="v14" id="sensitivity"><h3>同一手牌，什么条件会让弃牌变成跟注？</h3><p>把对手弱牌下注的频率设为变量，保持手牌、牌面和下注大小不变。Claude 提议先算 7 个点，画布发现 10% 和 15% 的结果相反，自动加算了中间两点。</p><div class="rail"><button aria-pressed="false" data-read="0% · 跟注 EV -34.24 bb · 弃牌 · 初始采样"><i><b style="top:50%;background:#eaac89;height:47.590118637084956%"></b></i>0%</button><button aria-pressed="false" data-read="5% · 跟注 EV -18.15 bb · 弃牌 · 初始采样"><i><b style="top:50%;background:#eaac89;height:25.230440158843994%"></b></i>5%</button><button aria-pressed="false" data-read="10% · 跟注 EV -6.88 bb · 弃牌 · 初始采样"><i><b style="top:50%;background:#eaac89;height:9.569578981399536%"></b></i>10%</button><button aria-pressed="false" data-read="13% · 跟注 EV -1.61 bb · 弃牌 · 引擎补算"><i><b style="top:50%;background:#eaac89;height:2.2385547041893004%"></b></i>13%</button><button aria-pressed="true" data-read="14% · 跟注 EV +0.09 bb · 跟注 · 引擎补算"><i><b style="bottom:50%;background:#8cd7bd;height:1%"></b></i>14%</button><button aria-pressed="false" data-read="15% · 跟注 EV +1.68 bb · 跟注 · 初始采样"><i><b style="bottom:50%;background:#8cd7bd;height:2.3390007746219634%"></b></i>15%</button><button aria-pressed="false" data-read="20% · 跟注 EV +8.05 bb · 跟注 · 初始采样"><i><b style="bottom:50%;background:#8cd7bd;height:11.186892795562743%"></b></i>20%</button><button aria-pressed="false" data-read="25% · 跟注 EV +12.54 bb · 跟注 · 初始采样"><i><b style="bottom:50%;background:#8cd7bd;height:17.428396787643432%"></b></i>25%</button><button aria-pressed="false" data-read="30% · 跟注 EV +16.32 bb · 跟注 · 初始采样"><i><b style="bottom:50%;background:#8cd7bd;height:22.682622928619384%"></b></i>30%</button></div><p id="readout" role="status">14% · 跟注 EV +0.09 bb · 跟注 · 引擎补算</p><small>点选频率查看结果。零线以上代表跟注盈利。仅适用于当前模拟牌局。</small>
+<div class="opts"><a href="lab/index.html?m=graph&amp;goal=learn">复现节点分析 ↗</a><a href="lab/index.html?m=graph&amp;goal=result">只算 11%–16% ↗</a><a href="lab/index.html?m=graph&amp;goal=coach">先预测再揭晓 ↗</a></div>
+<details><summary>模型、画布与玩家分别决定什么？</summary><p>模型选择扫描范围。第一份方案把 6 档说成了 7 档，我退回后采用了步长 5 的方案。这里回放修订后的规划，当前画布决定复用或新建节点，玩家确认后才开始本地计算。</p><p>复盘单个数值可直接编辑节点。需要寻找结论改变的条件时，再使用范围分析。限定河牌前的空气 / A 高下注频率，本例使用规划回放。</p><p>同一张初始图，手动路径需要加锁定节点、打开多档、把默认步长 3 改为 5、开启计算。预设路径点预览，再确认。两条路径的 9 个跟注 EV 逐一吻合。这里只比较操作与输出，未测用户用时。</p><a href="sample.json">本次计算记录</a></details></div><script>(()=>{const a=document.querySelectorAll('#sensitivity button');a.forEach(b=>b.onclick=()=>{a.forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('readout').textContent=b.dataset.read})})()</script><div class="trace"><div class="request"><small>真实模型运行记录 · 回看四个步骤</small>“沿用画布上刚手调的那个锁定，改成多档对比，从 4% 起，每次多 4 个百分点，直到 20%。”</div><div class="steps"><button aria-pressed="false">1　手动设置</button><button aria-pressed="true">2　修改预览</button><button aria-pressed="false">3　批量比较</button><button aria-pressed="false">4　撤销恢复</button></div><div class="frame" hidden><div>玩家把下注频率从 11% 调到 17%，想进一步比较多组假设。</div><a href="img/manual17.jpg" target="_blank" title="打开原图"><img loading="lazy" alt="手动设置" src="img/manual17.jpg"></a></div><div class="frame" ><div>模型选中已有节点，把单值改为区间。确认前，画布仍保持 17%。</div><a href="img/preview2.jpg" target="_blank" title="打开原图"><img loading="lazy" alt="修改预览" src="img/preview2.jpg"></a></div><div class="frame" hidden><div>确认后程序重算。示例中，13% 时建议弃牌，14% 时转为跟注。</div><a href="img/result2.jpg" target="_blank" title="打开原图"><img loading="lazy" alt="批量比较" src="img/result2.jpg"></a></div><div class="frame" hidden><div>一次撤销恢复到玩家手调的 17%，节点、连线和比较设置均与修改前一致。</div><a href="img/undo17.jpg" target="_blank" title="打开原图"><img loading="lazy" alt="撤销恢复" src="img/undo17.jpg"></a></div></div><script>document.querySelectorAll('.steps button').forEach((b,i)=>b.onclick=()=>{document.querySelectorAll('.steps button').forEach((a,j)=>a.setAttribute('aria-pressed',String(i===j)));document.querySelectorAll('.trace .frame').forEach((f,j)=>f.hidden=i!==j)})</script>
+  <p class="tasknote">当前只支持河牌前一类对手手牌的下注频率。模型选择编辑对象和模式，程序检查范围、执行计算。预览期间有人改动画布，旧方案就失效。离线原型提供预录示例。</p><details class="more"><summary>模型测试与离线示例来源</summary><dl class="dc src"><dt>离线示例</dt><dd>可选择两条模型回放和一条手写方案，面板标注来源。自由输入依赖本地服务。</dd><dt>模型测试</dt><dd id="agst">claude-sonnet-5-6 在 12 个固定用例和 2 条改写指令上各运行一次，14 条首次执行均通过，计算结果与手动操作一致。这组定向用例未经独立复核，不能据此估算一般成功率。</dd></dl>
+</details><details class="more"><summary>可编辑参数、异常处理与模型输入</summary><ul><li>仅支持当前河牌前的“空气 / A高”下注频率，可设为单一数值或多档比较。</li><li>缺少目标或数值时请求补充信息。若请求超出范围，则整条拒绝，避免部分执行。</li><li>不删除节点，也不关闭其他节点已启用的多档比较。</li><li>模型仅接收玩家指令和节点结构，手牌与公共牌不随请求发送。</li></ul></details></section>
+
+<section id="combine"><h2><span class="ord" aria-hidden="true">04</span>单次试算为什么不够</h2>
+<p>把对手下注频率从 12.9% 降到 6%，报告仍建议弃牌。扩大比较范围后，才看到约 14% 是建议改变的位置。玩家可以据此判断，自己的假设是否足以改变决策。</p><details class="unpack"><summary>查看三组计算结果、参数定义与画布入口</summary><p class="nk"><span><i class="on"></i>新增的节点</span><span><i class="re"></i>重新计算</span></p>
+<div class="run"><div><h3><span class="no">1</span>基准情形 · 12.9%</h3><p class="ns"><span>翻前</span><span>翻牌</span><span>转牌</span><span>河牌</span><span>报告</span></p><p>默认策略下，跟注 EV 为 −1.8 bb，报告建议弃牌。</p><ol><li>打开示例</li><li>查看报告中的“Hero 手牌”</li></ol><button class="btn b desk" data-p="default">在画布里运行</button></div><figure style="margin:0"><img width="1280" height="277" src="img/n-default.jpg" alt="默认报告：弃牌频率 89%，跟注 EV −1.8bb，盈亏平衡 12.9% → 14%" loading="lazy"><figcaption>默认频率为 12.9%，跟注的盈亏平衡点约为 14%。</figcaption></figure></div>
+<div class="run" id="single-lock"><div><h3><span class="no">2</span>单一假设 · 锁定 6%</h3><p class="ns"><span>翻前</span><span>翻牌</span><span>转牌</span><span class="on">节点锁定 6%</span><span class="re">河牌</span><span class="re">报告</span></p><p>对手持弱牌时的下注频率降至 6%，跟注 EV 下降至 −15.6 bb。</p><ol><li>点击转牌与河牌之间的加号，插入“节点锁定”</li><li>将频率设为 6%</li></ol><p class="sub">对手其他手牌在此节点的策略保持不变。</p><button class="btn b desk" data-p="lock6">在画布里运行</button></div><div class="pics b"><img width="480" height="592" src="img/n-lock6-node.jpg" alt="节点锁定：空气 / A高下注 150% 的频率 13% → 6%" loading="lazy"><figure style="margin:0"><img width="1280" height="277" src="img/n-lock6.jpg" alt="锁定后的报告：跟注 EV −1.8bb → −15.6bb" loading="lazy"><figcaption>报告同时显示基准值与修改后的 EV。</figcaption></figure></div></div>
+<div class="run" id="multi-lock"><div><h3><span class="no">3</span>多档比较 · 0–30%</h3><p class="ns"><span>翻前</span><span>翻牌</span><span>转牌</span><span class="on">节点锁定 0–30%</span><span class="re">河牌 × 13 档</span><span class="re">报告</span></p><p>将频率范围设为 0%–30%，步长为 3 个百分点。程序在盈亏平衡点附近补充取值，共计算 13 档，用曲线展示跟注 EV 的变化速度。</p><ol><li>在同一锁定节点选择“换多档”</li><li>输入起点 0、终点 30、步长 3，选择“开”</li></ol><table class="dt" style="margin-bottom:8px"><thead><tr><th>指定频率</th><th>跟注 EV</th></tr></thead><tbody><tr><td>6%</td><td>−15.6bb</td></tr><tr><td>13%</td><td>−1.6bb</td></tr><tr><td>14%</td><td>+0.1bb</td></tr><tr><td>15%</td><td>+1.7bb</td></tr></tbody></table><p class="sub">指定 13% 时 EV 为 −1.6 bb。默认节点虽然也显示 13%，计算仍使用原值 12.9%，对应 −1.8 bb。</p><button class="btn b desk" data-p="sweep">在画布里运行</button></div><div class="pics"><figure style="margin:0"><img width="1432" height="1254" src="img/n-sweep.jpg" alt="跟注的 EV 随频率上升由负转正，在 14% 左右过零" loading="lazy"><figcaption>绿色曲线代表跟注 EV。从 14% 降至 6% 的区间内，频率每降低 1 个百分点，跟注 EV 平均下降约 2 bb。</figcaption></figure></div></div>
+<details class="more"><summary>节点复用、频率定义与计算条件</summary>
+<p>锁定节点可插入任意相邻阶段，并切换为多档比较。更换手牌可复用整张画布。下注尺度和公共牌也支持“换多档”。单张画布同时只能比较一个维度，切换前会提示冲突。上述三条路径均已在原型中测试。</p>
+<h3>下注频率、范围占比与所需胜率</h3>
+<figure style="margin-top:12px"><table class="stack dt lab"><thead><tr><th scope="col">指标</th><th scope="col">示例中的值</th><th scope="col">含义</th></tr></thead><tbody><tr><td>空气 / A高的下注频率</td><td><b>12.9%</b></td><td>对手持这类牌时，按 150% 底池下注的概率。本例调整此参数</td></tr><tr><td>在下注范围中的占比</td><td><b>35%</b></td><td>已知对手按该尺度下注，其持有这类牌的概率</td></tr><tr><td>跟注所需胜率</td><td><b>37.5%</b></td><td>由下注尺度决定的跟注盈亏平衡胜率</td></tr></tbody></table><figcaption>约 14% 是本手牌的弱牌下注频率临界值。达到该值时跟注接近盈亏平衡，是否优于其他行动仍需分别比较。</figcaption></figure></details></details></section>
+
+<section id="try" class="wide soft"><h2><span class="ord" aria-hidden="true">05</span>可交互的复盘原型</h2>
+<p>三个入口载入同一手牌，分别对应基准、单点锁定和多档比较。载入后可继续编辑、撤销或启动六步引导。</p>
+<div class="bar desk"><button class="btn b" data-p="default" aria-pressed="false">默认报告</button><button class="btn b" data-p="lock6" aria-pressed="false">锁定 6%</button><button class="btn b" data-p="sweep" aria-pressed="false">比较 0–30%</button><button class="btn b" data-p="guide" aria-pressed="false">六步引导</button><span class="sp"></span><button class="btn b" id="close" hidden>收起</button><a class="btn" href="demo/index.html">打开独立画布</a></div>
+<p class="sub desk tip">桌面端鼠标操作，首次载入约 12 MB。计算在浏览器本地完成，离线包提供模型回放，截图识别与在线模型调用已关闭。</p>
+<div id="demo" class="desk"><div class="hold"><img src="img/n-poster.jpg" width="2100" height="1230" alt="原型默认画面"><button class="btn" data-p="default">在页内运行原型</button></div></div>
+<div class="mob"><p><b>画布需要鼠标，请在电脑上打开。</b>上面的三步每一步都有截图。</p><p><a href="demo/index.html">仍要打开原型</a></p></div></section>
+
+<section id="proof"><h2><span class="ord" aria-hidden="true">06</span>验收一次完整的编辑任务</h2>
+<div class="taskgrid"><div class="taskhead">12 个固定用例 · 每例运行一次，按最终画布状态判定</div><div class="taskline"><b>任务</b><span>通过条件</span><span>实测结果</span></div><div class="taskline"><b>执行编辑</b><span>改对节点，保留无关设置</span><span>6 / 6　含复用、批量与保留手动步长</span></div><div class="taskline"><b>取消与撤销</b><span>取消不写入，撤销恢复原图</span><span>2 / 2　回到操作前状态</span></div><div class="taskline"><b>异常输入</b><span>需要澄清、越界、超范围或方案过期时不写入</span><span>4 / 4　其中一次模型提出 101 档，程序拦截</span></div></div><p class="tasknote">离线复测同一个 6% 任务，手动和录制方案得到相同的跟注收益。<a href="../../evidence/accept.json" download>下载 12 条验收记录 ↓</a></p><p class="taskintro"><b>下一步验证</b>　让学习型玩家交叉使用逐次试算和节点画布，记录能否独立找对临界点、耗时和误改次数。再在同一画布上比较手动与 Agent。若单值编辑更快，保留手动入口为默认。</p><details class="more"><summary>8 项桌面操作验证与测试条件</summary><p>第 12 版于 2026 年 12 月 27 日在桌面 Chrome 测试，除模型请求外均离线执行。撤销路径另行复验。</p>
+<figure style="margin-top:12px"><table class="stack dt t6"><thead><tr><th scope="col">路径</th><th scope="col">检查内容</th><th scope="col">结果</th></tr></thead><tbody><tr><td>默认报告</td><td>收敛后跟注 EV 为 −1.8 bb，默认频率 12.9%，临界值约 14%</td><td>通过。计算期间短暂显示 −1.7 bb，并提示“提高精度中”</td></tr><tr><td>单点锁定</td><td>插入锁定节点，设为 6% 后执行撤销</td><td>通过。EV 为 −15.6 bb，撤销两次恢复初始画布</td></tr><tr><td>批量比较</td><td>0–30%，步长 3 个百分点，鼠标和键盘各操作一次</td><td>通过。13 档均收敛，13%、14%、15% 与单档计算一致</td></tr><tr><td>切换维度</td><td>改为比较下注尺度，保存文件，刷新后重新载入</td><td>通过。切换前提示已有多档比较</td></tr><tr><td>引导</td><td>完成、跳过、退出与重新启动</td><td>自动化走查通过</td></tr><tr><td>Agent 离线回放</td><td>预览、应用、手动编辑、撤销与方案失效</td><td>通过。超时、格式错误和多档冲突使用模拟响应测试</td></tr><tr><td>Agent 模型请求</td><td>12 个固定用例及 2 条改写，覆盖新增、修改、多档、取消、撤销、追问、超限、超范围和方案过期</td><td>14 条首次执行均通过，每条运行一次</td></tr><tr><td>Agent 撤销隔离</td><td>应用 6% 方案并全局撤销，再手动添加锁定节点，检查“撤销这次改动”</td><td>通过。独立操作编号防止旧撤销操作删除新节点</td></tr></tbody></table><figcaption>前 7 项取自第 12 版测试记录，第 8 项另在离线浏览器中复验。</figcaption></figure>
+</details><details class="more"><summary>与 GTOpen 的计算对照</summary>
+<p>固定翻牌、转牌和双方范围，在示例手牌的 40 张可比河牌上，最优行动 EV 与 GTOpen 的最大差值为 0.06 bb。双方均不计抽水，结果仅覆盖给定范围下的计算。另在 J♠ 河牌面对全下时，A♠Q 类手牌差异较大，原因待查。</p></details></section>
+
+<section id="vision"><h2><span class="ord" aria-hidden="true">07</span>从复盘一手牌，到设计自己的复盘方法</h2>
+<p class="insight">节点可以复用，复盘方法也就可以分享。下一步优先验证教练能否固定题目条件，让不同学员在同一套条件下比较各自的假设。</p>
+<div class="vision-grid"><div><b>现在 · 复用节点</b><p>一张画布可以保存、重新载入。保留分析步骤，替换手牌或修改对手假设，就能继续比较。</p></div><div><b>下一步设想 · 教练出题</b><p>教练只固定牌局，把对手频率留给学员。学员先预测建议会在哪里改变，再运行自己的假设，交回一张能复查的画布。</p></div><div><b>进一步设想 · 玩家共创</b><p>玩家分享一段节点组合，其他人沿用它、替换其中一步并保留分支。Agent 帮忙解释两条分支到底差在哪个条件。</p></div></div>
+<p class="sub">我会先验证复用是否成立。把同一张画布交给另一位玩家，看他能否独立找到可改条件、提出一个新问题，并说明结果为什么变了。</p>
+</section>
+<section id="more" class="soft"><h2><span class="ord" aria-hidden="true">08</span>研究资料与验证记录</h2>
+<h3 class="group">需求与竞品依据</h3><details class="more" id="problem"><summary>71 条公开提问的分类、来源与三种使用假设</summary><p>在对照的 11 款产品中，修改对手策略往往需要另建局面或等待重新求解。未发现直接标出行动建议发生变化时对应频率的产品。</p>
+<figure><div class="bars"><span>面对下注的行动选择</span><i class="k" style="--v:32">32</i><span>难以理解或质疑工具结果</span><i class="k" style="--v:19">19</i><span>主动下注决策</span><i style="--v:7">7</i><span>整手牌打法评估</span><i style="--v:5">5</i><span>下注尺度选择</span><i style="--v:4">4</i><span>对手倾向</span><i style="--v:2">2</i><span>更换手牌</span><i style="--v:2">2</i></div><figcaption>71 条公开提问的分类，多来自英文论坛。统计单位为提问，不代表 71 位玩家。竞品旅程共拆出 450 步，其中 221 步依据文档推断，未逐一实测。</figcaption></figure>
+<figure><table class="stack dt tr3"><thead><tr><th scope="col">使用情境</th><th scope="col">目标</th><th scope="col">工具内操作</th></tr></thead><tbody><tr><td>快速获取结果</td><td>判断这手牌是否跟注及 EV 差距</td><td>查看默认报告，不修改节点</td></tr><tr><td>理解决策依据</td><td>判断行动建议在哪个参数值发生变化</td><td>插入条件并逐档比较</td></tr><tr><td>讲解与协作</td><td>交付分析过程，供对方继续修改</td><td>保存整张画布，更换手牌或条件后复用</td></tr></tbody></table><figcaption>三类情境为设计假设。同一玩家可能需要不同的复盘路径。</figcaption></figure></details>
+<details class="more" id="compare-tools"><summary>竞品流程、河牌对照与计算假设</summary><h3 class="gap" style="margin-top:8px">竞品复盘流程对照</h3><figure><div class="scroll"><table class="j" id="jt"></table></div><div class="key"><span><i style="background:light-dark(#dfe2e6,#33373e)"></i>流程顺畅</span><span><i style="background:var(--soft);box-shadow:inset 0 0 0 1px var(--mid)"></i>部分支持，需用户补齐</span><span><i style="background:repeating-linear-gradient(135deg,transparent 0 3px,var(--mid) 3px 4px)"></i>未查到</span></div><figcaption>其中 5 款产品与本项目的流程对照，依据公开资料整理。</figcaption></figure><h3 class="gap">GTOpen 逐张河牌对照</h3><figure><div class="scroll"><svg id="riv" height="250" style="min-width:820px" role="img" aria-label="40 张河牌上本项目与 GTOpen 的跟注 EV 几乎重合"></svg></div><figcaption>A♠T♦ 在 40 张河牌上的跟注 EV，单位为 bb。白点表示本项目，紫圈表示 GTOpen。T♥ 的两项结果均为 +40.1，超出图示范围。</figcaption></figure><h3 class="gap">计算假设与已知差异</h3><ul><li>翻前范围为设定值，BB 跟注范围偏宽，计算不计抽水</li><li>翻牌和转牌采用预计算近似解，距最优策略约 0.27%–0.29% 底池</li><li>外部对照使用同一份范围，仅验证求解过程，不验证范围是否合理</li><li>40 张河牌中 36 张推荐动作一致，其余 4 张不同，但未出现一方应跟、一方应弃的情况</li><li>J♠ 河牌面对全下时，A♠Q 类手牌与 GTOpen 差异较大，原因尚未查明</li><li>题集中 2 题未通过，涉及对手极少使用的尺度或自身极少到达的节点，报告不给结论</li><li>截图识别仅用 1 张真实截图试测</li></ul><h3 class="gap">竞品定位对照与资料来源</h3><table class="stack"><thead><tr><th>类型</th><th>代表产品</th><th>定位</th><th>对本项目的设计启发</th></tr></thead><tbody>
+<tr><td>学习平台</td><td>GTO Wizard</td><td>集成学习、练习和分析，提供预解牌库与 AI 求解</td><td>从实战牌局进入，直接呈现 EV 损失</td></tr>
+<tr><td>专业求解器</td><td>PioSOLVER、GTO+</td><td>用户自行搭建局面，进行精确求解与批量分析</td><td>明确列出输入与假设</td></tr>
+<tr><td>AI 教练</td><td>GTO Fisher、Railbird</td><td>通过对话或讲解说明决策理由</td><td>先生成修改草稿，经确认后再计算</td></tr>
+<tr><td>开源求解器</td><td>GTOpen</td><td>支持本地求解、手牌复盘与节点锁定</td><td>标明计算假设与适用范围</td></tr>
+<tr><td>本项目</td><td>—</td><td>支持单手牌的条件修改与临界分析</td><td>不提供牌库、训练与多手牌统计</td></tr></tbody></table><p class="sub">旅程拆解共 450 步，其中 221 步依据文档推断，除 wasm-postflop 外未实测。GTO Fisher 与 GTOpen 也支持在当前牌局中修改对手策略。</p><p class="sub"><a href="https://help.gtowizard.com/how-to-use-nodelocking/">GTO Wizard 节点锁定</a>、<a href="https://blog.gtowizard.com/the-limits-of-nodelocking/">节点锁定的局限</a>、<a href="https://piosolver.com/docs/viewer/node_locking/">PioSOLVER 节点锁定</a>、<a href="https://github.com/MatthewPDingle/GTOpen">GTOpen</a>、<a href="https://gtofisher.com/zh-CN/guides/ai-node-lock">GTO Fisher AI 锁定</a>、<a href="https://docs.comfy.org/custom-nodes/backend/server_overview">ComfyUI 执行机制</a>、<a href="https://ggpoker.com/network/security-ecology-policy/">GG 安全政策</a>。以上资料均于 2026 年 12 月查阅。</p><p class="sub">翻牌与转牌策略由 GTOpen 生成（Apache-2.0）。牌局为模拟示例。计算与存储在本地完成，联网版本的截图识别需将图片发送给 Claude。Agent 请求的数据范围见上文。</p></details><h3 class="group">历史评测与方法</h3><details class="more"><summary>第 6 轮与第 11 版历史评测结果</summary><figure><table class="stack dt old"><thead><tr><th scope="col">版本</th><th scope="col">结果</th><th scope="col">局限</th></tr></thead><tbody><tr><td>第 6 轮，652 项</td><td>636 通过，1 未通过，15 无法判定</td><td>含 9 处偏宽松的判定，评测后界面多次修改</td></tr><tr><td>第 11 版，同一套旧脚本，555 项</td><td>439 通过，103 未通过，13 无法判定</td><td>部分测试组中途中断，脚本按第 6 轮界面编写</td></tr></tbody></table><figcaption>两次评测的检查范围不同，不能直接比较，也不代表第 12 版的成绩。</figcaption></figure>
+<p>103 项未通过记录中，56 项源于界面变更后脚本无法读取，43 项对应有意调整的功能，1 项存在数值差异，3 项原因未定。数值差异涉及对手全下时的单手牌频率，不影响上述三步示例。归类依据原始记录，未重跑旧脚本。</p></details>
+
+<details class="more" id="issues"><summary>六类问题的检测、根因与处理</summary><figure><table class="stack dt c5"><thead><tr><th scope="col">问题层级</th><th scope="col">检测方法</th><th scope="col">发现</th><th scope="col">根因</th><th scope="col">处理与预防措施</th></tr></thead><tbody><tr><td>信息架构</td><td>可运行版本评审</td><td>处理节点包含结论。此前四轮自动检查提出 <b>109</b> 条意见，均未指出该问题</td><td>检查指令仅要求判断“是否正确”，未要求判断“是否该放在这里”</td><td>节点仅保留设置，检查项增加信息归属</td></tr><tr><td>功能与数据</td><td>组件评测</td><td><b>638</b> 项检查中 30 项未通过，归并为 <b>15</b> 个缺陷，其中 10 个会造成误读</td><td>部分文案为手工编写，未与计算代码核对</td><td>修复 14 个，部分修复 1 个，修改后以 652 项检查回归</td></tr><tr><td>理解偏差</td><td>模拟玩家走查</td><td>模拟玩家将 30.4% 误读为诈唬占比，实际值为 34.1%</td><td>所需范围表默认收起，且位于首屏之外</td><td>范围表改为默认展开，另一位模拟玩家使用同一手牌重新走查，读取正确</td></tr><tr><td>结论可信度</td><td>全量重算</td><td>转牌均衡策略中，跟注频率不低于 5% 的情形有 <b>5.2%</b> 被判为错误，按出现机会加权后为 2.0%</td><td>判定仅比较 EV，未考虑策略频率</td><td>频率达到 5% 的动作不再判错，相关检查加入新题集</td></tr><tr><td>决策依据</td><td>决策审查</td><td><b>225</b> 项决策中，129 项未记录理由</td><td>实现时直接采用默认值</td><td>逐项登记依据、备选方案、验证状态与风险</td></tr><tr><td>安全</td><td>异常输入测试</td><td>9 种构造的异常文件中，2 种会触发文件内脚本执行</td><td>外部内容未经过滤</td><td>读入时过滤外部内容，以 23 种异常文件复测，均未执行脚本</td></tr></tbody></table><figcaption>各层级的代表性问题，依据项目过程记录整理。表中的评测数字属于第 6 轮之前。</figcaption></figure></details>
+<details class="more" id="audit"><summary>评测可靠性的六项复核</summary><figure><table class="stack dt ai"><thead><tr><th scope="col">检查对象</th><th scope="col">方法</th><th scope="col">结果</th><th scope="col">处理</th></tr></thead><tbody><tr><td>评测项的正确性</td><td>独立逐项复核</td><td><b>13</b> 项评测自身有误</td><td>更正后全部重跑</td></tr><tr><td>评测的缺陷检出能力</td><td>缺陷回注，在副本中恢复已修复的缺陷后重新评测</td><td>15 项中检出 <b>14</b> 项</td><td>漏检的 1 项登记为评测盲区</td></tr><tr><td>评测标准的放宽情况</td><td>审计评测脚本的约 80 处修改</td><td>数值阈值未放宽，但 <b>9</b> 处判定的通过条件变得更宽松</td><td>2 处已用新断言补测，7 处尚未收紧，旧成绩偏乐观。另编制 40 道新题检查结论规则，其中 10 道在修改期间不可见</td></tr><tr><td>模拟玩家反馈的真实性</td><td>在页面上逐条复现</td><td>确认 4 条新问题，<b>2</b> 条误报</td><td>误报不列入修改清单</td></tr><tr><td>模拟玩家与真人的接近程度</td><td>用未见过的真实玩家提问测试两版人物设定</td><td>新设定 11/18，原设定 <b>13/18</b>。每版由 3 个模拟玩家各看 6 手牌，共 18 次，统计与真人问到同一要点的次数</td><td>不认定新设定更优，走查结果不作为用户反馈</td></tr><tr><td>资料引用的准确性</td><td>独立重新打开原网页核对</td><td>27 条中 19 条成立，<b>8</b> 条仅得到部分支持</td><td>收窄 8 条表述后再使用</td></tr></tbody></table></figure></details>
+<details class="more" id="history"><summary>第 11 版之前的验证记录</summary><figure><table class="stack dt vr"><thead><tr><th scope="col">验证对象</th><th scope="col">方法</th><th scope="col">样本</th><th scope="col">结果</th><th scope="col">适用边界</th></tr></thead><tbody><tr><td>求解结果</td><td>以开源求解器 GTOpen 作外部基准对照</td><td>同一翻牌和转牌下，示例手牌可比的 40 张河牌</td><td>最优动作的 EV 最多相差 <b>0.06bb</b>，36 张推荐动作一致，其余 4 张的首选动作或频率不同，但未出现一方应跟、一方应弃的情况</td><td>仅覆盖一个翻牌和转牌，不验证范围假设</td></tr><tr><td>EV 算术</td><td>独立重算</td><td>默认河牌的 338 手牌</td><td>EV 差为 <b>0</b></td><td>仅核对算术，不核对输入</td></tr><tr><td>模块功能</td><td>组件评测与修复后回归</td><td>7 个模块，652 项</td><td><b>636</b> 项通过，1 项未通过，15 项无法判定</td><td>仅适用于第 6 轮版本，后续界面已修改，评测脚本尚未同步。结果含 9 处偏宽松的判定</td></tr><tr><td>结论规则</td><td>新题集与留出集（Held-out set）</td><td>公开 30 题，留出 10 题，各运行三次</td><td>公开 <b>29/30</b>，留出 <b>9/10</b>，三次结果一致</td><td>未通过的 2 题均过于保守，未给出错误结论</td></tr><tr><td>文件存取与安全</td><td>异常输入与恢复测试</td><td>23 种异常文件，以及保存后重新打开</td><td>均未执行脚本，结论与 EV 保持一致</td><td>仅在桌面版 Chrome 测试</td></tr><tr><td>截图识别</td><td>真实截图试测</td><td>1 张</td><td>识别结果与截图相符</td><td>未系统测试，准确率未知</td></tr><tr><td>任务可用性</td><td>四类模拟玩家完整流程走查</td><td>新手、只看结果、学习型、教练各 1 位</td><td><b>4</b> 位均完成任务</td><td>模拟样本，不作为用户反馈</td></tr></tbody></table></figure></details>
+<details class="more"><summary>7 个模块的首次评测分布，593 / 623</summary><figure><div class="scroll"><table class="hm"><thead><tr><th scope="col">模块</th><th scope="col">连接</th><th scope="col">数值</th><th scope="col">稳定性</th><th scope="col">边界输入</th><th scope="col">可撤销</th><th scope="col">互不干扰</th></tr></thead><tbody><tr><th scope="row">河牌计算</th><td class="f1">12/13</td><td class="f2">34/37</td><td class="f1">14/15</td><td class="f1">11/12</td><td class="">7/7</td><td class="f1">8/9</td></tr><tr><th scope="row">节点锁定</th><td class="f2">19/23</td><td class="f2">26/29</td><td class="f1">6/7</td><td class="">18/18</td><td class="">8/8</td><td class="f1">6/7</td></tr><tr><th scope="row">翻牌和转牌节点</th><td class="">26/26</td><td class="f2">20/22</td><td class="">4/4</td><td class="">18/18</td><td class="">8/8</td><td class="">9/9</td></tr><tr><th scope="row">翻前范围节点</th><td class="">14/14</td><td class="">21/21</td><td class="">4/4</td><td class="f2">15/17</td><td class="">11/11</td><td class="">8/8</td></tr><tr><th scope="row">河牌节点设置</th><td class="">24/24</td><td class="f1">18/19</td><td class="f2">5/7</td><td class="f1">18/19</td><td class="">13/13</td><td class="">8/8</td></tr><tr><th scope="row">报告与接口</th><td class="f1">27/28</td><td class="">30/30</td><td class="">6/6</td><td class="f1">12/13</td><td class="">11/11</td><td class="">8/8</td></tr><tr><th scope="row">调度与缓存</th><td class="">11/11</td><td class="f1">14/15</td><td class="f1">17/18</td><td class="">13/13</td><td class="">16/16</td><td class="f2">15/17</td></tr></tbody></table></div><div class="key"><span><i style="background:var(--soft)"></i>全部通过</span><span><i style="background:color-mix(in srgb,var(--key) 38%,var(--bg))"></i>1 项未通过</span><span><i style="background:var(--key)"></i>2 项及以上未通过</span></div><figcaption>修复前首次运行结果，单元格为“通过数/可判定数”，合计 593/623。另有 15 项无法判定，未计入。“数值”列的 10 项未通过中，6 项为末位四舍五入或负零，2 项将全下的 EV 标为加注的 EV，2 项的显示值与计算所用值不一致。修复时增加了检查项，因此回归总数为 652 项。</figcaption></figure></details></section>
+<div class="dm-wrap"><a class="dm-next" href="../citation/zh.html">另一个项目 · 保单引用核对台<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z"/></svg></a></div><footer><p>张晨晓　<a href="https://github.com/Qwyllxan" target="_blank" rel="noopener">GitHub · Qwyllxan ↗</a></p><p class="sub">模拟牌局 · 翻牌与转牌策略由 GTOpen 生成（Apache-2.0）</p></footer><script>{
+const $=q=>document.querySelector(q);
+const J=[['产品','录入实战牌局','行动评估','分析对手范围','修改对手策略','给出临界条件'],
+['GTO Wizard',['g','导入手牌记录'],['g','直接给出 EV 损失'],['g','双方范围并排'],['p','新建自定义解并逐街重设'],['p','给出所需胜率，未给临界频率']],
+['GTO Fisher',['g','上传截图'],['g','直接给出判断'],['g','双方范围并排'],['g','自然语言生成草稿，确认后重解'],['n','未查到']],
+['GTOpen',['g','导入手牌文件'],['g','逐决策列出 EV 损失'],['p','部分支持'],['p','同页锁定，需等待一次重解'],['p','给出所需胜率，未给临界频率']],
+['PioSOLVER',['p','手工搭建局面'],['p','EV 损失需自行相减'],['g','范围与组合视图'],['p','树内锁定后重新求解'],['n','未查到']],
+['Railbird',['g','导入、截图或文字'],['g','直接给出 EV 损失'],['g','范围视图'],['n','未查到'],['p','给出所需胜率，未给临界频率']],
+['本项目',['p','截图录入，超出支持范围只能展示'],['g','选择动作即判断，附 EV 差额'],['g','按领先、落后列出组合'],['g','插入锁定节点，河牌即时重算'],['g','显示临界频率，支持多档比较']]];
+$('#jt').innerHTML='<thead><tr>'+J[0].map(h=>`<th scope="col">${h}</th>`).join('')+'</tr></thead><tbody>'+J.slice(1).map((r,i)=>`<tr${i===5?' class="us"':''}><th scope="row">${r[0]}</th>`+r.slice(1).map(c=>`<td class="${c[0]}"><span>${c[1]}</span></td>`).join('')+'</tr>').join('')+'</tbody>';
+const R=[["2c", -0.45, -0.45], ["2d", 0.0, -0.0], ["2h", -0.44, -0.44], ["2s", -0.03, 0.01], ["3c", -0.0, -0.0], ["3d", -0.0, -0.0], ["3h", -0.0, 0.0], ["3s", -1.69, -1.63], ["4c", -1.74, -1.7], ["4h", -1.74, -1.73], ["4s", 0.69, 0.75], ["5c", -0.48, -0.48], ["5d", -1.51, -1.51], ["5h", -0.48, -0.47], ["5s", 0.02, 0.02], ["6c", -0.95, -0.93], ["6d", -0.88, -0.82], ["6h", -0.92, -0.93], ["6s", -1.79, -1.8], ["7c", -1.94, -1.92], ["7d", -2.19, -2.19], ["7h", -1.93, -1.92], ["7s", -0.15, -0.15], ["9c", -1.49, -1.49], ["9d", -1.41, -1.38], ["9h", -1.53, -1.51], ["9s", -1.71, -1.73], ["Jc", -1.92, -1.93], ["Jd", -1.88, -1.88], ["Jh", -1.94, -1.95], ["Js", -0.01, -0.01], ["Kc", 0.13, 0.13], ["Kd", 0.01, 0.0], ["Kh", 0.12, 0.12], ["Qc", -4.15, -4.11], ["Qd", -4.73, -4.88], ["Qh", -4.12, -4.12], ["Qs", 0.0, 0.01], ["Th", 40.1, 40.1], ["Ts", 3.01, 3.02]],SU={s:'♠',h:'♥',d:'♦',c:'♣'},O='KQJT9765432';R.sort((a,b)=>O.indexOf(a[0][0])-O.indexOf(b[0][0])||'shdc'.indexOf(a[0][1])-'shdc'.indexOf(b[0][1]));
+function riv(){const s=$('#riv'),W=s.clientWidth,H=250,x=i=>40+(i+.5)*(W-48)/R.length,y=v=>14+(4-Math.min(4,v))/9.5*(H-60);s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+s.innerHTML=[4,2,0,-2,-4].map(v=>`<line x1="40" x2="${W-8}" y1="${y(v)}" y2="${y(v)}" stroke="var(--${v?'line':'mid'})"/><text x="0" y="${y(v)+4}">${v>0?'+':v<0?'−':''}${Math.abs(v)}</text>`).join('')+R.map((r,i)=>{const o=r[1]>4;return `<circle cx="${x(i)}" cy="${y(r[2])}" r="7" fill="none" stroke="var(--key)" stroke-width="3.5"/><circle cx="${x(i)}" cy="${y(r[1])}" r="3.5" fill="var(--ink)"/>${o?`<text x="${x(i)+12}" y="${y(4)+5}">+40.1</text>`:''}<text x="${x(i)}" y="${H-22}" text-anchor="middle">${r[0][0]}</text><text x="${x(i)}" y="${H-6}" text-anchor="middle">${SU[r[0][1]]}</text>`}).join('')}
+
+const demo=$('#demo'),poster=demo.innerHTML,all=[...document.querySelectorAll('.bar [data-p]')];
+function run(p){const i=document.createElement('iframe'),q=new URLSearchParams({m:'graph',path:p==='guide'?'default':p,n:String(Date.now()%1e7)});if(p==='guide')q.set('guide','1');i.src='demo/index.html?'+q;i.title='可运行原型';demo.replaceChildren(i);all.forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));$('#close').hidden=false;$('#try .bar').scrollIntoView({block:'start'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)run(b.dataset.p)});
+$('#close').addEventListener('click',()=>{demo.innerHTML=poster;all.forEach(b=>b.setAttribute('aria-pressed',false));$('#close').hidden=true});
+document.querySelectorAll('.stack').forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]))});
+new ResizeObserver(()=>{if($('#riv').clientWidth)riv()}).observe($('#riv'));
+/* 页内跳转：图片已预留宽高，目标在折叠里就展开 */
+function land(id){const t=id&&document.getElementById(id);if(!t)return;for(let d=t;d;d=d.parentElement)if(d.matches('details'))d.open=true;t.scrollIntoView()}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const id=a.getAttribute('href').slice(1);history.pushState(null,'','#'+id);land(id)});
+addEventListener('hashchange',()=>land(location.hash.slice(1)));if(location.hash)addEventListener('load',()=>land(location.hash.slice(1)));
+}</script><script src="../../assets/nav.js"></script><script src="../../assets/reader.js"></script></body></html>
