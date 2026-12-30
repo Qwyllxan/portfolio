@@ -1,4 +1,4 @@
-/* 案例决策模块：section.pm19 > h3 + p + dl > div*3 > dt + dd，另含 a */
+/* 案例决策模块：section.pm19 > h3 + p + dl > div*2 > dt + dd，另含 a */
 section.pm19 {
   box-sizing: border-box;
   width: 100%;
@@ -35,7 +35,7 @@ section.pm19 p {
 }
 section.pm19 dl {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0;
   margin: 18px 0 0;
   padding: 0;

@@ -200,101 +200,11 @@ body .short summary{font-size:16px;color:#c5abff;cursor:pointer;padding:14px 0}
 <div class="lw-p" data-p="done" hidden><div class="lw-end"><h5 tabindex="-1">模拟请求中的引文与原文</h5><pre></pre><p class="cap">本页仅模拟两段文本，未发送请求。桌面原型还会附上模型摘要和原文定位等字段。</p><button type="button" data-back>返回</button></div></div>
 <script type="application/json" id="lw-d">{"sentence": "H1 says \"Report a leak by phone and email.\"", "source": "Report a leak by phone or email.", "left": "待发送正文共 ", "unit": " 个字符", "none": "预览中未找到匹配文本。", "cancelled": "已取消发送，继续在本机处理。"}</script></div>
 <p class="note sendnote">发送前，处理员可检查引文、对应原文、模型摘要和定位信息。固定提示词、程序标记、模型配置与鉴权信息不在内容预览中。测试用的 4 封留出信件包含 61 处个人信息，自动遮盖遗漏了 16 处，因此发送前必须人工复核。</p>
-<style>.v14{margin:26px 0;padding:24px;border:1px solid #38383c;border-radius:14px;background:#161618;color:#eee;font:15px/1.7 -apple-system,sans-serif}.v14 h3{margin:0 0 10px;font-size:21px;font-weight:550;line-height:1.45;color:#fafafa}.v14 p{margin:9px 0;font-size:15px;line-height:1.75;color:#ccc}.v14 a{color:#b5c8ff;text-decoration:underline;text-underline-offset:4px}.v14 small{color:#aaa;font-size:13px}.v14 details{padding:12px 0 0}.v14 summary{cursor:pointer;color:#c1ceff}.v14 .opts{display:flex;gap:20px;flex-wrap:wrap;margin:18px 0 4px}.v14 .rail{display:flex;align-items:center;gap:5px;margin:16px 0 0}.v14 button{font:inherit;font-size:13px;padding:5px;flex:1;border-radius:5px;background:#27272b;color:#eee;cursor:pointer;border:1px solid transparent}.v14 button[aria-pressed=true]{border-color:#abbfff;background:#333847}.v14 button i{display:block;position:relative;height:88px;background:linear-gradient(transparent 49%,#555 50%,transparent 51%)}.v14 i b{position:absolute;left:35%;width:30%}@media(max-width:960px){.v14,.only14{display:none!important}}</style><details class="fold l only14" id="cost"><summary>企业试点测算 · 每件要节省几分钟才能回本？</summary><div id="pilot">
-<style>
-#pilot{width:100%;box-sizing:border-box;background:#101010;color:#f4f4f5;border:1px solid #2a2a2d;border-radius:8px;padding:18px 20px;font:13px/1.5 Inter,"PingFang SC","Microsoft YaHei",sans-serif;text-align:left}
-#pilot *{box-sizing:border-box}
-#pilot h3{margin:0;font-size:18px;font-weight:600;color:#fff}
-#pilot p{margin:0;color:#a1a1aa}
-#pilot b{font-weight:500;color:#fff}
-#pilot .hd,#pilot .bar{display:flex;justify-content:space-between;align-items:center;gap:16px}
-#pilot .flow{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;margin:12px 0;padding:0;border:1px solid #2a2a2d;border-radius:6px}
-#pilot .flow li{margin:0;padding:9px 12px;border-left:1px solid #2a2a2d;color:#a1a1aa;font-size:12px}
-#pilot .flow li:first-child{border-left:0}
-#pilot .flow b{display:block;font-size:13px}
-#pilot .flow .ai b,#pilot .tag{color:#7aa2ff}
-#pilot .main{display:grid;grid-template-columns:5fr 6fr;gap:20px;border-top:1px solid #2a2a2d;padding-top:12px}
-#pilot .fields{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;margin-top:9px}
-#pilot label{display:block;font-size:12px;color:#a1a1aa}
-#pilot input{display:block;width:100%;height:32px;margin:3px 0 0;padding:0 9px;background:#171719;color:#fff;border:1px solid #343438;border-radius:5px;font:14px/1 inherit;font-family:inherit;font-variant-numeric:tabular-nums}
-#pilot input[aria-invalid=true]{border:1px dashed #fff}
-#pilot button{height:26px;margin:0 0 0 6px;padding:0 10px;background:none;color:#d4d4d8;border:1px solid #343438;border-radius:5px;font:12px inherit;font-family:inherit;cursor:pointer}
-#pilot button:hover{border-color:#7aa2ff}
-#pilot :focus-visible{outline:2px solid #5b8cff;outline-offset:1px}
-#pilot table{width:100%;border-collapse:collapse;margin:5px 0 9px;font-variant-numeric:tabular-nums}
-#pilot th,#pilot td{padding:7px 0;border-bottom:1px solid #2a2a2d;text-align:right;font-weight:400;color:#fff}
-#pilot th{color:#a1a1aa;font-size:12px}
-#pilot tr>:first-child{text-align:left}
-#pilot .net td{font-size:18px}
-#pilot .rec{border-left:2px solid #5b8cff;padding:2px 0 2px 11px;min-height:62px}
-#pilot .rec b{display:block;font-size:14px}
-#pilot .ft{margin-top:12px;padding-top:10px;border-top:1px solid #2a2a2d;font-size:12px}
-</style>
-<div class="hd"><h3>企业试点：核算复核成本</h3><span class="tag">可试点 · 不可自动放行</span></div>
-<ol class="flow">
-<li><b>1 投诉受理</b>客服：登记诉求、收齐材料</li>
-<li class="ai"><b>2 辅助核查</b>核对台：提示疑点，不下结论</li>
-<li><b>3 人工裁定</b>处理员核实引文并签字</li>
-<li><b>4 答复 / 归档</b>投诉团队裁定并答复</li>
-</ol>
-<div class="main">
-<div>
-<div class="bar"><b>演算假设（非实测）</b><span><button type="button" data-a="clear">清空</button><button type="button" data-a="reset">重置</button></span></div>
-<div class="fields">
-<label>月案件量（件）<input type="number" required min="0" max="1e9" step="1" value="600"></label>
-<label>人工成本（元/小时）<input type="number" required min="0" max="1e9" step="any" value="60"></label>
-<label>纯人工核查（分钟/件）<input type="number" required min="0" max="1e9" step="any" value="12"></label>
-<label>引入后复核（分钟/件）<input type="number" required min="0" max="1e9" step="any" value="7"></label>
-<label>本机固定成本（元/月）<input type="number" required min="0" max="1e9" step="any" value="1500"></label>
-<label>云端成本（元/件）<input type="number" required min="0" max="1e9" step="any" value="0.8"></label>
-</div>
-</div>
-<div>
-<table>
-<thead><tr><th scope="col">相对纯人工</th><th scope="col">本机（默认）</th><th scope="col">云端（需授权）</th></tr></thead>
-<tbody>
-<tr class="net"><th scope="row">月净节省</th><td data-o></td><td data-o></td></tr>
-<tr><th scope="row">持平所需节省</th><td data-o></td><td data-o></td></tr>
-<tr><th scope="row">历史单封耗时中位数</th><td>42 秒</td><td>12 秒</td></tr>
-</tbody>
-</table>
-<div class="rec" role="status"><b></b><p></p></div>
-</div>
-</div>
-<p class="ft">推理时间只影响等待，不计入工时节省。测算仅作成本对照，未含实施与培训费用。准确性未达自动放行标准，任何方案都须人工签字。</p>
-<script>
-(()=>{
-const p=document.getElementById('pilot'),f=[...p.querySelectorAll('input')],o=p.querySelectorAll('[data-o]'),t=p.querySelector('.rec b'),d=p.querySelector('.rec p');
-const n=x=>x.toLocaleString('zh-CN',{maximumFractionDigits:2}),r=x=>Math.round(x*100)/100||0;
-const y=x=>(x<0?'−':'')+'¥'+n(Math.abs(x));
-const say=(a,b)=>{t.textContent=a;d.textContent=b};
-function run(){
-let bad=0,miss=0;
-f.forEach(i=>{const v=i.validity,b=v.badInput||(!v.valid&&!v.valueMissing);i.setAttribute('aria-invalid',b);if(b)bad++;else if(v.valueMissing)miss++});
-if(bad||miss){
-o.forEach(e=>e.textContent='—');
-return bad?say('输入有误，暂不计算','请填写 0 至 10 亿的数字，案件量须为整数。'):say('等待假设','填齐六项后显示结果，空白不会按零处理。');
-}
-const [N,W,A,B,F,C]=f.map(i=>+i.value),s=A-B,g=N*s/60*W,L=r(g-F),K=r(g-N*C);
-const need=c=>{if(!c)return '0 分/件';const m=N*W?c*60/(N*W):Infinity;return m>A?'无法持平':n(m)+' 分/件'};
-[y(L),y(K),need(F),need(N*C)].forEach((x,i)=>o[i].textContent=x);
-const now='当前假设每件'+(s<0?'多耗 ':'节省 ')+n(Math.abs(s))+' 分钟。';
-if(!N)say('暂无部署依据','案件量为零，没有可节省的工时。');
-else if(Math.max(L,K)<=0)say('成本上维持纯人工',now+'两种部署均无正收益，先验证能否缩短复核时间。');
-else if(K>L)say('同等复核用时下，云端每月少花 '+y(r(K-L)),now+'默认仍走本机。涉及敏感材料时，取得授权后才可用云端。');
-else say(K===L?'成本相同：沿用本机':'同等复核用时下，本机每月少花 '+y(r(L-K)),now+'与默认部署一致，敏感材料可留在本机。');
-}
-p.addEventListener('input',run);
-p.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;f.forEach(i=>i.value=b.dataset.a==='clear'?'':i.defaultValue);run();if(b.dataset.a==='clear')f[0].focus()});
-run();
-})();
-</script>
-</div>
-</details><details class="fold l" id="rec"><summary>查看本地网络与发送权限验证<small>2026 年 12 月 27 日 · v0.3.7 · 使用上方示例中的姓名、地址与条款</small></summary><div class="bd"><div class="lw-rec"><table class="t k"><tr><td>本机模型</td><td>Q4_K_M 量化，上下文 32768，低推理强度。系统规则阻断外网，仅允许软件与模型建立本机连接。</td></tr><tr><td>本地模式</td><td>仅本机模型的 2 次请求包含全文。程序判定“引文被改”，处理员未确认，记录保持未签字状态。</td></tr><tr><td>模拟云端</td><td>用本机接收端模拟云端。预览和取消操作各产生 0 次发送。手动遮盖并确认后发送 1 次，收到的引文与原文均可在预览中逐字核对，未包含姓名或地址。</td></tr><tr><td>连接目标</td><td>观测到的应用连接均指向本机地址 127.0.0.1。</td></tr><tr><td>异常请求</td><td>未经预览、预览编号无效、预览后新增原文、个人信息识别失败，4 种情况下均未发送。</td></tr><tr><td>预览外字段</td><td>固定提示词共 2,734 个字符，另含模型名、设置和密钥。本次请求未附加程序标记。</td></tr><tr><td>提取漏检</td><td>模型漏检“H1 says”，需要人工补录。改为“section H1 of my policy booklet”后能自动识别。</td></tr><tr><td>验证边界</td><td>本次仅监测应用连接，云端由本机接收端模拟。信件和记录未做额外加密。</td></tr></table><figure><img src="img/zh/preview.png" alt="软件的预览窗口：姓名、住址换成了标签，列出要发的句子和原文，下面是取消、不发、发送三个按钮" loading="lazy" width="768" height="658"><figcaption>桌面原型的请求预览，标题栏显示本机测试接收端地址。</figcaption></figure></div><p class="note">中英文界面各执行 21 项检查，均通过。</p></div></details></div>
+<style>.v14{margin:26px 0;padding:24px;border:1px solid #38383c;border-radius:14px;background:#161618;color:#eee;font:15px/1.7 -apple-system,sans-serif}.v14 h3{margin:0 0 10px;font-size:21px;font-weight:550;line-height:1.45;color:#fafafa}.v14 p{margin:9px 0;font-size:15px;line-height:1.75;color:#ccc}.v14 a{color:#b5c8ff;text-decoration:underline;text-underline-offset:4px}.v14 small{color:#aaa;font-size:13px}.v14 details{padding:12px 0 0}.v14 summary{cursor:pointer;color:#c1ceff}.v14 .opts{display:flex;gap:20px;flex-wrap:wrap;margin:18px 0 4px}.v14 .rail{display:flex;align-items:center;gap:5px;margin:16px 0 0}.v14 button{font:inherit;font-size:13px;padding:5px;flex:1;border-radius:5px;background:#27272b;color:#eee;cursor:pointer;border:1px solid transparent}.v14 button[aria-pressed=true]{border-color:#abbfff;background:#333847}.v14 button i{display:block;position:relative;height:88px;background:linear-gradient(transparent 49%,#555 50%,transparent 51%)}.v14 i b{position:absolute;left:35%;width:30%}@media(max-width:960px){.v14,.only14{display:none!important}}</style><details class="fold l" id="rec"><summary>查看本地网络与发送权限验证<small>2026 年 12 月 27 日 · v0.3.7 · 使用上方示例中的姓名、地址与条款</small></summary><div class="bd"><div class="lw-rec"><table class="t k"><tr><td>本机模型</td><td>Q4_K_M 量化，上下文 32768，低推理强度。系统规则阻断外网，仅允许软件与模型建立本机连接。</td></tr><tr><td>本地模式</td><td>仅本机模型的 2 次请求包含全文。程序判定“引文被改”，处理员未确认，记录保持未签字状态。</td></tr><tr><td>模拟云端</td><td>用本机接收端模拟云端。预览和取消操作各产生 0 次发送。手动遮盖并确认后发送 1 次，收到的引文与原文均可在预览中逐字核对，未包含姓名或地址。</td></tr><tr><td>连接目标</td><td>观测到的应用连接均指向本机地址 127.0.0.1。</td></tr><tr><td>异常请求</td><td>未经预览、预览编号无效、预览后新增原文、个人信息识别失败，4 种情况下均未发送。</td></tr><tr><td>预览外字段</td><td>固定提示词共 2,734 个字符，另含模型名、设置和密钥。本次请求未附加程序标记。</td></tr><tr><td>提取漏检</td><td>模型漏检“H1 says”，需要人工补录。改为“section H1 of my policy booklet”后能自动识别。</td></tr><tr><td>验证边界</td><td>本次仅监测应用连接，云端由本机接收端模拟。信件和记录未做额外加密。</td></tr></table><figure><img src="img/zh/preview.png" alt="软件的预览窗口：姓名、住址换成了标签，列出要发的句子和原文，下面是取消、不发、发送三个按钮" loading="lazy" width="768" height="658"><figcaption>桌面原型的请求预览，标题栏显示本机测试接收端地址。</figcaption></figure></div><p class="note">中英文界面各执行 21 项检查，均通过。</p></div></details></div>
 </div></section>
 
 <section id="results" class="w1"><div class="in"><h2><span class="ord" aria-hidden="true">04</span>怎样判断核对质量有改善</h2>
-<div class="lead2" id="comparison"><p>在同一组 102 条模拟引用上，每轮漏检从首版的 <span class="numbers">17–20</span> 条降到 v0.2.0 的 <span class="numbers">7–9</span> 条。两版同时更换了模型和程序，无法拆分各自贡献。</p><p class="vtag">全量评测 · v0.2.0，102 条引用 × 5 轮。v0.3.7 只完成局部回算。 · <a class="sql" href="analysis.html">SQL 分析与逐轮结果</a></p></div><section class="pm19" id="decision" aria-labelledby="decision-t"><h3 id="decision-t">为什么保留人工签字</h3><p>评测中，每轮仍有 2–3 条错误引用被判为属实，最终结论须由人确认。</p><dl><div><dt>处理员决策</dt><dd>对照原文，采纳或改判系统初判。</dd></div><div><dt>规则的得失</dt><dd>261 次判断：误放 38→9；21 次变为不符标注，含转人工。</dd></div><div><dt>扩大试点条件</dt><dd>漏检和误放不增加，节省工时能覆盖新增成本。</dd></div></dl><a href="https://github.com/Qwyllxan/checkdesk-review/blob/main/docs/product-decision.md" target="_blank" rel="noopener">决策复盘与原始记录 ↗</a></section>
+<div class="lead2" id="comparison"><p>在同一组 102 条模拟引用上，每轮漏检从首版的 <span class="numbers">17–20</span> 条降到 v0.2.0 的 <span class="numbers">7–9</span> 条。两版同时更换了模型和程序，无法拆分各自贡献。</p><p class="vtag">全量评测 · v0.2.0，102 条引用 × 5 轮。v0.3.7 只完成局部回算。 · <a class="sql" href="analysis.html">SQL 分析与逐轮结果</a></p></div><section class="pm19" id="decision" aria-labelledby="decision-t"><h3 id="decision-t">为什么保留人工签字</h3><p>评测中，每轮仍有 2–3 条错误引用被判为属实，最终结论须由人确认。</p><dl><div><dt>处理员决策</dt><dd>对照原文，采纳或改判系统初判。</dd></div><div><dt>规则的得失</dt><dd>261 次判断：误放 38→9；21 次变为不符标注，含转人工。</dd></div></dl><a href="https://github.com/Qwyllxan/checkdesk-review/blob/main/docs/product-decision.md" target="_blank" rel="noopener">决策复盘与原始记录 ↗</a></section>
 <style>.trial15{scroll-margin-top:155px}.trial15 .r15{display:grid;grid-template-columns:120px 1fr 78px;gap:14px;align-items:center;margin:12px 0;font-size:14px}.r15 i{height:8px;background:#38383c;border-radius:4px;overflow:hidden}.r15 i b{position:static;pointer-events:none;width:100%;height:100%;display:block;background:#9cabb9}.trial15 .r15 strong{font:500 16px monospace;text-align:right}.trial15 .opts a{font-size:14px}.trial15 img{width:100%;border-radius:8px;margin-top:12px}.trial15 .msg15{border-left:2px solid #8f9ab5;padding-left:16px;margin:16px 0}.trial15 summary{font-size:14px}</style><div class="v14 trial15" id="efficiency"><h3>核完同一封信，少做 8 次检索</h3>
 <p>12 条模拟引文中，8 条直接显示目标条款。另有 1 条定位错误、3 条没有候选，处理员仍需查找。编号不符时，界面会先锁住判断按钮。</p>
 <div class="r15">手动检索<i><b></b></i><strong>37 次操作</strong></div>
