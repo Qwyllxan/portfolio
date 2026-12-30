@@ -19,7 +19,7 @@ function render(i){
  body.innerHTML='<div class="request">指令　“'+esc(trace.指令)+'”</div>'+change+'<div class="compare">'+['before','after'].map((stage,k)=>'<button type="button"><span>'+['执行前 · 模型响应','执行后 · 画布状态'][k]+'</span><img alt="'+id+' '+label+'" src="evidence/'+id+'-'+stage+'.jpg"><i>放大 ↗</i></button>').join('')+'</div>'+fields([['验收记录',esc(result)]])+'<details class="assertions"><summary>查看 '+trace.检查项.length+' 条检查记录</summary>'+trace.检查项.map(x=>'<div>✓　'+esc(x)+'</div>').join('')+'</details>'
  all('.compare button').forEach(b=>b.onclick=()=>{find('dialog img').src=b.querySelector('img').src;find('dialog').showModal()})
  }
- sel.selectedIndex=4;sel.onchange();source.textContent='2026.12.27　RiverCanvas 第 12 版 · claude-sonnet-5-6 · 每项首次运行记录，未独立复测。'
+ sel.selectedIndex=4;sel.onchange();source.textContent='2026.12.27　RiverCanvas 第 12 版 · 每项首次运行记录，未独立复测。'
  }else if(i===1){
  let id='A2'
  menu(['第 1 轮','第 2 轮','第 3 轮'],0,n=>{
