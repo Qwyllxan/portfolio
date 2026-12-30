@@ -1,0 +1,108 @@
+/* 案例决策模块：section.pm19 > h3 + p + dl > div*3 > dt + dd，另含 a */
+section.pm19 {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 28px 0;
+  padding: 22px 24px 20px;
+  border: 1px solid #ffffff1a;
+  border-radius: 12px;
+  background: #17181b;
+  color: #babcbe;
+  font-family: inherit;
+  text-align: left;
+}
+section.pm19 *,
+section.pm19 *::before,
+section.pm19 *::after { box-sizing: border-box; }
+section.pm19 h3 {
+  margin: 0;
+  padding: 0;
+  color: #f3f3f4;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+section.pm19 p {
+  max-width: 46em;
+  margin: 8px 0 0;
+  padding: 0;
+  color: #babcbe;
+  font-size: 16px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+section.pm19 dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 18px 0 0;
+  padding: 0;
+  border-top: 1px solid #ffffff1a;
+}
+section.pm19 dl > div {
+  min-width: 0;
+  margin: 0;
+  padding: 14px 20px 2px;
+  border: 0;
+}
+section.pm19 dl > div:first-child { padding-left: 0; }
+section.pm19 dl > div:last-child { padding-right: 0; }
+section.pm19 dl > div + div { border-left: 1px solid #ffffff1a; }
+section.pm19 dt {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #a1a4aa;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+section.pm19 dd {
+  margin: 4px 0 0;
+  padding: 0;
+  border: 0;
+  color: #e7e7e8;
+  font-size: 15px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+section.pm19 a {
+  color: #d8dade;
+  font-size: 14px;
+  line-height: 1.6;
+  text-decoration: underline;
+  text-decoration-color: #ffffff59;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  border-radius: 3px;
+}
+section.pm19 > a {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 2px 0;
+}
+section.pm19 a:hover {
+  color: #fff;
+  text-decoration-color: currentColor;
+}
+section.pm19 a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  color: #fff;
+}
+@media (max-width: 760px) {
+  section.pm19 { margin: 22px 0; padding: 18px; }
+  section.pm19 h3 { font-size: 18px; }
+  section.pm19 dl { grid-template-columns: minmax(0, 1fr); }
+  section.pm19 dl > div,
+  section.pm19 dl > div:first-child,
+  section.pm19 dl > div:last-child { padding: 12px 0; }
+  section.pm19 dl > div:last-child { padding-bottom: 0; }
+  section.pm19 dl > div + div {
+    border-top: 1px solid #ffffff1a;
+    border-left: 0;
+  }
+}
