@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+<title>CheckDesk | Quote checker</title>
+<link rel="stylesheet" href="desk.css">
+</head>
+<body data-ws="demo" data-view="desk">
+<header>
+  <div class="brand"><strong>CheckDesk</strong><span>Quote checker</span></div>
+  <nav class="tabs" aria-label="Workspace">
+    <button type="button" data-go="demo">Sample case</button>
+    <button type="button" data-go="own">Check my text</button>
+  </nav>
+  <button type="button" id="toSheet">Review list <b id="count"></b></button>
+</header>
+<main>
+  <div id="desk">
+    <div class="top"><h1 id="title"></h1><p id="note"></p><div id="steps" aria-label="Quotes to check"></div></div>
+    <div class="cols">
+      <aside id="rail" aria-label="My quotes">
+        <select id="filter" aria-label="Filter quotes"><option value="all">All quotes</option><option value="open">Not confirmed</option><option value="risk">Needs attention</option></select>
+        <div id="queue"></div>
+      </aside>
+      <aside id="files" class="card" aria-label="Case documents">
+        <p class="sim">Fictional UK case</p>
+        <div class="list"><h2 id="fileCount"></h2><div id="fileList"></div>
+        <div id="late"><h2>Added later</h2><div id="lateList"></div></div></div>
+        <div class="links"><a id="fos" href="https://www.financial-ombudsman.org.uk/decision/DRN-4266202.pdf" target="_blank" rel="noopener noreferrer" title="A published Financial Ombudsman Service decision on a similar dispute (opens external site)">FOS DRN-4266202 ↗</a><a id="zip" href="UK-sample-case-file.zip" target="_blank" download>Download all PDFs (ZIP)</a></div>
+      </aside>
+      <section id="letter" class="card" aria-label="Letter">
+        <div class="cap"><b id="leftName"></b><span id="letterNo">Select a numbered quote</span><a id="leftPdf" target="_blank" aria-label="Open letter as PDF">Open PDF</a></div>
+        <div id="paper" tabindex="-1"></div>
+      </section>
+      <div class="work">
+        <form id="editor" class="card">
+          <div class="pair">
+            <div><label for="quote">Quote to check</label><textarea id="quote" placeholder="Paste the quote. For several quotes, start each on a new line."></textarea></div>
+            <div><label for="source">Source text</label><textarea id="source" placeholder="Paste the original paragraph or the whole document."></textarea></div>
+          </div>
+          <div class="run"><button type="submit" class="main" id="check">Check</button><button type="button" id="split" hidden></button><input id="ref" maxlength="80" aria-label="Source name (optional)" placeholder="Source name (optional)"><button type="button" id="clear">Clear</button><button type="button" id="add">Add another</button></div>
+          <p id="editMsg" role="status"></p>
+        </form>
+        <section id="result" class="card" aria-label="Result" tabindex="-1">
+          <div id="claimBox"><div class="lab">Quote</div><div id="claimText" class="txt"></div></div>
+          <div class="src"><div class="lab"><span id="srcName"></span><a id="pdf" target="_blank" aria-label="Open source as PDF">Open PDF</a><button type="button" id="locate">Find in text</button></div><div id="sourceText" class="txt" tabindex="0"></div></div>
+          <div class="foot">
+            <div class="call">
+              <div class="cap"><span id="badge"></span><span id="pos"></span><span id="done"></span></div>
+              <h2 id="verdict"></h2>
+              <div id="diff" aria-label="Differences"></div>
+              <p id="tip"></p>
+            </div>
+            <div class="bar"><button type="button" class="main" id="confirm"></button><button type="button" id="fill"></button><button type="button" id="undo">Undo</button><span id="msg" role="status"></span></div>
+            <div class="aside"><p id="asideText"></p><button type="button" class="main" id="return"></button></div>
+          </div>
+          <details id="sign"><summary>Sign off with a name and reason</summary>
+            <form id="signForm">
+              <p>Confirming only shows that you have seen the result. Signing off adds a name and reason to the review list. Names are not verified.</p>
+              <div class="three"><label>Conclusion<select id="result2"><option>Exact match</option><option>Wording differs</option><option>Needs context</option><option>Source needed</option></select></label><label>Reviewer<input id="who" maxlength="60" autocomplete="off" placeholder="Name or initials"></label><label>Reason<input id="reason" autocomplete="off" placeholder="What supports your conclusion?"></label></div>
+              <div class="bar2"><button type="submit" id="doSign">Sign off</button><span id="signMsg" role="status"></span></div>
+            </form>
+          </details>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div id="sheet">
+    <div class="top"><h1 id="sheetTitle" tabindex="-1"></h1><p id="sheetNote"></p></div>
+    <div class="acts"><button type="button" class="main" id="copy">Copy list</button><button type="button" id="export">Download CSV</button><button type="button" id="undo2">Undo last</button><button type="button" id="back">Back to quotes</button><span id="sheetMsg" role="status"></span></div>
+    <div class="card"><table><thead><tr><th>Quote</th><th>Comparison</th><th>Review</th><th>Next step</th></tr></thead><tbody id="tbody"></tbody></table></div>
+    <div id="nextUp"><span>Have your own quote and source?</span><button type="button" data-go="own">Check my text</button></div>
+  </div>
+</main>
+<footer><span>Your text stays on this page and is cleared when you refresh.</span><span>Compares wording only. It does not judge meaning or use the desktop app’s local model.</span></footer>
+<script src="core.js"></script><script src="case.js"></script><script src="desk.js"></script>
+</body>
+</html>

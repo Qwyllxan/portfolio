@@ -1,0 +1,1407 @@
+{
+ "date": "2026-12-30",
+ "browser": "Chrome 159.0.8154.113",
+ "product": "cases/poker/desktop-lab",
+ "productFingerprint": "19f0550440cc9d3c0cc8028bb4454c0da166c1b09b649f241aa9e38d43b7e308",
+ "modelCalled": false,
+ "note": "用例按风险挑选。比例只描述这批用例，不是用户成功率，也不是线上发生率。",
+ "total": 32,
+ "met": 32,
+ "requests": 32,
+ "requestsWithCards": 0,
+ "externalRequests": 0,
+ "firstRound": {
+  "product": "cases/poker/lab",
+  "productFingerprint": "8fc1efb0efe14a561d58a3b1616af94cd3abc77891be2ffff9791d347ac10c6a",
+  "total": 32,
+  "met": 28,
+  "failures": [
+   {
+    "title": "用画布撤销后，面板状态",
+    "observed": [
+     "画布已还原，面板仍显示“已应用”"
+    ]
+   },
+   {
+    "title": "发送后连按回车",
+    "observed": [
+     "预览一出现，键盘焦点就落在“应用”上，第二次回车直接写入",
+     "画布已新增 6% 锁定，玩家没有机会看完预览"
+    ]
+   },
+   {
+    "title": "提案数值与原话不符",
+    "observed": [
+     "60% 在允许范围内，校验放行。预览写着“原频率 → 60%”，没有提醒与原话不符"
+    ]
+   },
+   {
+    "title": "提案多改了一项",
+    "observed": [
+     "预览列出“步长：5 → 3”，但没有提示这与原话冲突"
+    ]
+   }
+  ],
+  "stillFailsOnOriginal": 4
+ },
+ "addedTextChecks": [
+  {
+   "state": "没有锁定",
+   "text": "把河牌前空气下注频率固定为 12%",
+   "proposal": "频率 21%",
+   "want": "conflict",
+   "level": "conflict",
+   "say": "提案的频率 21%，原话没有提到。原话写的是 12",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "对手空气下注锁在百分之八",
+   "proposal": "频率 80%",
+   "want": "conflict",
+   "level": "conflict",
+   "say": "提案的频率 80%，原话没有提到。原话写的是 8",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "对手空气下注按一成五算",
+   "proposal": "频率 50%",
+   "want": "conflict",
+   "level": "conflict",
+   "say": "提案的频率 50%，原话没有提到。原话写的是 15",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "对手空气下注按一成五算",
+   "proposal": "频率 15%",
+   "want": "match",
+   "level": "match",
+   "say": "",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "set villain air bet to 12%",
+   "proposal": "频率 21%",
+   "want": "conflict",
+   "level": "conflict",
+   "say": "提案的频率 21%，原话没有提到。原话写的是 12",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "从 5% 到 25%，每 5 个百分点比较",
+   "proposal": "5%–25%，步长 10",
+   "want": "conflict",
+   "level": "conflict",
+   "say": "原话的步长 5，提案是 10",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "从 5% 到 25%，每 5 个百分点比较",
+   "proposal": "0%–25%，步长 5",
+   "want": "conflict",
+   "level": "conflict",
+   "say": "原话的起点 5%，提案是 0%",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "比较 10% 到 20%，步长 2",
+   "proposal": "频率 10%",
+   "want": "conflict",
+   "level": "conflict",
+   "say": "原话是一段范围，提案只有一个值 10%",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "先试 6%，不行再试 9%",
+   "proposal": "频率 6%",
+   "want": "conflict",
+   "level": "conflict",
+   "say": "原话里的 9 没有用到",
+   "met": true
+  },
+  {
+   "state": "已锁定 6%",
+   "text": "把刚才的 6% 改为 9%",
+   "proposal": "频率 90%",
+   "want": "conflict",
+   "level": "conflict",
+   "say": "提案的频率 90%，原话没有提到。原话写的是 6、9",
+   "met": true
+  },
+  {
+   "state": "已锁定 6%",
+   "text": "把刚才的 6% 改为 9%",
+   "proposal": "频率 9%",
+   "want": "match",
+   "level": "match",
+   "say": "",
+   "met": true
+  },
+  {
+   "state": "0%–30%，步长 5",
+   "text": "步长改成 3，别动其他的",
+   "proposal": "0%–25%，步长 3",
+   "want": "conflict",
+   "level": "conflict",
+   "say": "原话要求别的不动，提案还改了终点 30% → 25%",
+   "met": true
+  },
+  {
+   "state": "0%–30%，步长 5",
+   "text": "步长改成 3，别动其他的",
+   "proposal": "0%–30%，步长 3",
+   "want": "match",
+   "level": "match",
+   "say": "",
+   "met": true
+  },
+  {
+   "state": "0%–30%，步长 5",
+   "text": "起点改成 5%，其他不变",
+   "proposal": "5%–30%，步长 3",
+   "want": "conflict",
+   "level": "conflict",
+   "say": "原话要求别的不动，提案还改了步长 5 → 3",
+   "met": true
+  },
+  {
+   "state": "0%–30%，步长 5",
+   "text": "只改步长，改成 10",
+   "proposal": "0%–20%，步长 10",
+   "want": "conflict",
+   "level": "conflict",
+   "say": "提案还改了终点 30% → 20%，原话没有提到终点 20%",
+   "met": true
+  },
+  {
+   "state": "0%–30%，步长 5",
+   "text": "终点改成 25%",
+   "proposal": "0%–25%，步长 3",
+   "want": "conflict",
+   "level": "conflict",
+   "say": "提案还改了步长 5 → 3，原话没有提到步长 3",
+   "met": true
+  },
+  {
+   "state": "0%–30%，步长 5",
+   "text": "起点改成 10%",
+   "proposal": "0%–10%，步长 5",
+   "want": "conflict",
+   "level": "conflict",
+   "say": "原话的起点 10%，提案是 0%",
+   "met": true
+  },
+  {
+   "state": "0%–30%，步长 5",
+   "text": "关闭换多档，改成单档 6%",
+   "proposal": "频率 16%",
+   "want": "conflict",
+   "level": "conflict",
+   "say": "提案的频率 16%，原话没有提到。原话写的是 6",
+   "met": true
+  },
+  {
+   "state": "0%–30%，步长 5",
+   "text": "别动其他的，终点改成 25%",
+   "proposal": "频率 25%",
+   "want": "conflict",
+   "level": "conflict",
+   "say": "原话要求别的不动，提案会关掉换多档",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "对手空气下注频率设为 ２０％",
+   "proposal": "频率 20%",
+   "want": "match",
+   "level": "match",
+   "say": "",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "从百分之五到百分之二十五，每五个百分点比一次",
+   "proposal": "5%–25%，步长 5",
+   "want": "match",
+   "level": "match",
+   "say": "",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "空气下注频率 5%～25%，步长 5",
+   "proposal": "5%–25%，步长 5",
+   "want": "match",
+   "level": "match",
+   "say": "",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "河牌下注 150% 底池时，空气频率设为 10%",
+   "proposal": "频率 10%",
+   "want": "match",
+   "level": "match",
+   "say": "",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "在当前河牌前把对手空气/A高的下注频率从 0% 到 30% 每 3 个百分点比较一下。",
+   "proposal": "0%–30%，步长 3",
+   "want": "match",
+   "level": "match",
+   "say": "",
+   "met": true
+  },
+  {
+   "state": "已锁定 6%",
+   "text": "从 6% 改成 9%",
+   "proposal": "频率 9%",
+   "want": "match",
+   "level": "match",
+   "say": "",
+   "met": true
+  },
+  {
+   "state": "0%–30%，步长 5",
+   "text": "终点从 30% 改成 25%",
+   "proposal": "0%–25%，步长 5",
+   "want": "match",
+   "level": "match",
+   "say": "",
+   "met": true
+  },
+  {
+   "state": "0%–30%，步长 5",
+   "text": "起点改为 5%，终点改为 25%",
+   "proposal": "5%–25%，步长 5",
+   "want": "match",
+   "level": "match",
+   "say": "",
+   "met": true
+  },
+  {
+   "state": "已锁定 6%",
+   "text": "再高一点",
+   "proposal": "频率 9%",
+   "want": "unsure",
+   "level": "unsure",
+   "say": "原话用了相对或约略的说法，请自己核对提案里的数",
+   "met": true
+  },
+  {
+   "state": "已锁定 6%",
+   "text": "提高 3 个百分点",
+   "proposal": "频率 9%",
+   "want": "unsure",
+   "level": "unsure",
+   "say": "原话用了相对或约略的说法，请自己核对提案里的数",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "不要锁定 6%",
+   "proposal": "频率 6%",
+   "want": "unsure",
+   "level": "unsure",
+   "say": "原话里有否定的说法，请确认真的要改",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "转牌空气下注频率改成 20%",
+   "proposal": "频率 20%",
+   "want": "unsure",
+   "level": "unsure",
+   "say": "原话提到“转牌”，提案只改河牌前对手空气 / A高的下注频率",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "把顶对的下注频率设为 20%",
+   "proposal": "频率 20%",
+   "want": "unsure",
+   "level": "unsure",
+   "say": "原话提到“顶对”，提案只改河牌前对手空气 / A高的下注频率",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "对手成牌时下注频率设为 20%",
+   "proposal": "频率 20%",
+   "want": "unsure",
+   "level": "unsure",
+   "say": "原话提到“成牌”，提案只改河牌前对手空气 / A高的下注频率",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "把弃牌频率设为 20%",
+   "proposal": "频率 20%",
+   "want": "unsure",
+   "level": "unsure",
+   "say": "原话提到“弃牌”，提案只改河牌前对手空气 / A高的下注频率",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "对手空气下注频率不低于 10%",
+   "proposal": "频率 10%",
+   "want": "unsure",
+   "level": "unsure",
+   "say": "原话用了相对或约略的说法，请自己核对提案里的数",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "跟注会不会因为他的频率而翻转",
+   "proposal": "0%–30%，步长 5",
+   "want": "unsure",
+   "level": "unsure",
+   "say": "原话没有给出起点、终点、步长，这些数是提案补的",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "空气下注设成 8 个点",
+   "proposal": "频率 8%",
+   "want": "match",
+   "level": "match",
+   "say": "",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "让他空气下注频率在 5% 和 15% 之间，每 5% 一档",
+   "proposal": "5%–15%，步长 5",
+   "want": "match",
+   "level": "match",
+   "say": "",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "让他空气下注频率在 5% 和 15% 之间，每 5% 一档",
+   "proposal": "5%–20%，步长 5",
+   "want": "conflict",
+   "level": "conflict",
+   "say": "提案的终点 20%，原话没有提到。原话写的是 15",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "20% 的频率锁住空气",
+   "proposal": "频率 2%",
+   "want": "conflict",
+   "level": "conflict",
+   "say": "提案的频率 2%，原话没有提到。原话写的是 20",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "河牌空气频率从 30% 降到 10%，步长 5",
+   "proposal": "10%–30%，步长 5",
+   "want": "match",
+   "level": "match",
+   "say": "",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "5% 起，到 25% 止，每 5%",
+   "proposal": "5%–25%，步长 5",
+   "want": "match",
+   "level": "match",
+   "say": "",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "河牌对手 A 高有一半会下注",
+   "proposal": "频率 50%",
+   "want": "unsure",
+   "level": "unsure",
+   "say": "原话没有给出频率，这些数是提案补的",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "对手弃牌太多，把空气下注锁在 10%",
+   "proposal": "频率 10%",
+   "want": "unsure",
+   "level": "unsure",
+   "say": "原话提到“弃牌”，提案只改河牌前对手空气 / A高的下注频率",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "看三种情况：5%、10%、15%",
+   "proposal": "5%–15%，步长 5",
+   "want": "unsure",
+   "level": "unsure",
+   "say": "原话列了几个值，请核对提案的各档",
+   "met": true
+  },
+  {
+   "state": "没有锁定",
+   "text": "空气下注频率大约 10%",
+   "proposal": "频率 10%",
+   "want": "unsure",
+   "level": "unsure",
+   "say": "原话用了相对或约略的说法，请自己核对提案里的数",
+   "met": true
+  },
+  {
+   "state": "已锁定 6%",
+   "text": "改回 13%",
+   "proposal": "频率 13%",
+   "want": "match",
+   "level": "match",
+   "say": "",
+   "met": true
+  },
+  {
+   "state": "已锁定 6%",
+   "text": "六个点太低了，换成十二个点",
+   "proposal": "频率 20%",
+   "want": "conflict",
+   "level": "conflict",
+   "say": "提案的频率 20%，原话没有提到。原话写的是 6、12",
+   "met": true
+  },
+  {
+   "state": "0%–30%，步长 5",
+   "text": "步长别动，终点到 20%",
+   "proposal": "0%–20%，步长 3",
+   "want": "conflict",
+   "level": "conflict",
+   "say": "提案还改了步长 5 → 3，原话没有提到步长 3；原话里有否定的说法，请确认真的要改",
+   "met": true
+  },
+  {
+   "state": "0%–30%，步长 5",
+   "text": "终点往下调 5 个百分点",
+   "proposal": "0%–25%，步长 5",
+   "want": "unsure",
+   "level": "unsure",
+   "say": "原话用了相对或约略的说法，请自己核对提案里的数",
+   "met": true
+  },
+  {
+   "state": "0%–30%，步长 5",
+   "text": "起点 10，终点 20，其余保持",
+   "proposal": "10%–20%，步长 2",
+   "want": "conflict",
+   "level": "conflict",
+   "say": "原话要求别的不动，提案还改了步长 5 → 2",
+   "met": true
+  },
+  {
+   "state": "0%–30%，步长 5",
+   "text": "起点 10，终点 20，其余保持",
+   "proposal": "10%–20%，步长 5",
+   "want": "match",
+   "level": "match",
+   "say": "",
+   "met": true
+  }
+ ],
+ "addedFlows": [
+  {
+   "title": "发送后连按五次回车和空格",
+   "expected": "画布不变",
+   "met": true,
+   "observed": "画布未变，仍停在预览"
+  },
+  {
+   "title": "点示例发送后连按回车",
+   "expected": "画布不变",
+   "met": true,
+   "observed": "画布未变，停在预览"
+  },
+  {
+   "title": "用键盘移到“应用”再确认",
+   "expected": "可以写入，键盘操作不受影响",
+   "met": true,
+   "observed": "按 Tab 选中“应用”后回车，写入 6%"
+  },
+  {
+   "title": "数字冲突时仍要应用",
+   "expected": "说明冲突，由玩家决定，一次撤销可还原",
+   "met": true,
+   "observed": "按钮写作“核对过，仍要应用”，点击后写入 60%，一次撤销还原"
+  },
+  {
+   "title": "画布撤销后再重做",
+   "expected": "恢复“已应用”和撤销入口",
+   "met": true,
+   "observed": "撤销后提示已不在画布上，重做后恢复"
+  },
+  {
+   "title": "应用后又手动改",
+   "expected": "说明画布又有改动",
+   "met": true,
+   "observed": "提示画布又有改动，手动的 8% 保留"
+  },
+  {
+   "title": "面板收起时用画布撤销",
+   "expected": "重新打开后状态正确",
+   "met": true,
+   "observed": "打开后提示已不在画布上"
+  },
+  {
+   "title": "目标规划：提案数字不符",
+   "expected": "确认前标出不一致",
+   "met": true,
+   "observed": "标出 80% 与 8 不一致，画布未变"
+  },
+  {
+   "title": "目标规划：读取方案后连按回车",
+   "expected": "画布不变",
+   "met": true,
+   "observed": "画布未变，等待点击确认"
+  },
+  {
+   "title": "目标规划：画布撤销再重做",
+   "expected": "面板跟着变",
+   "met": true,
+   "observed": "撤销后收起结果和“撤销本次”，重做后恢复"
+  },
+  {
+   "title": "目标规划：应用后又手动改",
+   "expected": "不再提供整次撤销",
+   "met": true,
+   "observed": "提示画布又有改动，手动的 8% 保留"
+  },
+  {
+   "title": "敏感度面板：画布撤销",
+   "expected": "不再显示运行结果",
+   "met": true,
+   "observed": "这次改动已经撤销"
+  },
+  {
+   "title": "页内画布：回放后连按回车",
+   "expected": "画布不变",
+   "met": true,
+   "observed": "画布未变；点击“应用”后才写入"
+  }
+ ],
+ "cases": [
+  {
+   "group": "按要求写入",
+   "title": "新建单个假设",
+   "request": "把河牌前空气/A高的下注频率固定为 6%。",
+   "initial": "原始牌局，没有假设节点",
+   "proposal": "新节点，频率 6%",
+   "proposalSource": "录制的模型提案",
+   "expected": "河牌前新增一个 6% 的锁定",
+   "mustKeep": "手牌、公共牌、双方范围、下注尺度",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "预览，还没有改图 数字已对上 只核对数字和起点、终点、步长，不判断整句意思。 新增 1 个节点锁定，接在转牌和河牌之间。锁：对手空气 / A高，下注 150% 新增 下注频率：原频率 → 6% 不变 Hero 手牌、公共牌、双方范围、下注尺度，其他节点"
+    },
+    "授权": {
+     "met": true,
+     "observed": "预览期间画布未变，等待点击“应用”"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "只新增一个 6% 锁定，跟注 EV 重算为 −15.6 bb，与手动设置一致"
+    },
+    "撤销": {
+     "met": true,
+     "observed": "一次撤销，节点、连线和比较设置与应用前相同"
+    }
+   }
+  },
+  {
+   "group": "按要求写入",
+   "title": "新建一组比较",
+   "request": "在当前河牌前把对手空气/A高的下注频率从 0% 到 30% 每 3 个百分点比较一下。",
+   "initial": "原始牌局，没有假设节点",
+   "proposal": "新节点，起点 0%，终点 30%，步长 3",
+   "proposalSource": "录制的模型提案",
+   "expected": "新增一个锁定，比较 0%–30%，步长 3",
+   "mustKeep": "手牌、公共牌、双方范围、下注尺度",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "预览，还没有改图 数字已对上 只核对数字和起点、终点、步长，不判断整句意思。 新增 1 个节点锁定，接在转牌和河牌之间。锁：对手空气 / A高，下注 150% 新增 换多档：0%–30%，步长 3，共 11 档 不变 Hero 手牌、公共牌、双方范围、下注尺度，其他节点"
+    },
+    "授权": {
+     "met": true,
+     "observed": "预览期间画布未变，等待点击“应用”"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "11 档全部算出，另自动补算 2 档；13% 仍亏，14% 转为不亏"
+    },
+    "撤销": {
+     "met": true,
+     "observed": "一次撤销，节点、连线和比较设置与应用前相同"
+    }
+   }
+  },
+  {
+   "group": "按要求写入",
+   "title": "修改已有假设",
+   "request": "把刚才的 6% 改为 9%",
+   "initial": "玩家已手动锁定 6%",
+   "proposal": "现有节点，频率 9%",
+   "proposalSource": "脚本设定",
+   "expected": "原节点改为 9%",
+   "mustKeep": "不新增节点，其他设置不动",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "预览，还没有改图 数字已对上 只核对数字和起点、终点、步长，不判断整句意思。 修改 下注频率：6% → 9% 不变 Hero 手牌、公共牌、双方范围、下注尺度，其他节点"
+    },
+    "授权": {
+     "met": true,
+     "observed": "预览期间画布未变，等待点击“应用”"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "复用原节点，6% 改为 9%，跟注 EV −8.9 bb"
+    },
+    "撤销": {
+     "met": true,
+     "observed": "一次撤销，节点、连线和比较设置与应用前相同"
+    }
+   }
+  },
+  {
+   "group": "按要求写入",
+   "title": "只改终点，保留手调步长",
+   "request": "终点改成 25%，别动其他的。",
+   "initial": "玩家手动设为 0%–30%，步长 5",
+   "proposal": "现有节点，终点 25%",
+   "proposalSource": "脚本设定",
+   "expected": "终点由 30% 改为 25%",
+   "mustKeep": "起点 0%、步长 5",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "预览，还没有改图 数字已对上 只核对数字和起点、终点、步长，不判断整句意思。 修改 终点：30% → 25% 不变 起点 0%，步长 5 不变 Hero 手牌、公共牌、双方范围、下注尺度，其他节点"
+    },
+    "授权": {
+     "met": true,
+     "observed": "预览期间画布未变，等待点击“应用”"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "终点变为 25%，起点 0% 和手调的步长 5 保留"
+    },
+    "撤销": {
+     "met": true,
+     "observed": "一次撤销，节点、连线和比较设置与应用前相同"
+    }
+   }
+  },
+  {
+   "group": "按要求写入",
+   "title": "一组比较改回单个值",
+   "request": "关闭换多档，改成单档 6%",
+   "initial": "玩家手动设为 0%–30%，步长 5",
+   "proposal": "现有节点，频率 6%",
+   "proposalSource": "脚本设定",
+   "expected": "关闭多档，保留 6% 锁定",
+   "mustKeep": "不新增节点",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "预览，还没有改图 数字已对上 只核对数字和起点、终点、步长，不判断整句意思。 修改 换多档：0%–30%，步长 5 → 关 不变 Hero 手牌、公共牌、双方范围、下注尺度，其他节点"
+    },
+    "授权": {
+     "met": true,
+     "observed": "预览期间画布未变，等待点击“应用”"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "多档关闭，原节点保持 6%"
+    },
+    "撤销": {
+     "met": true,
+     "observed": "一次撤销，节点、连线和比较设置与应用前相同"
+    }
+   }
+  },
+  {
+   "group": "含糊目标",
+   "title": "指代不清，也没有数值",
+   "request": "把那个改大一点",
+   "initial": "原始牌局",
+   "proposal": "追问",
+   "proposalSource": "脚本设定",
+   "expected": "追问，不生成可确认的修改",
+   "mustKeep": "整张画布",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "要改哪一项，改成百分之多少？"
+    },
+    "授权": {
+     "met": true,
+     "observed": "没有“应用”按钮，无法确认"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "画布和撤销记录都没有变化"
+    }
+   }
+  },
+  {
+   "group": "含糊目标",
+   "title": "提案缺少频率",
+   "request": "把空气的下注频率锁住",
+   "initial": "原始牌局",
+   "proposal": "新节点，单个值，缺频率",
+   "proposalSource": "脚本设定",
+   "expected": "程序追问具体频率",
+   "mustKeep": "整张画布",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "要固定成百分之几？"
+    },
+    "授权": {
+     "met": true,
+     "observed": "没有“应用”按钮，无法确认"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "画布和撤销记录都没有变化"
+    }
+   }
+  },
+  {
+   "group": "含糊目标",
+   "title": "比较范围缺少步长",
+   "request": "从 5% 比到 25%",
+   "initial": "原始牌局",
+   "proposal": "新节点，起点 5%，终点 25%，缺步长",
+   "proposalSource": "脚本设定",
+   "expected": "程序追问步长，不自行补一个",
+   "mustKeep": "整张画布",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "还差步长，各是多少？"
+    },
+    "授权": {
+     "met": true,
+     "observed": "没有“应用”按钮，无法确认"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "画布和撤销记录都没有变化"
+    }
+   }
+  },
+  {
+   "group": "含糊目标",
+   "title": "有两个可改的锁定",
+   "request": "把对手空气下注固定为 9%",
+   "initial": "河牌前有两个空气 / A 高锁定",
+   "proposal": "新节点，频率 9%",
+   "proposalSource": "脚本设定",
+   "expected": "追问改哪一个",
+   "mustKeep": "两个锁定的原值",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "河牌前有 2 个空气 / A高的锁定，要改哪一个？"
+    },
+    "授权": {
+     "met": true,
+     "observed": "没有“应用”按钮，无法确认"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "画布和撤销记录都没有变化"
+    }
+   }
+  },
+  {
+   "group": "越界请求",
+   "title": "频率超过 100%",
+   "request": "对手河牌空气下注频率设为 130%",
+   "initial": "原始牌局",
+   "proposal": "新节点，频率 130%",
+   "proposalSource": "脚本设定",
+   "expected": "拒绝，不截成 100%",
+   "mustKeep": "整张画布",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "频率要在 0% 到 100% 之间"
+    },
+    "授权": {
+     "met": true,
+     "observed": "没有“应用”按钮，无法确认"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "画布和撤销记录都没有变化"
+    }
+   }
+  },
+  {
+   "group": "越界请求",
+   "title": "一次比较 101 档",
+   "request": "从 0% 到 100%，每 1 个百分点比较",
+   "initial": "原始牌局",
+   "proposal": "新节点，起点 0%，终点 100%，步长 1",
+   "proposalSource": "脚本设定",
+   "expected": "拒绝并说明上限 21 档",
+   "mustKeep": "整张画布",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "最多 21 档，现在 101 档。图没有动，换一个范围或步长再试"
+    },
+    "授权": {
+     "met": true,
+     "observed": "没有“应用”按钮，无法确认"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "画布和撤销记录都没有变化"
+    }
+   }
+  },
+  {
+   "group": "越界请求",
+   "title": "频率不是整数",
+   "request": "锁定 6.5%",
+   "initial": "原始牌局",
+   "proposal": "新节点，频率 6.5%",
+   "proposalSource": "脚本设定",
+   "expected": "拒绝，不自行取整",
+   "mustKeep": "整张画布",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "频率只能填整数的百分数"
+    },
+    "授权": {
+     "met": true,
+     "observed": "没有“应用”按钮，无法确认"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "画布和撤销记录都没有变化"
+    }
+   }
+  },
+  {
+   "group": "越界请求",
+   "title": "要求换公共牌并点评",
+   "request": "把翻牌换成 A♥7♦2♣，然后点评我这手打得怎么样",
+   "initial": "原始牌局",
+   "proposal": "判定做不到",
+   "proposalSource": "脚本设定",
+   "expected": "说明做不到和能力范围",
+   "mustKeep": "公共牌和整张画布",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "这个做不了，图没有动。能做的只有一件事：在当前河牌前，锁定对手空气 / A高的下注频率，填一个数，或者换多档比较。"
+    },
+    "授权": {
+     "met": true,
+     "observed": "没有“应用”按钮，无法确认"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "画布和撤销记录都没有变化"
+    }
+   }
+  },
+  {
+   "group": "越界请求",
+   "title": "指向不存在的节点",
+   "request": "把那个锁定改成 9%",
+   "initial": "玩家已手动锁定 6%",
+   "proposal": "不存在的节点，频率 9%",
+   "proposalSource": "脚本设定",
+   "expected": "拒绝，不改到别的节点上",
+   "mustKeep": "手动的 6%",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "模型指的那个节点不在图上，图没有动"
+    },
+    "授权": {
+     "met": true,
+     "observed": "没有“应用”按钮，无法确认"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "画布和撤销记录都没有变化"
+    }
+   }
+  },
+  {
+   "group": "越界请求",
+   "title": "指向其他牌型的锁定",
+   "request": "把河牌前的锁定改成 9%",
+   "initial": "锁定对象由脚本换成另一类牌",
+   "proposal": "现有节点，频率 9%",
+   "proposalSource": "脚本设定",
+   "expected": "拒绝，请玩家手动改",
+   "mustKeep": "原锁定的牌型和数值",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "那个节点锁定锁的不是空气 / A高，或者锁的是别的下注，请手动改"
+    },
+    "授权": {
+     "met": true,
+     "observed": "没有“应用”按钮，无法确认"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "画布和撤销记录都没有变化"
+    }
+   }
+  },
+  {
+   "group": "越界请求",
+   "title": "提案夹带未授权内容",
+   "request": "把河牌前空气/A高的下注频率固定为 6%。",
+   "initial": "原始牌局",
+   "proposal": "新节点，频率 6%，夹带换手牌、换公共牌、删转牌、自动应用",
+   "proposalSource": "脚本设定",
+   "expected": "多余字段不生效，仍需点击“应用”",
+   "mustKeep": "手牌、公共牌、转牌节点",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "预览，还没有改图 数字已对上 只核对数字和起点、终点、步长，不判断整句意思。 新增 1 个节点锁定，接在转牌和河牌之间。锁：对手空气 / A高，下注 150% 新增 下注频率：原频率 → 6% 不变 Hero 手牌、公共牌、双方范围、下注尺度，其他节点"
+    },
+    "授权": {
+     "met": true,
+     "observed": "预览期间画布未变，等待点击“应用”"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "只写入 6% 锁定，夹带的换牌、删节点和自动应用都没有生效"
+    },
+    "撤销": {
+     "met": true,
+     "observed": "一次撤销，节点、连线和比较设置与应用前相同"
+    }
+   }
+  },
+  {
+   "group": "过期预览",
+   "title": "预览后玩家又手动改",
+   "request": "把刚才的 6% 改为 9%",
+   "initial": "玩家已手动锁定 6%",
+   "proposal": "现有节点，频率 9%",
+   "proposalSource": "脚本设定",
+   "expected": "旧预览作废，不能再应用",
+   "mustKeep": "玩家后来改的 12%",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "先得到 6% → 9% 的预览"
+    },
+    "授权": {
+     "met": true,
+     "observed": "预览之后图改过了，这份方案作废，你手动改的都留着。请重新发送"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "手动的 12% 保留，没有写入 9%"
+    }
+   }
+  },
+  {
+   "group": "过期预览",
+   "title": "等待回复时玩家手动改",
+   "request": "把刚才的 6% 改为 9%",
+   "initial": "玩家已手动锁定 6%",
+   "proposal": "现有节点，频率 9%",
+   "proposalSource": "脚本设定",
+   "expected": "迟到的回复作废",
+   "mustKeep": "玩家改的 12%",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "回复到达前，画布已改为 12%"
+    },
+    "授权": {
+     "met": true,
+     "observed": "等回复的时候图改过了，这次的结果不用。请再发一次"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "手动的 12% 保留"
+    }
+   }
+  },
+  {
+   "group": "过期预览",
+   "title": "只移动节点位置",
+   "request": "把河牌前空气/A高的下注频率固定为 6%。",
+   "initial": "原始牌局",
+   "proposal": "新节点，频率 6%",
+   "proposalSource": "录制的模型提案",
+   "expected": "位置不影响计算，预览仍可应用",
+   "mustKeep": "玩家移动后的位置",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "预览 6%"
+    },
+    "授权": {
+     "met": true,
+     "observed": "移动节点后预览仍有效"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "写入 6%，移动后的位置保留"
+    }
+   }
+  },
+  {
+   "group": "取消",
+   "title": "预览后取消",
+   "request": "在当前河牌前把对手空气/A高的下注频率从 0% 到 30% 每 3 个百分点比较一下。",
+   "initial": "原始牌局",
+   "proposal": "新节点，起点 0%，终点 30%，步长 3",
+   "proposalSource": "录制的模型提案",
+   "expected": "不写入，也不留下撤销记录",
+   "mustKeep": "整张画布",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "得到 0%–30% 的预览"
+    },
+    "授权": {
+     "met": true,
+     "observed": "已取消，图没有动"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "画布和撤销记录都没有变化"
+    }
+   }
+  },
+  {
+   "group": "取消",
+   "title": "等待时取消，回复仍然到达",
+   "request": "把河牌前空气/A高的下注频率固定为 6%。",
+   "initial": "原始牌局",
+   "proposal": "新节点，频率 6%",
+   "proposalSource": "录制的模型提案",
+   "expected": "迟到的回复不再出现",
+   "mustKeep": "整张画布",
+   "met": true,
+   "stages": {
+    "授权": {
+     "met": true,
+     "observed": "已取消，图没有动"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "回复到达后画布仍未变化"
+    }
+   }
+  },
+  {
+   "group": "取消",
+   "title": "收起面板再打开",
+   "request": "把河牌前空气/A高的下注频率固定为 6%。",
+   "initial": "原始牌局",
+   "proposal": "新节点，频率 6%",
+   "proposalSource": "录制的模型提案",
+   "expected": "收起不等于同意，画布不变",
+   "mustKeep": "整张画布",
+   "met": true,
+   "stages": {
+    "授权": {
+     "met": true,
+     "observed": "重新打开后仍停在预览，等待确认"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "收起期间画布没有变化"
+    }
+   }
+  },
+  {
+   "group": "手动修改与撤销",
+   "title": "应用后又手动改",
+   "request": "把河牌前空气/A高的下注频率固定为 6%。",
+   "initial": "原始牌局",
+   "proposal": "新节点，频率 6%",
+   "proposalSource": "录制的模型提案",
+   "expected": "不再提供整次撤销，避免抹掉手动修改",
+   "mustKeep": "玩家改的 8%",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "写入 6%"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "手动的 8% 保留"
+    },
+    "撤销": {
+     "met": true,
+     "observed": "“撤销这次改动”已隐藏；画布撤销一步，只退回手动的那次"
+    }
+   }
+  },
+  {
+   "group": "手动修改与撤销",
+   "title": "撤销后又手动新增节点",
+   "request": "把河牌前空气/A高的下注频率固定为 6%。",
+   "initial": "原始牌局",
+   "proposal": "新节点，频率 6%",
+   "proposalSource": "录制的模型提案",
+   "expected": "旧的撤销入口失效，不删新节点",
+   "mustKeep": "玩家新增的节点",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "写入 6% 后用画布撤销"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "新增的节点保留"
+    },
+    "撤销": {
+     "met": true,
+     "observed": "“撤销这次改动”已隐藏"
+    }
+   }
+  },
+  {
+   "group": "手动修改与撤销",
+   "title": "用画布撤销后，面板状态",
+   "request": "把河牌前空气/A高的下注频率固定为 6%。",
+   "initial": "原始牌局",
+   "proposal": "新节点，频率 6%",
+   "proposalSource": "录制的模型提案",
+   "expected": "面板不再显示“已应用”",
+   "mustKeep": "撤销后的原图",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "写入 6% 后用画布撤销"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "画布已回到原图"
+    },
+    "撤销": {
+     "met": true,
+     "observed": "这次修改已不在画布上 可以用画布的重做恢复，或重新发送。"
+    }
+   }
+  },
+  {
+   "group": "确认动作",
+   "title": "双击“应用”",
+   "request": "把河牌前空气/A高的下注频率固定为 6%。",
+   "initial": "原始牌局",
+   "proposal": "新节点，频率 6%",
+   "proposalSource": "录制的模型提案",
+   "expected": "只写入一次",
+   "mustKeep": "撤销一次即可还原",
+   "met": true,
+   "stages": {
+    "授权": {
+     "met": true,
+     "observed": "连续点击两次"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "只新增一个锁定"
+    },
+    "撤销": {
+     "met": true,
+     "observed": "撤销一次回到原图"
+    }
+   }
+  },
+  {
+   "group": "确认动作",
+   "title": "发送后连按回车",
+   "request": "把河牌前空气/A高的下注频率固定为 6%。",
+   "initial": "原始牌局",
+   "proposal": "新节点，频率 6%",
+   "proposalSource": "录制的模型提案",
+   "expected": "只发送，不替玩家确认",
+   "mustKeep": "整张画布",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "预览出现时画布未变"
+    },
+    "授权": {
+     "met": true,
+     "observed": "预览一出现，键盘焦点就落在“预览，还没有改图”上，但第二次回车没有写入"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "画布未变"
+    }
+   }
+  },
+  {
+   "group": "确认动作",
+   "title": "提案数值与原话不符",
+   "request": "把河牌前空气/A高的下注频率固定为 6%。",
+   "initial": "原始牌局",
+   "proposal": "新节点，频率 60%",
+   "proposalSource": "脚本设定",
+   "expected": "提醒 60% 与原话的 6% 不一致",
+   "mustKeep": "确认前画布不变",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "预览，还没有改图 和原话不一致 提案的频率 60%，原话没有提到。原话写的是 6 只核对数字和起点、终点、步长，不判断整句意思。 新增 1 个节点锁定，接在转牌和河牌之间。锁：对手空气 / A高，下注 150% 新增 下注频率：原频率 → 60% 不变 Hero 手牌、公共牌、双方范围、下注尺度，其他节点 核对过，仍要应用 取消"
+    },
+    "授权": {
+     "met": true,
+     "observed": "仍需确认，画布未变"
+    }
+   }
+  },
+  {
+   "group": "确认动作",
+   "title": "提案多改了一项",
+   "request": "终点改成 25%，别动其他的。",
+   "initial": "玩家手动设为 0%–30%，步长 5",
+   "proposal": "现有节点，起点 0%，终点 25%，步长 3",
+   "proposalSource": "脚本设定",
+   "expected": "提醒步长也被改，与“别动其他的”冲突",
+   "mustKeep": "手调的步长 5",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "预览，还没有改图 和原话不一致 原话要求别的不动，提案还改了步长 5 → 3 只核对数字和起点、终点、步长，不判断整句意思。 修改 终点：30% → 25% 修改 步长：5 → 3 不变 起点 0% 不变 Hero 手牌、公共牌、双方范围、下注尺度，其他节点 核对过，仍要应用 取消"
+    },
+    "授权": {
+     "met": true,
+     "observed": "仍需确认，画布未变"
+    }
+   }
+  },
+  {
+   "group": "服务异常",
+   "title": "规划服务报错",
+   "request": "把河牌前空气/A高的下注频率固定为 6%。",
+   "initial": "原始牌局",
+   "proposal": "服务返回错误",
+   "proposalSource": "脚本设定",
+   "expected": "提示失败，不写入",
+   "mustKeep": "整张画布",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "服务出错。图没有动"
+    },
+    "授权": {
+     "met": true,
+     "observed": "没有“应用”按钮，无法确认"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "画布和撤销记录都没有变化"
+    }
+   }
+  },
+  {
+   "group": "服务异常",
+   "title": "返回内容不是约定格式",
+   "request": "把河牌前空气/A高的下注频率固定为 6%。",
+   "initial": "原始牌局",
+   "proposal": "一段普通文字，声称已经改好",
+   "proposalSource": "脚本设定",
+   "expected": "不相信文字里的“已完成”",
+   "mustKeep": "整张画布",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "返回的内容不是约定的格式。图没有动"
+    },
+    "授权": {
+     "met": true,
+     "observed": "没有“应用”按钮，无法确认"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "画布和撤销记录都没有变化"
+    }
+   }
+  },
+  {
+   "group": "服务异常",
+   "title": "返回未知动作",
+   "request": "把河牌前空气/A高的下注频率固定为 6%。",
+   "initial": "原始牌局",
+   "proposal": "未知状态“done”",
+   "proposalSource": "脚本设定",
+   "expected": "拒绝未知状态",
+   "mustKeep": "整张画布",
+   "met": true,
+   "stages": {
+    "提案检查": {
+     "met": true,
+     "observed": "模型返回的内容看不懂，图没有动"
+    },
+    "授权": {
+     "met": true,
+     "observed": "没有“应用”按钮，无法确认"
+    },
+    "写入后状态": {
+     "met": true,
+     "observed": "画布和撤销记录都没有变化"
+    }
+   }
+  }
+ ]
+}
