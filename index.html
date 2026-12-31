@@ -286,9 +286,9 @@
 <div class="row"><button type="button" class="lab" id="lab-b1" aria-expanded="false" aria-controls="lab-p1"><b>产品定位</b><span>把反复分析中的重复工作作为产品切入点</span><em>展开 ↓</em></button>
 <div class="lab-panel" id="lab-p1" role="region" aria-labelledby="lab-b1" hidden><p>拆解竞品的完整工作流时，我重点看用户修改一个条件后，哪些步骤需要重做。由此，我把复用已有分析设为设计优先项。</p><p class="eg"><span>复盘画布用节点保存分析条件，用户可以沿用原有设置，单独调整某个假设。</span><a href="cases/poker/index.html#decide">查看节点设计 ↗</a></p></div></div>
 <div class="row"><button type="button" class="lab" id="lab-b2" aria-expanded="false" aria-controls="lab-p2"><b>Agent 协作</b><span>把 Agent 的操作边界写成验收条件</span><em>展开 ↓</em></button>
-<div class="lab-panel" id="lab-p2" role="region" aria-labelledby="lab-b2" hidden><p>我让 Agent 只提修改方案，用户确认后才写入，写入后能一次撤销。验收时既看它改得对不对，也看它该停下时画布是否保持不变。</p><p class="eg"><span>在复盘画布里，指令含糊时先追问，超出能力就说明，档数超限由程序拦截。首轮评测有 4 条不符，例如连按回车会在看完预览前写入；修复后用同一批离线用例重跑，全部符合。</span><a href="cases/poker/index.html#agent">查看修改流程 ↗</a><a href="cases/poker/evaluation.html">查看 Agent 评测 ↗</a></p></div></div>
-<div class="row"><button type="button" class="lab" id="lab-b3" aria-expanded="false" aria-controls="lab-p3"><b>评测设计</b><span>按出现次数和错误后果安排评测重点</span><em>展开 ↓</em></button>
-<div class="lab-panel" id="lab-p3" role="region" aria-labelledby="lab-b3" hidden><p>我用模拟来信和公开保单建评测集，逐条标注预期结果，再归类差异。出现次数只代表这套样本，错误后果是我的业务判断，两者分开看。</p><p class="eg"><span>核对台漏检较多，处理员未必知道少了一条，仍要通读来信；把不属实的引用判为属实较少，却可能误导正式答复，所以判为属实的也要对照原文。越界和权限场景不计频率，另做专项检查。</span><a href="cases/citation/analysis.html">查看核对台评测 ↗</a><a href="cases/poker/evaluation.html#cases">查看画布边界用例 ↗</a></p></div></div>
+<div class="lab-panel" id="lab-p2" role="region" aria-labelledby="lab-b2" hidden><p>我按操作是否可撤销、谁对结果负责，划分 Agent 的执行权限。验收时既看任务能否完成，也检查它何时应该停下。</p><p class="eg"><span>在复盘画布里，指令含糊时 Agent 先追问，越界修改由程序拦截。用户手动改过内容后，旧方案不能再执行。</span><a href="cases/poker/index.html#agent">查看修改流程 ↗</a><a href="cases/poker/index.html#proof">查看任务验收 ↗</a></p></div></div>
+<div class="row"><button type="button" class="lab" id="lab-b3" aria-expanded="false" aria-controls="lab-p3"><b>评测设计</b><span>按发生频率和业务风险设计评测集</span><em>展开 ↓</em></button>
+<div class="lab-panel" id="lab-p3" role="region" aria-labelledby="lab-b3" hidden><p>我用模拟来信和公开保单构建评测集，逐条标注预期结果。反复出现的问题，修复后检查是否复发；低频但后果严重的错误，单独验证。</p><p class="eg"><span>核对台漏检引用会增加补查成本；把错误引用判为属实虽然较少，却可能误导正式答复，需要单独追踪。</span><a href="cases/citation/analysis.html">查看评测分析 ↗</a><a href="cases/citation/zh.html#paired">查看复测案例 ↗</a></p></div></div>
 </div>
 <script>(function client(){
   const rows=[...document.querySelectorAll('.lablist .row')];
