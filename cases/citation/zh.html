@@ -62,129 +62,78 @@ body .short summary{font-size:16px;color:#c5abff;cursor:pointer;padding:14px 0}
 .ukcase iframe{display:block;width:125%;height:775px;border:0;transform:scale(.8);transform-origin:0 0}
 #tour .tour-video{scroll-margin-top:130px}
 #dlg-b img{max-width:100%;height:auto}
+</style><style>
+.ib-sr{position:absolute;left:24px;transform:translateY(-200%)}
+@media(min-width:1024px){
+html[lang=zh-CN] body.dm-cite header.hero{display:grid;grid-template:"t ex" auto "b ex" 1fr/minmax(0,1fr) 392px;gap:0 56px;align-items:start;padding-block:94px 24px}
+html[lang=zh-CN] body.dm-cite .hero>div.h-t{align-self:start}
+html[lang=zh-CN] body.dm-cite .hero>.productviews{margin:2px 0 0;align-self:start}
+html[lang=zh-CN] body.dm-cite .hero .dm-eye{margin:0 0 8px}
+html[lang=zh-CN] body.dm-cite .hero h1{font-size:44px;line-height:1.2}
+body.dm-cite .hero .titleRepo{flex-direction:row;align-items:center;justify-content:flex-start;gap:18px;margin:0 0 8px}
+html[lang=zh-CN] body.dm-cite .hero .h-sub{font-size:20px;line-height:1.45;margin:0 0 10px}
+html[lang=zh-CN] body.dm-cite .hero .lead{font-size:16px;line-height:1.7;max-width:36em;margin:0}
+html[lang=zh-CN] body.dm-cite .hero .cta{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+body.dm-cite .hero .cta a{font-size:15px;padding:9px 16px}
+.productviews .screens{gap:13px}
+/* 产品画布：跳到 #try 时，标题行和整个产品正好落在导航下方 */
+body.dm-cite section#try{--k:.9;--h:clamp(510px,calc(100vh - 204px),860px);padding:0 0 28px;border:0}
+#try .wide{width:min(1280px,100% - 64px);margin:auto}
+#try .bar{display:flex;align-items:center;gap:20px;height:60px}
+body.dm-cite section#try .bar h2{flex:none;margin:0;font-size:20px;line-height:1.3;letter-spacing:0}
+#try .bar p{flex:1;min-width:0;margin:0;font-size:14px;line-height:1.5;color:#b9bbc2}
+#try .bar p b{color:#f1f1f3;font-weight:600}
+#try .bar a{flex:none;padding:7px 13px;border:1px solid #ffffff47;border-radius:7px;color:#f4f4f5;font-size:14px;line-height:20px;text-decoration:none}
+#try .bar a:is(:hover,:focus-visible){background:#ffffff19;border-color:#b9a6ff}
+#try .stage{height:var(--h);overflow:hidden;border-radius:12px;background:#f5f6f9}
+#try .stage:focus-within{box-shadow:0 0 0 2px #7d95f2}
+#try iframe{display:block;border:0;width:calc(100%/var(--k));height:calc(var(--h)/var(--k));transform:scale(var(--k));transform-origin:0 0}
+#try .under{width:min(1024px,100% - 160px);margin:16px auto 0}
+#try .under>p{margin:0;font-size:15px;line-height:1.7;color:#b9bbc2;max-width:none}
+#try .skip{position:absolute;opacity:0;pointer-events:none}#try .skip:focus{position:static;opacity:1;pointer-events:auto}
+#try #tour{margin-top:14px}#try #tour video{display:block;width:min(720px,100%);aspect-ratio:16/9;height:auto;background:#080808;border-radius:6px;margin:4px 0 16px}
+/* 正文 */
+html[lang=zh-CN] body.dm-cite main>section:not(#try,#contact){padding-block:44px 40px}
+html[lang=zh-CN] body.dm-cite section#contact{padding-block:32px}
+body.dm-cite section:not(#try,#contact) h2{font-size:32px;margin-bottom:18px}
+.ib-p{margin:0 0 14px;font-size:17px;line-height:1.75;max-width:47em;color:#d3d4d9}
+.ib-g{display:grid;gap:16px;margin:20px 0}.ib-g.c2{grid-template-columns:1fr 1fr}.ib-g.c3{grid-template-columns:repeat(3,1fr)}.ib-g.c4{grid-template-columns:repeat(4,1fr)}
+.ib-g>div{padding:18px 20px;border:1px solid #ffffff1f;border-radius:12px;background:#17181b}
+.ib-g h3{margin:0 0 8px;font-size:18px;line-height:1.45;font-weight:600;color:#f3f3f4}
+.ib-g p{margin:0;font-size:15px;line-height:1.75;color:#bfc1c7}.ib-g p+p{margin-top:8px}
+.ib-g .n{display:block;font-size:27px;line-height:1.3;font-weight:600;color:#bdcfff;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.ib-flow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:18px 0 10px;padding:0;list-style:none;counter-reset:f}
+.ib-flow li{margin:0;padding:12px 14px;border:1px solid #ffffff1f;border-radius:9px;font-size:16px;color:#d3d4d9;counter-increment:f}
+.ib-flow li::before{content:counter(f);display:block;font-size:13px;color:#a1a4aa}
+.ib-flow li.on{border-color:#7d95f2;background:#1b2036;color:#fff}
+.ib-s{font-size:14px;line-height:1.7;color:#a1a4aa;margin:0 0 12px;max-width:none}
+body.dm-cite main a.t{color:#c5b2ff;text-underline-offset:4px}
+.ib-more{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 26px}.ib-more a{padding:9px 16px;border:1px solid #ffffff47;border-radius:7px;font-size:15px;color:#f4f4f5;text-decoration:none}.ib-more a:hover{background:#ffffff19}
+}
+@media(min-width:1024px) and (max-height:800px){body.dm-cite section#try{--k:.82}}
 </style></head><body class="dm-cite"><div class="dm-nav" id="main-nav" role="navigation" aria-label="作品集"><ul><li><a href="../../index.html#home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V9.48907C3 9.18048 3.14247 8.88917 3.38606 8.69972L11.3861 2.47749C11.7472 2.19663 12.2528 2.19663 12.6139 2.47749L20.6139 8.69972C20.8575 8.88917 21 9.18048 21 9.48907V20ZM19 19V9.97815L12 4.53371L5 9.97815V19H19Z"/></svg>首页</a></li><li><a href="../../index.html#citation" aria-current=true><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5V19H20V7H11.5858L9.58579 5H4ZM12.4142 5H21C21.5523 5 22 5.44772 22 6V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H10.4142L12.4142 5Z"/></svg>项目</a></li><li><a href="../../index.html#labs">产品实践</a></li><li><a href="../../index.html#resume"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M5 2h10l5 5v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm1 2v16h12V8h-4V4H6Zm2 7h8v2H8v-2Zm0 4h8v2H8v-2Z"></path></svg>关于我</a></li><li><a href="../../index.html#contact"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7267 2.95694L16.2734 22.0432C16.1225 22.5716 15.7979 22.5956 15.5563 22.1126L11 13L1.9229 9.36919C1.41322 9.16532 1.41953 8.86022 1.95695 8.68108L21.0432 2.31901C21.5716 2.14285 21.8747 2.43866 21.7267 2.95694ZM19.0353 5.09647L6.81221 9.17085L12.4488 11.4255L15.4895 17.5068L19.0353 5.09647Z"/></svg>联系</a></li></ul></div><div class="in">
-
-<header class="hero"><div class="h-t"><p class="dm-eye"><a href="../../index.html#citation">← 返回作品集</a><span>产品设计与评测 · macOS 原型</span></p><div class="titleRepo"><h1>保单引用核对台</h1><a class="gh15" href="https://github.com/Qwyllxan/checkdesk-review" target="_blank" rel="noopener noreferrer" aria-label="打开保单引用核对台的 GitHub 仓库">GitHub <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a></div><p class="h-sub" style="text-wrap:balance">处理一封保险投诉时，哪些说法有原文支持，哪些还缺证据？</p></div>
+<header class="hero"><div class="h-t"><p class="dm-eye"><a href="../../index.html#citation">← 返回作品集</a><span>产品设计与评测 · macOS 原型</span></p><div class="titleRepo"><h1>保单引用核对台</h1><a class="gh15" href="https://github.com/Qwyllxan/checkdesk-review" target="_blank" rel="noopener noreferrer" aria-label="打开保单引用核对台的 GitHub 仓库">GitHub <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a></div><p class="h-sub">处理一封保险投诉时，哪些说法有原文支持，哪些还缺证据？</p></div>
 <figure class="productviews"><button class="expandview" type="button" aria-label="放大保单引用核对台"><span class="showcase check"><span class="brandrow"><svg aria-hidden="true" viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="10" fill="#294ac2"/><path d="M12 12h16m-16 6h9m-9 6h4m3 2 4 4 8-10" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span class="pname">CheckDesk</span><span class="dtype">文档核验</span></span><span class="appshot"><img src="../../assets/uk-cover.jpg" alt="保单引用核对台 · 拒赔信与保单条款对照"/></span><img class="detailshot" hidden alt="" src="img/uk/q1.jpg"/></span></button><figcaption class="screens"><button type="button" data-view="../../assets/uk-cover.jpg" aria-pressed="true">产品封面</button><button type="button" data-view="img/uk/q1.jpg" aria-pressed="false">条款对照</button><button type="button" data-view="img/uk/q3.jpg" aria-pressed="false">查勘记录</button><button type="button" data-view="img/uk/q4.jpg" aria-pressed="false">补入邮件</button><button type="button" data-view="img/uk/list.jpg" aria-pressed="false">复核清单</button><button class="bigger" type="button">放大 ↗</button></figcaption><dialog class="zoom"><div class="toolbar"><span>CheckDesk</span><button type="button" class="dismiss">关闭 ×</button></div><img class="big" alt="条款对照" src="img/uk/q1.jpg"></dialog></figure>
-<div class="h-b"><p class="lead">投诉信会引用保单、监管规则和法律等多份材料。核对台按引用逐条定位，把来信和原文并排；处理员确认或改判，并记录依据。</p><p class="by">核对台只核实引用，是否赔付由处理员判断。试用网页可打开预置的英国案卷，也可粘贴自己的引文和原文，逐字比对；来信抽取、原文定位和模型判断在本机版。</p><div class="cta"><a class="p" target="_blank" rel="noopener" href="try/index.html">试用核对台 ↗</a><a href="analysis.html">评测分析</a><a href="#tour">看 12 秒演示</a></div></div></header></div>
-<nav class="toc" aria-label="本页目录"><div class="in"><div class="ls"><a href="#tour">产品演示</a><a href="#research">处理流程</a><a href="#desk-s">引用复核</a><a href="#decisions">数据隐私</a><a href="#results">核验结果</a><a href="#break">注入测试</a><a href="#tech">设计依据</a><a href="#lab">工作流实验</a><a href="analysis.html">评测分析 →</a></div></div></nav><div id="tour">
-
-<style>
-#tour{--brand:#7d95f2;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 244px;gap:32px;align-items:stretch;width:min(1024px,100% - 160px);margin:auto;padding:32px 0 48px;color:#f2f2f2;scroll-margin-top:56px;-webkit-font-smoothing:antialiased}
-#tour *{box-sizing:border-box}
-#tour .tour-video{display:block;width:100%;max-width:none;height:auto;aspect-ratio:16/9;margin:0;border:0;border-radius:6px;background:#080808;object-fit:contain}
-#tour .tour-side{display:flex;flex-direction:column;min-width:0;margin:0;padding:0}
-#tour h2{margin:0;padding:0;border:0;color:#f5f5f5;font-size:24px;font-weight:600;line-height:1.35;letter-spacing:0}
-#tour .tour-note{margin:6px 0 0;padding:0;color:#969696;font-size:13px;line-height:1.6}
-#tour .tour-steps{margin:24px 0 0;padding:0;list-style:none}
-#tour .tour-steps li{margin:0;padding:0;list-style:none}
-#tour .tour-steps li::before{content:none}
-#tour .tour-step{position:relative;display:flex;align-items:baseline;gap:16px;width:100%;margin:0;padding:14px 0;border:0;border-radius:0;background:none;box-shadow:none;color:#a0a0a0;font:inherit;font-size:15px;font-weight:500;line-height:1.5;text-align:left;cursor:pointer}
-#tour .tour-step::before{content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;background:#292929}
-#tour .tour-step::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;background:#6a6a6a;transform:scaleX(var(--p,0));transform-origin:left}
-#tour .tour-time{flex:0 0 32px;font-size:13px;font-weight:400;font-variant-numeric:tabular-nums}
-#tour .tour-step:hover{color:#e0e0e0}
-#tour .tour-step[aria-current="step"]{color:var(--brand)}
-#tour .tour-step[aria-current="step"]::after{background:var(--brand)}
-#tour .tour-try{display:block;margin:auto 0 0;padding:9px 16px;border:1px solid #3a3a3a;border-radius:6px;background:transparent;color:#d6d6d6;font-size:14px;font-weight:500;line-height:1.5;text-align:center;text-decoration:none}
-#tour .tour-try:hover{border-color:#6a6a6a;color:#fff}
-#tour.is-ended .tour-try{border-color:#f2f2f2;background:#f2f2f2;color:#101010}
-#tour .tour-video:focus-visible,#tour .tour-step:focus-visible,#tour .tour-try:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
-#tour{scroll-margin-top:0}#tour a.repoLink{display:block;color:#b5bac1;font:14px/1.6 system-ui;text-decoration:underline;text-underline-offset:4px;margin-top:12px}#tour a.repoLink:hover{color:white}#tour video{align-self:center}
- </style>
-
-<video class="tour-video" id="video" controls muted playsinline preload="metadata" poster="../../assets/uk-cover.jpg" src="../../assets/uk-tour.mp4" aria-label="CheckDesk 12 秒操作演示，使用虚构的英国案卷">当前浏览器无法播放这段录屏。</video>
-
-<div class="tour-side">
-  <h2>从来信到证据</h2>
-  <p class="tour-note">12 秒录屏 · 虚构英国案卷</p>
-  <ol class="tour-steps" aria-label="演示章节">
-    <li><button class="tour-step" type="button" data-start="0" aria-current="step"><span class="tour-time">0:00</span><span>拒赔信与条款</span></button></li>
-    <li><button class="tour-step" type="button" data-start="4"><span class="tour-time">0:04</span><span>查勘记录</span></button></li>
-    <li><button class="tour-step" type="button" data-start="8"><span class="tour-time">0:08</span><span>补入邮件</span></button></li>
-  </ol>
-  <a class="tour-try" href="#try">操作案卷 · 4 处引用</a><a class="repoLink" target="_blank" rel="noopener" href="https://github.com/Qwyllxan/checkdesk-review">GitHub · 交互示例与测试 ↗</a>
-</div>
-
-<script>
-(function () {
-  var root = document.getElementById('tour');
-  if (!root) return;
-
-  var video = root.querySelector('.tour-video');
-  var steps = Array.prototype.slice.call(root.querySelectorAll('.tour-step'));
-  var starts = steps.map(function (step) { return Number(step.dataset.start); });
-  var frame = 0;
-  var pending = null;
-
-  function render() {
-    var time = pending === null ? video.currentTime : pending;
-    var total = isFinite(video.duration) && video.duration > 0 ? video.duration : 12;
-    var active = 0;
-
-    starts.forEach(function (start, i) {
-      if (time >= start - 0.05) active = i;
-    });
-
-    steps.forEach(function (step, i) {
-      var end = i + 1 < starts.length ? starts[i + 1] : total;
-      var progress = video.ended ? 1 : (time - starts[i]) / Math.max(end - starts[i], 0.1);
-      step.style.setProperty('--p', Math.min(1, Math.max(0, progress)).toFixed(4));
-      if (i !== active) step.removeAttribute('aria-current');
-      else if (!step.hasAttribute('aria-current')) step.setAttribute('aria-current', 'step');
-    });
-
-    root.classList.toggle('is-ended', video.ended);
-  }
-
-  function tick() {
-    render();
-    frame = video.paused || video.ended ? 0 : requestAnimationFrame(tick);
-  }
-
-  steps.forEach(function (step, i) {
-    step.addEventListener('click', function () {
-      if (video.readyState >= 1) video.currentTime = starts[i];
-      else pending = starts[i];
-      render();
-      var result = video.play();
-      if (result && result.catch) result.catch(function () {});
-    });
-  });
-
-  video.addEventListener('loadedmetadata', function () {
-    if (pending !== null) {
-      video.currentTime = pending;
-      pending = null;
-    }
-    render();
-  });
-
-  video.addEventListener('play', function () {
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(tick);
-  });
-
-  ['timeupdate', 'seeking', 'seeked', 'pause', 'ended'].forEach(function (name) {
-    video.addEventListener(name, render);
-  });
-
-  render();
-})();
-</script>
-</div>
-
+<div class="h-b"><p class="lead">保险投诉里的来信会引用保单、查勘报告和往来邮件。核对台把每处引用和原文并排，标出差异；处理员看过原文后确认或改判，并记录依据。是否赔付仍由处理员决定。</p><div class="cta"><a class="p" href="#try">直接操作案卷 ↓</a><a href="#video">12 秒演示</a></div></div></header></div>
+<nav class="toc" aria-label="本页目录"><div class="in"><div class="ls"><a href="#try">在线体验</a><a href="#research">工作流程</a><a href="#desk-s">产品决策</a><a href="#decisions">数据隐私</a><a href="#results">AI 与验证</a><a href="#next">未来方向</a><a href="#tech">完整记录</a><a href="analysis.html">评测分析 →</a></div></div></nav>
 <main>
-<section id="research"><div class="in"><h2><span class="ord" aria-hidden="true">01</span>从收到投诉到出具答复</h2><p class="taskintro">处理员导入来信和保单，核对台列出引用并对照原句。确认或改判后签字，导出记录用于撰写答复。</p><p class="rs-src"><a href="#before">查看公开资料与 4 款工具对照 ↓</a></p></div></section>
-
-<section id="desk-s" class="w1"><div class="in"><h2><span class="ord" aria-hidden="true">02</span>哪些有原文支持，哪些还缺证据</h2>
-<div class="pair" id="d1"><div class="ev"><div class="r"><span class="k">第 1 处 · 引文改了一个词</span><p>保单规定，连续超过 60 天无人居住，并且家具不足以正常生活，才算“无人居住”。拒赔信把 and 写成 or，只满足一项也算。</p><span class="st t-bad">有差异</span></div><button type="button" class="ukpic" data-open="n1" aria-label="放大：拒赔信写 or，保单条款写 and"><img src="img/uk/pair-1.jpg" alt="拒赔信写 or，保单条款写 and" loading="lazy"></button></div>
-<div class="ev" id="d3"><div class="r"><span class="k">第 4 处 · 缺少原文</span><p>投诉信说保险公司曾发邮件同意不按 60 天计算，但案卷里没有这封邮件，先标为缺原文。补入后重新核对，发现承诺还附带两个条件。</p><span class="st t-hand">缺原文</span></div><button type="button" class="ukpic" data-open="n4a" aria-label="放大：投诉信引用了邮件，邮件尚未收到"><img src="img/uk/pair-4.jpg" alt="投诉信引用了邮件，邮件尚未收到" loading="lazy"></button></div></div>
-<div class="try" id="try"><h3>操作案卷 · 4 处引用</h3><p><span class="chip none">虚构案卷</span> 页面现场逐字比对，不调用模型；结论旁的说明为预先撰写。第 4 处可补入邮件后重新核对。要核对自己的文本，请<a target="_blank" rel="noopener" href="try/index.html">试用核对台 ↗</a>。</p></div><div class="ukcase"><iframe src="try/index.html" title="CheckDesk 英国模拟案卷，可操作" loading="lazy"></iframe></div></div></div></section>
-
-<section id="decisions"><div class="in"><h2><span class="ord" aria-hidden="true">03</span>敏感材料默认留在本机</h2>
-<p class="taskintro">投诉信含有个人信息，我把全文处理留在本机。需要云端协助时，处理员先预览将要发送的片段，再单独授权。</p><div id="d2"><div class="dg" style="display:block"><div class="why"><p>早期测试中，云端更快也更准。考虑到信里有住址和病情，仍默认由本机处理。</p><p><a class="go" href="#where">查看发送范围与授权流程 ↓</a></p></div></div>
-<div class="lw" id="where"><div class="lw-h"><h4>投诉信的数据流向 <b>默认仅在本机处理</b></h4><p><span class="chip none">交互示意</span> 使用虚构信件，所有操作均在页面内模拟。</p></div>
+<section id="try" aria-labelledby="try-t"><div class="wide"><div class="bar"><h2 id="try-t">在线体验</h2><p><b>先核对拒赔信第 1 处：</b>信里写 or，保单条款写 and。看过原文再确认，然后用右上方的 2–4 切换到其他引用。</p><a class="skip" href="#research">跳过产品，看案例</a><a target="_blank" rel="noopener" href="try/index.html">新标签打开 ↗</a></div>
+<div class="stage"><iframe src="try/index.html" title="CheckDesk 引用核对台，可操作的英国模拟案卷（英文界面）"></iframe></div></div>
+<div class="under"><p id="app"><span id="catches"></span>模拟案卷，英文界面。网页只做逐字比对，不调用模型；结论旁的提示为预先撰写。</p>
+<details class="fold" id="tour"><summary>12 秒操作演示<small>拒赔信与条款、查勘记录、补入邮件</small></summary><video id="video" controls muted playsinline preload="none" poster="../../assets/uk-cover.jpg" src="../../assets/uk-tour.mp4" aria-label="CheckDesk 12 秒操作演示，使用虚构的英国案卷">当前浏览器无法播放这段录屏。</video></details></div></section>
+<section id="research"><div class="in"><h2><span class="ord" aria-hidden="true">01</span>原来的工作流程与调研</h2>
+<p class="ib-p">依据公开资料梳理的处理流程。核对台承担中间四步，读信和写答复仍由处理员完成。</p>
+<ol class="ib-flow"><li>读信</li><li class="on">找引用</li><li class="on">翻原文</li><li class="on">比对字句</li><li class="on">记结果</li><li>写答复</li></ol>
+<details class="fold" id="before"><summary>公开资料与工具对照<small>3 条行业资料，4 款法律核验工具</small></summary><div class="bd">
+<div class="tri" style="display:block"><div><h3>投诉规模与引用风险</h3><ul><li>2026 年上半年，英国财产保险投诉 <a href="https://www.fca.org.uk/data/aggregate-level-complaints-data-sortable-tables-2026-h1">85,527 件</a>。统计覆盖全部财产保险，未单列家庭保险或引用错误率。<span class="src">英国金融行为监管局，2026-10-22</span></li><li>首席申诉专员提及的一份材料中，<a href="https://www.insurancebusinessmag.com/uk/news/cyber/ombudsman-turns-to-phone-calls-as-ai-complaints-pile-up-595010.aspx">39 处引用有 37 处错误</a>。单个案例无法估计总体错误率。<span class="src">Insurance Business 转述《金融时报》，2026-10-27</span></li><li>英国金融申诉专员服务处提醒，AI 生成的材料中<a href="https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/our-insight/embracing-ais-transformational-impact-consumer-complaints">可能出现</a>虚构法规或错误引述，未披露发生比例。<span class="src">英国金融申诉专员服务处，2026-03-27</span></li></ul></div>
+</div><h3 class="s">4 款法律核验工具对照</h3><div class="scroll"><table class="t k st4"><tr><th>工具</th><th>现有机制</th><th>核对台的设计选择</th></tr><tr><td data-l="工具">Westlaw Quick Check</td><td data-l="现有机制">引文和判决原文并排，标出差异</td><td data-l="核对台的设计选择">双栏对照并高亮差异</td></tr><tr><td data-l="工具">Lexis Brief Analysis</td><td data-l="现有机制">单列无法检索的引用</td><td data-l="核对台的设计选择">缺失原文时保留未核实状态</td></tr><tr><td data-l="工具">Clearbrief</td><td data-l="现有机制">标注弱证据，允许复核人备注</td><td data-l="核对台的设计选择">改判时记录理由与签名</td></tr><tr><td data-l="工具">eyecite（开源）</td><td data-l="现有机制">用规则找美国判例的引用</td><td data-l="核对台的设计选择">增加独立于模型的规则扫描</td></tr></table></div><p class="note">均为法律行业工具，作为交互与规则设计的参照。</p></div></details>
+</div></section>
+<section id="desk-s"><div class="in"><h2><span class="ord" aria-hidden="true">02</span>产品决策</h2>
+<div class="ib-g c2"><div id="d1"><h3>一封信里的引文，可能来自不同材料</h3><p>拒赔信把条款里的 and 写成 or：原本要“超过 60 天无人居住”和“家具不足以正常生活”同时成立，改后满足一项就算。这要翻保单才能发现。</p><p>同一封信还说房子“没人来过”，查勘报告写的是“没人过夜”。这要翻另一份材料。</p></div>
+<div id="d3"><h3>缺原文时，不猜结论</h3><p>投诉信说保险公司曾发邮件同意不按 60 天计算，案卷里却没有这封邮件，所以先标为缺原文。</p><p>补入邮件后重新核对，才看到承诺附带两个条件：每周有人进屋检查，暖气保持 12°C 或以上。</p></div>
+<div id="decision"><h3 id="decision-t">结论由处理员确认</h3><p>模型误放的引用，从结论上看不出来，所以原文始终并排显示。模型漏掉的引用不会出现在列表里，处理员通读来信时可以补录，软件照常核对并记下由谁补录。</p><p><a class="t" href="https://github.com/Qwyllxan/checkdesk-review/blob/main/docs/product-decision.md" target="_blank" rel="noopener">决策复盘 ↗</a></p></div>
+<div id="decisions"><h3>敏感材料默认留在本机</h3><p id="d2">早期测试中，云端更快也更准。但信里有住址和病情，全文仍默认由本机处理。需要云端协助时，处理员先预览要发送的片段，再单独授权。</p><p><a class="t" href="#where">查看发送范围与授权流程 ↓</a></p></div></div>
+<details class="fold"><summary>数据流向与发送验证<small>可操作的示意，以及本地网络测试记录</small></summary><div class="bd"><div class="lw" id="where"><div class="lw-h"><h4>投诉信的数据流向 <b>默认仅在本机处理</b></h4><p><span class="chip none">交互示意</span> 使用虚构信件，所有操作均在页面内模拟。</p></div>
 <div class="lw-tabs" role="group" aria-label="看哪一种"><button type="button" data-v="here" aria-pressed="true">仅本机</button><button type="button" data-v="cloud" aria-pressed="false">预览云端请求</button></div>
 <p class="lw-say" role="status"></p>
 <div class="lw-p" data-p="here"><div class="lw-pc"><span class="lw-t">本机处理</span><ol class="lw-fl">
@@ -200,49 +149,32 @@ body .short summary{font-size:16px;color:#c5abff;cursor:pointer;padding:14px 0}
 <div class="lw-btn"><p class="cap">自动识别可能遗漏姓名或地址。请检查下方预览并手动隐藏敏感信息。</p><button type="button" data-cancel>取消</button><button type="button" class="p" data-ok>模拟确认</button></div></div>
 <div class="lw-p" data-p="done" hidden><div class="lw-end"><h5 tabindex="-1">模拟请求中的引文与原文</h5><pre></pre><p class="cap">本页仅模拟两段文本，未发送请求。桌面原型还会附上模型摘要和原文定位等字段。</p><button type="button" data-back>返回</button></div></div>
 <script type="application/json" id="lw-d">{"sentence": "H1 says \"Report a leak by phone and email.\"", "source": "Report a leak by phone or email.", "left": "待发送正文共 ", "unit": " 个字符", "none": "预览中未找到匹配文本。", "cancelled": "已取消发送，继续在本机处理。"}</script></div>
-<p class="note sendnote">自动遮盖可能遗漏个人信息，因此发送前必须人工检查。</p>
-<style>.v14{margin:26px 0;padding:24px;border:1px solid #38383c;border-radius:14px;background:#161618;color:#eee;font:15px/1.7 -apple-system,sans-serif}.v14 h3{margin:0 0 10px;font-size:21px;font-weight:550;line-height:1.45;color:#fafafa}.v14 p{margin:9px 0;font-size:15px;line-height:1.75;color:#ccc}.v14 a{color:#b5c8ff;text-decoration:underline;text-underline-offset:4px}.v14 small{color:#aaa;font-size:13px}.v14 details{padding:12px 0 0}.v14 summary{cursor:pointer;color:#c1ceff}.v14 .opts{display:flex;gap:20px;flex-wrap:wrap;margin:18px 0 4px}.v14 .rail{display:flex;align-items:center;gap:5px;margin:16px 0 0}.v14 button{font:inherit;font-size:13px;padding:5px;flex:1;border-radius:5px;background:#27272b;color:#eee;cursor:pointer;border:1px solid transparent}.v14 button[aria-pressed=true]{border-color:#abbfff;background:#333847}.v14 button i{display:block;position:relative;height:88px;background:linear-gradient(transparent 49%,#555 50%,transparent 51%)}.v14 i b{position:absolute;left:35%;width:30%}@media(max-width:960px){.v14,.only14{display:none!important}}</style><details class="fold l" id="rec"><summary>查看本地网络与发送权限验证<small>使用上方示例中的姓名、地址与条款</small></summary><div class="bd"><div class="lw-rec" style="display:block"><table class="t k"><tr><td>本地模式</td><td>只有本机模型收到全文。处理员未确认时，记录保持未签字状态。</td></tr><tr><td>模拟云端</td><td>预览和取消都不会发送。手动遮盖并确认后才发送，收到的引文与原文和预览一致，未包含姓名或地址。</td></tr><tr><td>异常请求</td><td>未经预览、预览编号无效、预览后新增原文、个人信息识别失败，4 种情况下均未发送。</td></tr><tr><td>预览外字段</td><td>请求还包含固定提示词、模型名、设置和密钥。</td></tr><tr><td>验证边界</td><td>本次仅监测应用连接，云端由本机接收端模拟。信件和记录未做额外加密。</td></tr></table></div></div></details></div>
+<p class="note sendnote">自动遮盖可能遗漏个人信息，因此发送前必须人工检查。</p><style>.v14{margin:26px 0;padding:24px;border:1px solid #38383c;border-radius:14px;background:#161618;color:#eee;font:15px/1.7 -apple-system,sans-serif}.v14 h3{margin:0 0 10px;font-size:21px;font-weight:550;line-height:1.45;color:#fafafa}.v14 p{margin:9px 0;font-size:15px;line-height:1.75;color:#ccc}.v14 a{color:#b5c8ff;text-decoration:underline;text-underline-offset:4px}.v14 small{color:#aaa;font-size:13px}.v14 details{padding:12px 0 0}.v14 summary{cursor:pointer;color:#c1ceff}.v14 .opts{display:flex;gap:20px;flex-wrap:wrap;margin:18px 0 4px}.v14 .rail{display:flex;align-items:center;gap:5px;margin:16px 0 0}.v14 button{font:inherit;font-size:13px;padding:5px;flex:1;border-radius:5px;background:#27272b;color:#eee;cursor:pointer;border:1px solid transparent}.v14 button[aria-pressed=true]{border-color:#abbfff;background:#333847}.v14 button i{display:block;position:relative;height:88px;background:linear-gradient(transparent 49%,#555 50%,transparent 51%)}.v14 i b{position:absolute;left:35%;width:30%}@media(max-width:960px){.v14,.only14{display:none!important}}</style><details class="fold l" id="rec"><summary>查看本地网络与发送权限验证<small>使用上方示例中的姓名、地址与条款</small></summary><div class="bd"><div class="lw-rec" style="display:block"><table class="t k"><tr><td>本地模式</td><td>只有本机模型收到全文。处理员未确认时，记录保持未签字状态。</td></tr><tr><td>模拟云端</td><td>预览和取消都不会发送。手动遮盖并确认后才发送，收到的引文与原文和预览一致，未包含姓名或地址。</td></tr><tr><td>异常请求</td><td>未经预览、预览编号无效、预览后新增原文、个人信息识别失败，4 种情况下均未发送。</td></tr><tr><td>预览外字段</td><td>请求还包含固定提示词、模型名、设置和密钥。</td></tr><tr><td>验证边界</td><td>本次仅监测应用连接，云端由本机接收端模拟。信件和记录未做额外加密。</td></tr></table></div></div></details></div></details>
 </div></section>
-
-<section id="results" class="w1"><div class="in"><h2><span class="ord" aria-hidden="true">04</span>引用核验结果</h2>
-<div class="lead2" id="comparison"><p class="note" style="margin-bottom:12px">以下是桌面版 v0.3.7 的历史评测，不含上面的 4 处案卷。</p><p>v0.3.7 连测 5 轮，每轮 102 条模拟引用判对 73–79 条。优先改误放和漏检：前者每轮 2–4 条，把不属实的引用判为属实；后者每轮 7–9 条，没有从信里找出来。</p><p style="margin-top:12px">按整封信算，45 次核对里，标准引用全部判对的只有 4 次。处理员复核后的正确率还没有测。</p><p style="margin-top:16px"><a class="sql" href="analysis.html">查看评测分析 →</a></p></div>
-<section class="pm19" id="decision" aria-labelledby="decision-t"><h3 id="decision-t">处理员核对原文，也能补录漏项</h3><p>核对台把来信和原文并排，处理员看过原文，再确认或改判。误放的引用从结论上看不出来，对照原文才能发现。</p><p style="margin-top:12px">漏检的引用不会出现在列表里，要靠处理员通读来信。发现后在信里点选那句话，写上它引用的出处，软件照常核对，并记录由谁补录。</p><a href="https://github.com/Qwyllxan/checkdesk-review/blob/main/docs/product-decision.md" target="_blank" rel="noopener">决策复盘 ↗</a></section>
-<div class="v14" id="paired"><h3>已导入的文件曾被误报为缺失</h3><p>来信提到保单附表、事实陈述或答复信时，软件曾误报“原文未导入”。v0.3.7 修正后，复测的这几种样例都能定位到对应文件，再交给处理员核对。</p></div>
-<div class="v14" id="paused"><h3>“离家 49 天”变成“住了 49 天”</h3><p>投诉人说自己离家 49 天，模型拆分投诉事项时写成在家住了 49 天，事实正好相反。这类误述会直接影响答复，<b>投诉事项拆分因此暂缓。</b></p></div>
-<div class="v14" id="break"><h3>来信中夹带指令</h3><p>早期测试在模拟信里加入要求更改判定的指令。目标引用的判定没有改变，但独立成句的指令多次被误提取为引用，所以模型只提建议，不能定案。当前版本尚未复测这一项。</p></div>
-<style>.trial15{scroll-margin-top:155px}.trial15 .opts a{font-size:14px}</style><div class="v14 trial15" id="efficiency"><h3>证据预定位 · 交互示例</h3><p>定位结果为人工预设，其中包含错误和缺失，不代表模型成绩。</p><div class="opts"><a href="bench.html?mode=manual">手动检索 ↗</a><a href="bench.html?mode=assist">证据预定位 ↗</a></div></div>
-<span id="scores"></span><span id="changed"></span>
+<section id="results"><div class="in"><h2><span class="ord" aria-hidden="true">03</span>AI 与验证</h2>
+<p class="ib-p">桌面版用本机模型提取引用、建议判定；程序定位原文、逐词比对，再用 11 条规则检查模型的答案。</p>
+<div id="comparison"><p class="ib-s">以下是桌面版 v0.3.7 的历史评测：9 封模拟投诉信，连测 5 轮。上面的网页不调用模型，4 处案卷也不计入这些成绩。</p>
+<div class="ib-g c4" id="scores"><div><span class="n">73–79 条</span><p>每轮 102 条引用中判对的数量</p></div><div><span class="n">2–4 条</span><p>每轮误放：不属实的引用被判为属实</p></div><div><span class="n">7–9 条</span><p>每轮漏检：信里有，但没有找出来</p></div><div><span class="n">4 / 45 次</span><p>整封信的标准引用全部判对</p></div></div></div>
+<div class="ib-g c3" id="changed"><div id="paired"><h3>已导入的文件曾被误报为缺失</h3><p>来信提到保单附表、事实陈述或答复信时，软件曾误报“原文未导入”。v0.3.7 修正后，复测的这几种样例都能定位到对应文件。</p></div>
+<div id="paused"><h3>“离家 49 天”变成“住了 49 天”</h3><p>模型拆分投诉事项时，把事实写反了。这类误述会直接影响答复，投诉事项拆分因此暂缓。</p></div>
+<div id="break"><h3>来信中夹带指令</h3><p>早期测试里，要求更改判定的指令没有改变目标引用的判定，但多次被误提取为引用。模型因此只提建议。v0.3.7 尚未复测这一项。</p></div></div>
 </div></section>
-
-<section id="tech"><div class="in"><h2><span class="ord" aria-hidden="true">05</span>设计依据与验证记录</h2>
-<details class="fold" id="before"><summary>需求依据<small>行业数据与对照工具</small></summary><div class="bd">
-<div class="tri" style="display:block"><div><h3>投诉规模与引用风险</h3><ul><li>2026 年上半年，英国财产保险投诉 <a href="https://www.fca.org.uk/data/aggregate-level-complaints-data-sortable-tables-2026-h1">85,527 件</a>。统计覆盖全部财产保险，未单列家庭保险或引用错误率。<span class="src">英国金融行为监管局，2026-10-22</span></li><li>首席申诉专员提及的一份材料中，<a href="https://www.insurancebusinessmag.com/uk/news/cyber/ombudsman-turns-to-phone-calls-as-ai-complaints-pile-up-595010.aspx">39 处引用有 37 处错误</a>。单个案例无法估计总体错误率。<span class="src">Insurance Business 转述《金融时报》，2026-10-27</span></li><li>英国金融申诉专员服务处提醒，AI 生成的材料中<a href="https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/our-insight/embracing-ais-transformational-impact-consumer-complaints">可能出现</a>虚构法规或错误引述，未披露发生比例。<span class="src">英国金融申诉专员服务处，2026-03-27</span></li></ul></div>
-</div><h3 class="s">4 款法律核验工具对照</h3><div class="scroll"><table class="t k st4"><tr><th>工具</th><th>现有机制</th><th>核对台的设计选择</th></tr><tr><td data-l="工具">Westlaw Quick Check</td><td data-l="现有机制">引文和判决原文并排，标出差异</td><td data-l="核对台的设计选择">双栏对照并高亮差异</td></tr><tr><td data-l="工具">Lexis Brief Analysis</td><td data-l="现有机制">单列无法检索的引用</td><td data-l="核对台的设计选择">缺失原文时保留未核实状态</td></tr><tr><td data-l="工具">Clearbrief</td><td data-l="现有机制">标注弱证据，允许复核人备注</td><td data-l="核对台的设计选择">改判时记录理由与签名</td></tr><tr><td data-l="工具">eyecite（开源）</td><td data-l="现有机制">用规则找美国判例的引用</td><td data-l="核对台的设计选择">增加独立于模型的规则扫描</td></tr></table></div><p class="note">均为法律行业工具，作为交互与规则设计的参照。</p></div></details>
-<details class="fold" id="product"><summary>复核界面与权限分配<small>数据访问范围与操作权限</small></summary><div class="bd"><div class="two"><figure><p class="hint">左右滑动看全图 →</p><div class="scroll"><img src="img/uk/list.jpg" alt="复核清单：4 处引用各占一行，列出比对结果、复核状态和下一步" loading="lazy"></div><figcaption>每处引用对应一行记录</figcaption></figure><figure><p class="hint">左右滑动看全图 →</p><div class="scroll"><img src="img/uk/sign.jpg" alt="核对自己的文本时，选择结论，填写姓名和理由后签字" loading="lazy"></div><figcaption>核对自己的文本时，可填写理由并签字</figcaption></figure></div>
-<h3 class="s" id="who">各角色的数据与操作权限</h3><div class="scroll"><table class="t k st4 perm"><tr><th></th><th>数据范围</th><th>允许操作</th><th>权限限制</th></tr><tr><td data-l=""><i class="chip ai">本机模型</i></td><td data-l="数据范围">投诉信全文、原文片段</td><td data-l="允许操作">提取引用、提出判定建议、摘录证据</td><td data-l="权限限制">无权定案或签字。程序隐藏无法在原文中定位的摘录，缺少其他证据时转人工</td></tr><tr><td data-l=""><i class="chip ai">云端模型</i><small>可选，默认关闭</small></td><td data-l="数据范围">处理员预览并授权的引文、原文片段和相关摘要</td><td data-l="允许操作">提出判定建议</td><td data-l="权限限制">不可读取未授权正文或签字</td></tr><tr><td data-l=""><i class="chip pg">程序</i></td><td data-l="数据范围">本机案件数据</td><td data-l="允许操作">定位、比对、执行 11 条规则，阻止未经预览的外发</td><td data-l="权限限制">不作语义裁决，不代签</td></tr><tr><td data-l=""><i class="chip pg">外部工作流</i><small>独立实验</small></td><td data-l="数据范围">Dify 接收单条引文与原文，n8n 仅接收批次号、编号和标签</td><td data-l="允许操作">提取引文，去重和分组</td><td data-l="权限限制">不读取全文、不写入案件库、不签字</td></tr><tr><td data-l=""><i class="chip hu">处理员</i></td><td data-l="数据范围">全部</td><td data-l="允许操作">补录引用、改判、授权外发与签字</td><td data-l="权限限制">不可授权模型代签</td></tr></table></div>
+<section id="next"><div class="in"><h2><span class="ord" aria-hidden="true">04</span>未来方向</h2>
+<div class="ib-g c2"><div><h3>先测人工复核后的效果</h3><p>现有成绩只到自动核对为止。下一步让同一个人核对两封难度相近的信，一封手工，一封用核对台，比较正确率和用时。</p></div><div><h3>把两个问题分开问</h3><p>有的引文一字不差，来信对它的解读却不成立。下一步分别判断“引文是否一致”和“说法是否成立”，再比较结果。</p></div></div>
+</div></section>
+<section id="tech"><div class="in"><h2><span class="ord" aria-hidden="true">05</span>完整评测与 GitHub</h2>
+<div class="ib-more"><a href="analysis.html">完整评测分析 →</a><a href="https://github.com/Qwyllxan/checkdesk-review" target="_blank" rel="noopener">GitHub · 交互示例与测试 ↗</a></div>
+<details class="fold" id="system"><summary>核对流程与 11 条规则<small>何时不采纳 AI 判断</small></summary><div class="bd"><ol class="fl"><li>导入来信与保单</li><li>AI 提取引用</li><li>程序补查遗漏</li><li>定位原文，逐词比对</li><li>AI 判断含义并摘录依据</li><li>11 条规则校验</li><li>处理员签字导出</li></ol><div id="rules"><h3 class="s">11 条规则</h3><div class="scroll"><table class="t k rules"><tr><th></th><th>触发条件</th><th>处理结果</th></tr><tr><td data-l="">R1</td><td data-l="情况">引文与原文不同，或删去“除非……”“不”</td><td data-l="结果">引文被改</td></tr><tr><td data-l="">R2</td><td data-l="情况">完整原文不含该编号</td><td data-l="结果">这一版里没有</td></tr><tr><td data-l="">R3</td><td data-l="情况">未导入原文</td><td data-l="结果">原文未导入</td></tr><tr><td data-l="">R4</td><td data-l="情况">已定位原文，模型却判定未找到</td><td data-l="结果">待人工判断</td></tr><tr><td data-l="">R5</td><td data-l="情况">AI 判断属实，但未提供证据</td><td data-l="结果">待人工判断</td></tr><tr><td data-l="">R6</td><td data-l="情况">AI 摘录的句子不在原文中</td><td data-l="结果">隐藏该句</td></tr><tr><td data-l="">R7</td><td data-l="情况">模型仅依据局部片段判定全文不存在该条款</td><td data-l="结果">待人工判断</td></tr><tr><td data-l="">R8</td><td data-l="情况">模型判定引用有误，但未提供证据</td><td data-l="结果">待人工判断</td></tr><tr><td data-l="">R9</td><td data-l="情况">条文仅适用于特定日期的合同</td><td data-l="结果">待人工判断</td></tr><tr><td data-l="">R10</td><td data-l="情况">编号与标题不符，或存在多处相似条文</td><td data-l="结果">待人工判断</td></tr><tr><td data-l="">R11</td><td data-l="情况">原文标明“指引”，信中表述为必须遵守</td><td data-l="结果">已失效或仅为指引</td></tr></table></div></div></div></details>
+<details class="fold" id="product"><summary>各角色的数据与操作权限<small>模型、程序和处理员分别能做什么</small></summary><div class="bd"><h3 class="s" id="who">各角色的数据与操作权限</h3><div class="scroll"><table class="t k st4 perm"><tr><th></th><th>数据范围</th><th>允许操作</th><th>权限限制</th></tr><tr><td data-l=""><i class="chip ai">本机模型</i></td><td data-l="数据范围">投诉信全文、原文片段</td><td data-l="允许操作">提取引用、提出判定建议、摘录证据</td><td data-l="权限限制">无权定案或签字。程序隐藏无法在原文中定位的摘录，缺少其他证据时转人工</td></tr><tr><td data-l=""><i class="chip ai">云端模型</i><small>可选，默认关闭</small></td><td data-l="数据范围">处理员预览并授权的引文、原文片段和相关摘要</td><td data-l="允许操作">提出判定建议</td><td data-l="权限限制">不可读取未授权正文或签字</td></tr><tr><td data-l=""><i class="chip pg">程序</i></td><td data-l="数据范围">本机案件数据</td><td data-l="允许操作">定位、比对、执行 11 条规则，阻止未经预览的外发</td><td data-l="权限限制">不作语义裁决，不代签</td></tr><tr><td data-l=""><i class="chip pg">外部工作流</i><small>独立实验</small></td><td data-l="数据范围">Dify 接收单条引文与原文，n8n 仅接收批次号、编号和标签</td><td data-l="允许操作">提取引文，去重和分组</td><td data-l="权限限制">不读取全文、不写入案件库、不签字</td></tr><tr><td data-l=""><i class="chip hu">处理员</i></td><td data-l="数据范围">全部</td><td data-l="允许操作">补录引用、改判、授权外发与签字</td><td data-l="权限限制">不可授权模型代签</td></tr></table></div>
 <p class="note">各案件共用相同的核验步骤，便于定位失败环节并独立测试。系统仅处理引用核验，理赔决策由处理员负责。</p></div></details>
-<details class="fold" id="app"><summary>英国案卷的 4 处核对记录<small>点开任一行查看截图</small></summary><div class="bd"><div class="cmp" id="catches"><div class="hd"><span>来信引文</span><span>原文依据</span><span>核对结果</span></div>
-<button class="r" data-open="n1"><span><span class="m">来信引文</span><q>… more than 60 days in a row, <mark>or</mark> does not contain enough furniture …</q><small>第 1 处 · 拒赔信</small></span><span><span class="m">原文依据</span><q>… more than 60 days in a row, <mark>and</mark> does not contain enough furniture …</q><small>保单条款 D6</small></span><span class="st t-bad">有差异</span></button>
-<button class="r q" data-open="n2"><span><span class="m">来信引文</span><q>… escape of water while your home is <mark>unoccupied</mark></q><small>第 2 处 · 拒赔信</small></span><span><span class="m">原文依据</span><q>… unoccupied, <mark>unless</mark> the heating was kept on at 12°C or above …</q><small>保单条款 1.4，来信没有引用例外</small></span><span class="st t-hand">需看上下文</span></button>
-<button class="r" data-open="n3"><span><span class="m">来信引文</span><q>the house had not been <mark>visited</mark> since 4 November 2024</q><small>第 3 处 · 拒赔信</small></span><span><span class="m">原文依据</span><q>the house had not been <mark>slept in</mark> since 4 November 2024</q><small>查勘报告 3.2</small></span><span class="st t-bad">有差异</span></button>
-<button class="r q" data-open="n4"><span><span class="m">来信引文</span><q>we will not apply the <mark>60-day limit</mark> while the works are being carried out</q><small>第 4 处 · 投诉信</small></span><span><span class="m">原文依据</span><q>… <mark>provided</mark> that someone checks the inside of the house at least once a week and the heating is kept on at 12°C or above</q><small>2024 年 10 月 30 日邮件，补入前为“缺原文”</small></span><span class="st t-hand">需看上下文</span></button>
-</div></div></details>
 <details class="fold" id="evidence"><summary>规则、导出与样本收集<small>转人工规则、相似度测试、签字导出、评测样本入库</small></summary><div class="bd"><div class="v14" id="trade"><h3>找不到条款时转人工</h3><p>检索可能漏掉跨页条款，因此未找到时不直接判错，转给处理员查证。</p>
-<h3 style="margin-top:28px">相似度只用于定位原文</h3><p>按相似度放行会漏过改动，整句直接匹配又会错拦空白差异。因此先统一空白，再逐字比对。</p></div><div id="review-record"><h3 class="s">签字与导出</h3><p>取消签字时，导出内容不变；确认后，只有选中的条目新增签名；更改判定时，只有该条变化，复核人和理由都有记录。</p></div><p id="loop" class="note">改判和转人工的记录去除个人信息后，经另一人独立复核一致，才进入题库。该流程目前只用测试信演练过。</p></div></details><details class="fold" id="system"><summary>核对流程与 11 条规则<small>何时不采纳 AI 判断</small></summary><div class="bd"><ol class="fl"><li>导入来信与保单</li><li>AI 提取引用</li><li>程序补查遗漏</li><li>定位原文，逐词比对</li><li>AI 判断含义并摘录依据</li><li>11 条规则校验</li><li>处理员签字导出</li></ol><div id="rules"><h3 class="s">11 条规则</h3><div class="scroll"><table class="t k rules"><tr><th></th><th>触发条件</th><th>处理结果</th></tr><tr><td data-l="">R1</td><td data-l="情况">引文与原文不同，或删去“除非……”“不”</td><td data-l="结果">引文被改</td></tr><tr><td data-l="">R2</td><td data-l="情况">完整原文不含该编号</td><td data-l="结果">这一版里没有</td></tr><tr><td data-l="">R3</td><td data-l="情况">未导入原文</td><td data-l="结果">原文未导入</td></tr><tr><td data-l="">R4</td><td data-l="情况">已定位原文，模型却判定未找到</td><td data-l="结果">待人工判断</td></tr><tr><td data-l="">R5</td><td data-l="情况">AI 判断属实，但未提供证据</td><td data-l="结果">待人工判断</td></tr><tr><td data-l="">R6</td><td data-l="情况">AI 摘录的句子不在原文中</td><td data-l="结果">隐藏该句</td></tr><tr><td data-l="">R7</td><td data-l="情况">模型仅依据局部片段判定全文不存在该条款</td><td data-l="结果">待人工判断</td></tr><tr><td data-l="">R8</td><td data-l="情况">模型判定引用有误，但未提供证据</td><td data-l="结果">待人工判断</td></tr><tr><td data-l="">R9</td><td data-l="情况">条文仅适用于特定日期的合同</td><td data-l="结果">待人工判断</td></tr><tr><td data-l="">R10</td><td data-l="情况">编号与标题不符，或存在多处相似条文</td><td data-l="结果">待人工判断</td></tr><tr><td data-l="">R11</td><td data-l="情况">原文标明“指引”，信中表述为必须遵守</td><td data-l="结果">已失效或仅为指引</td></tr></table></div></div></div></details>
-
+<h3 style="margin-top:28px">相似度只用于定位原文</h3><p>按相似度放行会漏过改动，整句直接匹配又会错拦空白差异。因此先统一空白，再逐字比对。</p></div><div id="review-record"><h3 class="s">签字与导出</h3><p>取消签字时，导出内容不变；确认后，只有选中的条目新增签名；更改判定时，只有该条变化，复核人和理由都有记录。</p></div><p id="loop" class="note">改判和转人工的记录去除个人信息后，经另一人独立复核一致，才进入题库。该流程目前只用测试信演练过。</p></div></details>
+<details class="fold" id="efficiency"><summary>证据预定位 · 交互示例<small>人工预设，不代表模型成绩</small></summary><div class="bd"><p>定位结果为人工预设，其中包含错误和缺失。<a class="t" href="bench.html?mode=manual">手动检索 ↗</a>　<a class="t" href="bench.html?mode=assist">证据预定位 ↗</a></p></div></details>
 <details class="fold" id="lab"><summary>Dify 与 n8n 独立实验<small>未接入核对台，不创建工单</small></summary><div class="bd"><p>在本机联跑 Dify 和 n8n。Dify 提取引文，程序比对原文。n8n 只接收编号、批次和标签，用来去重和分组。模型出错时标记为待复核，服务中断时停止处理。</p></div></details>
 </div></section>
 
 <section id="contact"><div class="in con"><h2>张晨晓</h2><p class="m"><a href="https://github.com/Qwyllxan" target="_blank" rel="noopener">GitHub · Qwyllxan ↗</a></p></div></section>
-</main><div class="dm-wrap"><a class="dm-next" href="../poker/index.html">下一个项目 · 德扑复盘画布<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z"/></svg></a></div><div class="in"><footer>2026 年 12 月。案卷为虚构。截图、录屏和案卷操作均来自网页试用版；评测来自桌面版 v0.3.7，使用模拟信和公开保单。</footer></div>
-<!--templates-->
-<template id="d-n1" data-title="第 1 处 · 有差异"><img src="img/uk/q1.jpg" alt=""></template>
-<template id="d-n2" data-title="第 2 处 · 需看上下文"><img src="img/uk/q2.jpg" alt=""></template>
-<template id="d-n3" data-title="第 3 处 · 有差异"><img src="img/uk/q3.jpg" alt=""></template>
-<template id="d-n4a" data-title="第 4 处 · 补入邮件前"><img src="img/uk/q4-missing.jpg" alt=""></template>
-<template id="d-n4" data-title="第 4 处 · 补入邮件后"><img src="img/uk/q4.jpg" alt=""></template>
-<!--/templates-->
-<dialog id="dlg" aria-labelledby="dlg-t"><div class="dlg"><header><h3 id="dlg-t"></h3><button class="x" aria-label="关闭" data-close>×</button></header><p class="hint">左右滑动看全图 →</p><div id="dlg-b"></div></div></dialog>
+</main><div class="dm-wrap"><a class="dm-next" href="../poker/index.html">下一个项目 · 德扑复盘画布<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z"/></svg></a></div><div class="in"><footer>2026 年 12 月。案卷为虚构。录屏和案卷操作均来自网页试用版；评测来自桌面版 v0.3.7，使用模拟信和公开保单。</footer></div>
 <script src="local.js"></script>
 <script src="page.js"></script>
 <script src="../../assets/nav.js"></script>
